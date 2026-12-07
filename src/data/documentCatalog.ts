@@ -177,6 +177,46 @@ export const DOCUMENT_CATALOG: DocumentCatalogEntry[] = [
       hi: 'BOCW श्रमिक पंजीकरण कार्ड',
     },
   },
+  {
+    id: 'age_proof',
+    name: {
+      en: 'Age Proof (Birth / School Leaving Certificate)',
+      gu: 'ઉંમરનો પુરાવો (જન્મ / શાળા છોડ્યાનું પ્રમાણપત્ર)',
+      hi: 'आयु प्रमाण (जन्म / स्कूल छोड़ने का प्रमाण पत्र)',
+    },
+  },
+  {
+    id: 'photograph',
+    name: {
+      en: 'Passport-Size Photograph',
+      gu: 'પાસપોર્ટ સાઇઝનો ફોટો',
+      hi: 'पासपोर्ट साइज फोटो',
+    },
+  },
+  {
+    id: 'bpl_card',
+    name: {
+      en: 'Official BPL Card / List Proof',
+      gu: 'સત્તાવાર BPL કાર્ડ / યાદીનો પુરાવો',
+      hi: 'आधिकारिक BPL कार्ड / सूची प्रमाण',
+    },
+  },
+  {
+    id: 'death_certificate',
+    name: {
+      en: 'Death Certificate',
+      gu: 'મૃત્યુનું પ્રમાણપત્ર',
+      hi: 'मृत्यु प्रमाण पत्र',
+    },
+  },
+  {
+    id: 'fee_receipt',
+    name: {
+      en: 'Tuition / Fee Receipt',
+      gu: 'ફીની રસીદ',
+      hi: 'शुल्क / फीस रसीद',
+    },
+  },
 ]
 
 export const DOCUMENT_CATALOG_MAP: Record<DocumentTypeId, DocumentCatalogEntry> =

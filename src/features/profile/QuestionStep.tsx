@@ -158,6 +158,7 @@ export function QuestionStep({
             inputMode="numeric"
             value={ageInput}
             maxLength={3}
+            placeholder={t.profile.agePlaceholder}
             onChange={(event) => {
               const text = event.target.value
                 .replace(/[૦-૯]/g, (digit) => String(digit.charCodeAt(0) - 0x0AE6))
@@ -168,7 +169,7 @@ export function QuestionStep({
               onSelectAnswer(text && age <= 120 ? age : undefined)
             }}
             aria-invalid={ageInput !== '' && Number(ageInput) > 120}
-            className="block min-h-12 w-32 rounded-control border border-line bg-paper px-3 text-lg"
+            className="block min-h-12 w-36 rounded-control border border-line bg-paper px-3 text-lg placeholder:text-ink-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel"
           />
         </label>
       )}

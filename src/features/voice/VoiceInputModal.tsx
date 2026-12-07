@@ -416,7 +416,8 @@ function VoiceDialog({
                 type="text"
                 value={typedAnswer}
                 onChange={(event) => setTypedAnswer(event.target.value)}
-                className="block w-full min-h-11 rounded-[10px] border border-line bg-paper px-3 text-sm font-normal text-neel"
+                placeholder={t.voice.typeAnswerPlaceholder}
+                className="block w-full min-h-11 rounded-[10px] border border-line bg-paper px-3 text-sm font-normal text-neel placeholder:text-ink-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel"
               />
             </label>
             <Button type="submit" size="compact" variant="secondary" className="sm:self-end min-h-11">

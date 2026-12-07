@@ -350,9 +350,10 @@ export function DocumentScanPage() {
                       id="edit-name"
                       type="text"
                       value={extractedData.holderName}
+                      placeholder={t('documents.holderNamePlaceholder', undefined, language)}
                       onChange={(e) => setExtractedData((prev) => ({ ...prev, holderName: e.target.value }))}
                       required
-                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel focus:outline-none focus:border-neel"
+                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel placeholder:text-ink-2/70 focus:outline-none focus:border-neel"
                     />
                   </div>
 
@@ -364,6 +365,7 @@ export function DocumentScanPage() {
                       id="edit-income"
                       type="number"
                       value={extractedData.annualIncomeValue}
+                      placeholder={t('documents.incomePlaceholder', undefined, language)}
                       onChange={(e) => {
                         const val = Number(e.target.value)
                         setExtractedData((prev) => ({
@@ -373,7 +375,7 @@ export function DocumentScanPage() {
                         }))
                       }}
                       required
-                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel focus:outline-none focus:border-neel"
+                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel placeholder:text-ink-2/70 focus:outline-none focus:border-neel"
                     />
                   </div>
 
@@ -385,9 +387,10 @@ export function DocumentScanPage() {
                       id="edit-authority"
                       type="text"
                       value={issuingAuthority}
+                      placeholder={t('documents.issuingAuthorityPlaceholder', undefined, language)}
                       onChange={(e) => setExtractedData((prev) => ({ ...prev, issuingAuthority: e.target.value }))}
                       required
-                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel focus:outline-none focus:border-neel"
+                      className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel placeholder:text-ink-2/70 focus:outline-none focus:border-neel"
                     />
                   </div>
                 </div>

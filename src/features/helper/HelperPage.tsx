@@ -561,9 +561,10 @@ export function HelperPage() {
                       type="number"
                       min={1}
                       max={20}
+                      placeholder="1"
                       value={membersCountInput}
                       onChange={(e) => setMembersCountInput(e.target.value)}
-                      className="w-full min-h-[48px] px-3.5 rounded-[10px] bg-salt border border-line text-sm text-neel focus:border-neel focus:bg-paper outline-none transition-colors tabular-nums"
+                      className="w-full min-h-[48px] px-3.5 rounded-[10px] bg-salt border border-line text-sm text-neel placeholder:text-ink-2/70 focus:border-neel focus:bg-paper outline-none transition-colors tabular-nums"
                     />
                   </div>
 
@@ -576,9 +577,10 @@ export function HelperPage() {
                       type="number"
                       min={0}
                       max={10}
+                      placeholder="0"
                       value={missingDocsInput}
                       onChange={(e) => setMissingDocsInput(e.target.value)}
-                      className="w-full min-h-[48px] px-3.5 rounded-[10px] bg-salt border border-line text-sm text-neel focus:border-neel focus:bg-paper outline-none transition-colors tabular-nums"
+                      className="w-full min-h-[48px] px-3.5 rounded-[10px] bg-salt border border-line text-sm text-neel placeholder:text-ink-2/70 focus:border-neel focus:bg-paper outline-none transition-colors tabular-nums"
                     />
                   </div>
                 </div>

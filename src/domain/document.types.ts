@@ -23,6 +23,11 @@ export type DocumentTypeId =
   | 'certificate_of_vending'
   | 'letter_of_recommendation'
   | 'worker_registration_card'
+  | 'age_proof'
+  | 'photograph'
+  | 'bpl_card'
+  | 'death_certificate'
+  | 'fee_receipt'
 
 export interface DocumentCatalogEntry {
   id: DocumentTypeId

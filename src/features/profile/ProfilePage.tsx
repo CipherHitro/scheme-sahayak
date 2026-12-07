@@ -4,10 +4,12 @@ import { ArrowRight } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
 import { QuestionStep } from './QuestionStep'
+import { DocumentsStep } from './DocumentsStep'
 import { ProfileReview } from './ProfileReview'
 import { useJourney } from '../../app/journey-context'
 import { SCHEMES_BY_ID, SCHEMES_DATASET } from '../../data/schemes'
 import { getActiveQuestions } from '../../domain/question.defs'
+import type { DocumentTypeId } from '../../domain/document.types'
 import type { BeneficiaryProfile, FamilyMember } from '../../domain/profile.types'
 import { SAMPLE_PERSONAS } from '../../data/personas'
 import { useTranslation } from '../../i18n'
@@ -15,7 +17,12 @@ import { useTranslation } from '../../i18n'
 export function ProfilePage() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { currentProfile, setCurrentProfile } = useJourney()
+  const {
+    currentProfile,
+    setCurrentProfile,
+    documentConfirmations,
+    setDocumentConfirmations,
+  } = useJourney()
   const { t } = useTranslation()
 
   // Initialize draft profile answers from currentProfile if available
@@ -30,7 +37,12 @@ export function ProfilePage() {
     return currentProfile?.familyMembers ? [...currentProfile.familyMembers] : []
   })
 
+  const [selectedDocuments, setSelectedDocuments] = useState<Partial<Record<DocumentTypeId, boolean>>>(() => ({
+    ...documentConfirmations,
+  }))
+
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [isDocumentsStep, setIsDocumentsStep] = useState(false)
   const [isReviewMode, setIsReviewMode] = useState(false)
   const [returnToReviewAfterEdit, setReturnToReviewAfterEdit] = useState(false)
   const [isVoiceFlowActive, setIsVoiceFlowActive] = useState(false)
@@ -69,7 +81,7 @@ export function ProfilePage() {
 
     const nextQuestions = getActiveQuestions(SCHEMES_DATASET, nextAnswers)
     if (currentIndex >= nextQuestions.length - 1) {
-      setIsReviewMode(true)
+      setIsDocumentsStep(true)
       setIsVoiceFlowActive(false)
     } else {
       setCurrentIndex((prev) => prev + 1)
@@ -79,12 +91,13 @@ export function ProfilePage() {
   const handleNext = () => {
     if (returnToReviewAfterEdit) {
       setReturnToReviewAfterEdit(false)
+      setIsDocumentsStep(false)
       setIsReviewMode(true)
       return
     }
 
     if (isLastQuestion) {
-      setIsReviewMode(true)
+      setIsDocumentsStep(true)
     } else {
       setCurrentIndex((prev) => Math.min(prev + 1, totalQuestions - 1))
     }
@@ -93,7 +106,14 @@ export function ProfilePage() {
   const handleBack = () => {
     if (returnToReviewAfterEdit) {
       setReturnToReviewAfterEdit(false)
+      setIsDocumentsStep(false)
       setIsReviewMode(true)
+      return
+    }
+
+    if (isDocumentsStep) {
+      setIsDocumentsStep(false)
+      setCurrentIndex(Math.max(totalQuestions - 1, 0))
       return
     }
 
@@ -105,8 +125,37 @@ export function ProfilePage() {
     }
   }
 
+  const handleToggleDocument = (docTypeId: DocumentTypeId) => {
+    const next = { ...selectedDocuments }
+    if (next[docTypeId]) {
+      delete next[docTypeId]
+    } else {
+      next[docTypeId] = true
+    }
+    setSelectedDocuments(next)
+    setDocumentConfirmations(next)
+  }
+
+  const handleClearDocuments = () => {
+    setSelectedDocuments({})
+    setDocumentConfirmations({})
+  }
+
+  const handleDocumentsNext = () => {
+    setReturnToReviewAfterEdit(false)
+    setIsDocumentsStep(false)
+    setIsReviewMode(true)
+  }
+
+  const handleEditDocuments = () => {
+    setIsDocumentsStep(true)
+    setIsReviewMode(false)
+    setReturnToReviewAfterEdit(true)
+  }
+
   const handleEditQuestion = (index: number) => {
     setCurrentIndex(index)
+    setIsDocumentsStep(false)
     setIsReviewMode(false)
     setReturnToReviewAfterEdit(true)
   }
@@ -150,6 +199,7 @@ export function ProfilePage() {
       familyMembers,
     }
 
+    setDocumentConfirmations(selectedDocuments)
     setCurrentProfile(profile)
     const scheme = params.get('scheme')
     navigate(scheme && SCHEMES_BY_ID.has(scheme) ? `/schemes/${scheme}` : '/results')
@@ -177,10 +227,20 @@ export function ProfilePage() {
             questions={activeQuestions}
             answers={answers}
             familyMembers={familyMembers}
+            selectedDocuments={selectedDocuments}
             onEditQuestion={handleEditQuestion}
+            onEditDocuments={handleEditDocuments}
             onAddFamilyMember={handleAddFamilyMember}
             onRemoveFamilyMember={handleRemoveFamilyMember}
             onLoadSample={handleLoadSample}
+          />
+        ) : isDocumentsStep ? (
+          <DocumentsStep
+            selectedDocuments={selectedDocuments}
+            onToggleDocument={handleToggleDocument}
+            onClearAll={handleClearDocuments}
+            onNext={handleDocumentsNext}
+            onBack={handleBack}
           />
         ) : currentQuestion ? (
           <QuestionStep

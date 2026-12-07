@@ -97,10 +97,20 @@
     "reviewProfileBtn": "Review answers",
     "questionRequired": "Please select an answer to continue.",
     "ageHint": "Enter your age in years. For example, enter 70 if you are 70 years old.",
+    "agePlaceholder": "e.g. 25",
     "unknownAge": "I don’t know my age",
     "memberName": "Sample name or nickname",
     "memberAge": "Age in years",
-    "saveMember": "Save member"
+    "saveMember": "Save member",
+    "documentsStepTitle": "Which documents do you have right now?",
+    "documentsStepSubtitle": "Check all documents you already have. We use this to show which documents you already hold and which ones you still need for each scheme.",
+    "documentsStepDisclaimer": "Self-declared for planning only. Government departments verify original documents during application.",
+    "documentsSelectedCount": "{count} of {total} selected",
+    "documentsSchemeCount": "Needed in {count} schemes",
+    "documentsClearAll": "Clear selection",
+    "documentsSearchPlaceholder": "Search documents...",
+    "documentsReviewHeading": "Documents you have right now",
+    "noDocumentsSelected": "No documents marked as ready yet."
   },
   "results": {
     "title": "Matching benefits for your household",
@@ -130,6 +140,9 @@
     "conditionsMet": "{passed} of {total} conditions met",
     "dotRowAria": "{passed} of {total} conditions met, {unknown} to confirm, {failed} not matching",
     "documentsReady": "{ready} of {total} documents ready",
+    "documentsYouHave": "Documents you have",
+    "documentsStillNeeded": "Still required",
+    "allTrackedDocsReady": "All tracked documents ready",
     "requiredDocuments": "Required documents",
     "estimatedBenefit": "Estimated benefit",
     "statusFilters": "Filter schemes by eligibility status"
@@ -175,8 +188,11 @@
     "authenticityDisclaimer": "Simulated document reading. Authenticity is not verified; official scrutiny occurs during department application.",
     "docTypeLabel": "Document Type",
     "holderNameLabel": "Certificate Holder",
+    "holderNamePlaceholder": "Enter certificate holder name",
     "incomeLabel": "Annual Household Income",
+    "incomePlaceholder": "e.g. 120000",
     "issuingAuthorityLabel": "Issuing Authority",
+    "issuingAuthorityPlaceholder": "e.g. Mamlatdar office, Ahmedabad",
     "validityPeriodLabel": "Validity Period",
     "sampleWatermark": "SAMPLE • NOT OFFICIAL • DEMO ONLY",
     "viewChecklistBtn": "View final readiness checklist",
@@ -210,7 +226,10 @@
     "backToDetail": "Back to scheme details",
     "schemeCoverage": "Scheme coverage",
     "readinessCount": "{ready} of {total} tracked documents ready",
-    "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department."
+    "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department.",
+    "markAsHave": "I have this",
+    "markAsMissing": "Mark as missing",
+    "haveAndNeedSummary": "{ready} ready • {missing} needed"
   },
   "helper": {
     "title": "Helper Mode: Beneficiary Households",
@@ -323,13 +342,15 @@
     "skipToSpeak": "Speak now",
     "serviceErrorNotice": "Browser voice recognition could not connect. Check your internet, use Google Chrome, or choose/type an option below.",
     "microphoneErrorNotice": "No working microphone was detected. Check your device microphone settings or choose an option below.",
-    "typeAnswerLabel": "Or type your answer"
+    "typeAnswerLabel": "Or type your answer",
+    "typeAnswerPlaceholder": "Type option number or answer..."
   },
   "catalog": {
     "browse": "Browse schemes",
     "browseIntro": "Choose a group or search by scheme name.",
     "findMatches": "Check my eligibility",
     "search": "Search schemes by name",
+    "searchPlaceholder": "e.g. Scholarship, Pension, PM-KISAN...",
     "allAudiences": "All audiences",
     "audienceLabel": "Who is the scheme for?",
     "empty": "No schemes found. Try a different name or choose another group.",

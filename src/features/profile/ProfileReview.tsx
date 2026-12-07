@@ -6,9 +6,13 @@ import {
   GraduationCap,
   Tractor,
   Trash,
+  FileText,
+  CheckCircle,
 } from '@phosphor-icons/react'
 import { Button } from '../../components/ui/Button'
 import { PageListen } from '../../components/layout/PageListen'
+import { DOCUMENT_CATALOG } from '../../data/documentCatalog'
+import type { DocumentTypeId } from '../../domain/document.types'
 import type { QuestionDef } from '../../domain/question.defs'
 import { formatAnswerValue } from '../../domain/question.defs'
 import type { BeneficiaryProfile, FamilyMember } from '../../domain/profile.types'
@@ -19,7 +23,9 @@ export interface ProfileReviewProps {
   questions: QuestionDef[]
   answers: Partial<BeneficiaryProfile>
   familyMembers: FamilyMember[]
+  selectedDocuments: Partial<Record<DocumentTypeId, boolean>>
   onEditQuestion: (index: number) => void
+  onEditDocuments: () => void
   onAddFamilyMember: (member: FamilyMember) => void
   onRemoveFamilyMember: (memberId: string) => void
   onLoadSample: (key: 'student' | 'farmer' | 'senior') => void
@@ -29,7 +35,9 @@ export function ProfileReview({
   questions,
   answers,
   familyMembers,
+  selectedDocuments,
   onEditQuestion,
+  onEditDocuments,
   onAddFamilyMember,
   onRemoveFamilyMember,
   onLoadSample,
@@ -113,6 +121,52 @@ export function ProfileReview({
             </div>
           )
         })}
+      </div>
+
+      {/* Selected Documents Summary */}
+      <div className="bg-paper border border-line rounded-[14px] p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <FileText className="size-5 text-neel" />
+            <h2 className="text-sm font-semibold text-neel">
+              {t.profile.documentsReviewHeading}
+            </h2>
+          </div>
+
+          <Button
+            size="compact"
+            variant="ghost"
+            icon={<PencilSimple />}
+            onClick={onEditDocuments}
+            aria-label={`Edit ${t.profile.documentsReviewHeading}`}
+          >
+            {t.profile.editAnswer}
+          </Button>
+        </div>
+
+        {(() => {
+          const checkedDocs = DOCUMENT_CATALOG.filter((doc) => Boolean(selectedDocuments[doc.id]))
+          if (checkedDocs.length === 0) {
+            return (
+              <p className="text-xs text-ink-2">
+                {t.profile.noDocumentsSelected}
+              </p>
+            )
+          }
+          return (
+            <ul className="flex flex-wrap gap-2">
+              {checkedDocs.map((doc) => (
+                <li
+                  key={doc.id}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-mor-soft/40 text-neel border border-mor/25"
+                >
+                  <CheckCircle weight="fill" className="size-3.5 text-mor shrink-0" aria-hidden="true" />
+                  <span>{doc.name[language] ?? doc.name.en}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        })()}
       </div>
 
       {/* Family Members Section */}

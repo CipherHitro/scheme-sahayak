@@ -25,6 +25,7 @@ export interface JourneyContextValue {
   setSelectedSchemeId: (schemeId: string | null) => void
   documentConfirmations: Partial<Record<DocumentTypeId, boolean>>
   confirmDocument: (docTypeId: DocumentTypeId, confirmed?: boolean) => void
+  setDocumentConfirmations: (confirmations: Partial<Record<DocumentTypeId, boolean>>) => void
   resetJourney: () => void
   loadSamplePersona: (persona: SamplePersona) => void
 }
@@ -46,6 +47,7 @@ export const defaultJourneyContext: JourneyContextValue = {
   setSelectedSchemeId: () => {},
   documentConfirmations: {},
   confirmDocument: () => {},
+  setDocumentConfirmations: () => {},
   resetJourney: () => {},
   loadSamplePersona: () => {},
 }

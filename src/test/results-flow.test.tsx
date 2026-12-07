@@ -601,5 +601,42 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       const stored = getStoredJourneyState()
       expect(stored?.currentProfile?.displayName).toContain('Rameshbhai')
     })
+
+    it('shows profile-checked documents as ready vs still required in Results and Detail views', () => {
+      setStoredLanguage('en')
+      setStoredJourneyState({
+        language: 'en',
+        textScale: 1,
+        consentGiven: true,
+        mode: 'citizen',
+        currentProfile: POOJA_STUDENT_PROFILE,
+        activeSubjectId: POOJA_STUDENT_PROFILE.id,
+        selectedSchemeId: 'mysy',
+        documentConfirmations: {
+          aadhaar_card: true,
+          income_certificate: true,
+        },
+      })
+
+      render(
+        <MemoryRouter initialEntries={['/results']}>
+          <JourneyProvider>
+            <Routes>
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
+            </Routes>
+          </JourneyProvider>
+        </MemoryRouter>
+      )
+
+      expect(
+        screen.getByPlaceholderText(/e\.g\. Scholarship, Pension, PM-KISAN/i)
+      ).toBeInTheDocument()
+      expect(screen.getAllByText(/Documents you have \(2\)/i).length).toBeGreaterThanOrEqual(1)
+      expect(screen.getAllByText(/Still required \(\d+\)/i).length).toBeGreaterThanOrEqual(1)
+
+      fireEvent.click(screen.getByRole('button', { name: /View full scheme details/i }))
+      expect(screen.getByText(/2 of \d+ documents ready/i)).toBeInTheDocument()
+    })
   })
 })

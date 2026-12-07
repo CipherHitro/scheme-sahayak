@@ -7,6 +7,7 @@ import {
   CheckCircle,
   CircleHalf,
   FileText,
+  MagnifyingGlass,
   MinusCircle,
   SlidersHorizontal,
   SpeakerHigh,
@@ -26,6 +27,7 @@ import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { SCHEMES_BY_ID as schemesById, SCHEMES_DATASET } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { evaluateScheme, sortEvaluations } from '../../domain/eligibility/evaluator'
+import { buildChecklist } from '../../domain/readiness/checklist'
 import { matchesSchemeQuery } from '../../domain/scheme-search'
 import { isSchemeTargetedToSubject } from '../../domain/eligibility/targeting'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
@@ -44,6 +46,7 @@ export const ResultsPage: FC = () => {
     setActiveSubjectId,
     selectedSchemeId,
     setSelectedSchemeId,
+    documentConfirmations,
     language,
   } = useJourney()
 
@@ -218,12 +221,19 @@ export const ResultsPage: FC = () => {
 
           <label className="block space-y-1.5 text-sm font-semibold">
             <span>{t('catalog.search', undefined, language)}</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              className="block w-full min-h-12 rounded-control border border-line bg-paper px-3 text-base"
-            />
+            <div className="relative">
+              <MagnifyingGlass
+                className="size-4 text-ink-2 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t('catalog.searchPlaceholder', undefined, language)}
+                className="block w-full min-h-12 rounded-control border border-line bg-paper pl-9 pr-3 text-base placeholder:text-ink-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel"
+              />
+            </div>
           </label>
           <label className="flex min-h-12 items-center gap-3 text-sm font-medium">
             <input
@@ -299,6 +309,16 @@ export const ResultsPage: FC = () => {
                       selected={evaluation.schemeId === activeSelectedId}
                       onClick={() => handleSchemeClick(evaluation.schemeId)}
                       animateDots={!hasAnimated}
+                      documentReadiness={
+                        scheme.requiredDocuments.length > 0
+                          ? {
+                              readyCount: scheme.requiredDocuments.filter((req) =>
+                                Boolean(documentConfirmations[req.documentTypeId])
+                              ).length,
+                              totalCount: scheme.requiredDocuments.length,
+                            }
+                          : undefined
+                      }
                       className="flex-1 min-w-0"
                     />
                     {isTtsSupported && (
@@ -357,8 +377,9 @@ export const ResultsPage: FC = () => {
           {selectedScheme && selectedEvaluation ? (
             <article
               aria-label={getLocText(selectedScheme.name)}
-              className="bg-paper border border-line rounded-[14px] p-6 space-y-6 shadow-none"
+              className="bg-paper border border-line rounded-[14px] shadow-none flex flex-col max-h-[calc(100vh-3rem)] overflow-hidden"
             >
+              <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6">
               {/* Header */}
               <div className="space-y-3 pb-4 border-b border-line">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -490,22 +511,111 @@ export const ResultsPage: FC = () => {
                 </div>
               )}
 
-              {!!selectedScheme.catalog?.documents.length && (
-                <div className="space-y-2 pt-2 border-t border-line">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
-                    <FileText className="size-4" aria-hidden="true" />
-                    {t('catalog.documentsFromSource', undefined, language)}
-                  </h3>
-                  <ul className="list-disc ps-5 text-sm text-ink-2">
-                    {selectedScheme.catalog.documents.slice(0, 3).map((document) => (
-                      <li key={document.en}>{document[language]}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {(() => {
+                const docChecklist = subject
+                  ? buildChecklist(
+                      selectedScheme,
+                      selectedScheme.beneficiaryScope === 'household'
+                        ? (primarySubject ?? subject)
+                        : subject,
+                      documentConfirmations,
+                      language
+                    )
+                  : null
 
-              {/* Action Buttons */}
-              <div className="space-y-3 pt-4 border-t border-line">
+                if (docChecklist && docChecklist.totalCount > 0) {
+                  return (
+                    <div className="space-y-3 pt-2 border-t border-line">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-neel">
+                          <FileText className="size-4" aria-hidden="true" />
+                          <span>{t('results.requiredDocuments', undefined, language)}</span>
+                        </h3>
+                        <span
+                          className={cn(
+                            'text-xs font-semibold px-2 py-0.5 rounded-full',
+                            docChecklist.missingCount === 0
+                              ? 'bg-mor-soft text-mor'
+                              : 'bg-salt-2 text-ink-2'
+                          )}
+                        >
+                          {t(
+                            'results.documentsReady',
+                            { ready: docChecklist.readyCount, total: docChecklist.totalCount },
+                            language
+                          )}
+                        </span>
+                      </div>
+
+                      {docChecklist.readyItems.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-mor flex items-center gap-1.5">
+                            <CheckCircle weight="fill" className="size-3.5" aria-hidden="true" />
+                            <span>
+                              {t('results.documentsYouHave', undefined, language)} ({docChecklist.readyCount})
+                            </span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-neel">
+                            {docChecklist.readyItems.map((item) => (
+                              <li
+                                key={item.documentTypeId}
+                                className="flex items-center gap-2 bg-mor-soft/30 px-2.5 py-1.5 rounded-[6px]"
+                              >
+                                <CheckCircle weight="fill" className="size-3.5 text-mor shrink-0" aria-hidden="true" />
+                                <span className="font-medium">{item.name}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {docChecklist.missingItems.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-madder flex items-center gap-1.5">
+                            <MinusCircle weight="fill" className="size-3.5" aria-hidden="true" />
+                            <span>
+                              {t('results.documentsStillNeeded', undefined, language)} ({docChecklist.missingCount})
+                            </span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-neel">
+                            {docChecklist.missingItems.map((item) => (
+                              <li
+                                key={item.documentTypeId}
+                                className="flex items-center gap-2 bg-madder-soft/25 px-2.5 py-1.5 rounded-[6px]"
+                              >
+                                <span className="font-medium">{item.name}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )
+                }
+
+                if (selectedScheme.catalog?.documents.length) {
+                  return (
+                    <div className="space-y-2 pt-2 border-t border-line">
+                      <h3 className="flex items-center gap-2 text-sm font-semibold">
+                        <FileText className="size-4" aria-hidden="true" />
+                        {t('catalog.documentsFromSource', undefined, language)}
+                      </h3>
+                      <ul className="list-disc ps-5 text-sm text-ink-2">
+                        {selectedScheme.catalog.documents.slice(0, 3).map((document) => (
+                          <li key={document.en}>{document[language]}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                }
+
+                return null
+              })()}
+
+              </div>
+
+              {/* Action Buttons (Pinned Footer so it never gets clipped off screen) */}
+              <div className="shrink-0 space-y-2.5 px-6 py-4 border-t border-line bg-paper">
                 <Button
                   fullWidth
                   size="default"
@@ -521,7 +631,7 @@ export const ResultsPage: FC = () => {
                     href={selectedScheme.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-neel hover:text-neel-700 py-2 underline"
+                    className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-neel hover:text-neel-700 py-1 underline"
                   >
                     <span>{t('results.officialSource', undefined, language)}</span>
                     <ArrowSquareOut className="size-4" />
@@ -529,7 +639,7 @@ export const ResultsPage: FC = () => {
                 )}
 
                 {/* Disclaimer line */}
-                <p className="text-xs text-ink-2 text-center pt-1 select-none">
+                <p className="text-xs text-ink-2 text-center select-none">
                   {t('common.guidanceDisclaimer', undefined, language)}
                 </p>
               </div>
