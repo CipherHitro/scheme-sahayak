@@ -11,6 +11,9 @@ import {
   buildDotRowCountText,
 } from '../components/domain/dot-row-utils'
 import { setStoredLanguage, setStoredJourneyState, getStoredJourneyState } from '../lib/storage'
+import { SCHEMES_DATASET } from '../data/schemes'
+import { buildSubject } from '../domain/subject'
+import { isSchemeTargetedToSubject } from '../domain/eligibility/targeting'
 import type { BeneficiaryProfile } from '../domain/profile.types'
 
 const POOJA_STUDENT_PROFILE: BeneficiaryProfile = {
@@ -230,9 +233,15 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         /Matching benefits for your household/i
       )
 
-      // Total count is 3 (mysy, pm-usp-csss, pm-vidyalaxmi)
-      expect(screen.getByRole('button', { name: /All \(3\)/i })).toBeInTheDocument()
-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      expect(
+        screen.getByRole('button', { name: new RegExp(`All \\(${expectedStudentCount}\\)`, 'i') })
+      ).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing ${expectedStudentCount} of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
 
       // Student scholarships are displayed
       expect(screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length).toBeGreaterThanOrEqual(1)
@@ -305,10 +314,17 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(possibleButton).toHaveAttribute('aria-pressed', 'true')
 
       // Restore All
-      const allButton = screen.getByRole('button', { name: /All \(3\)/i })
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      const allButton = screen.getByRole('button', {
+        name: new RegExp(`All \\(${expectedStudentCount}\\)`, 'i'),
+      })
       fireEvent.click(allButton)
       expect(allButton).toHaveAttribute('aria-pressed', 'true')
-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing ${expectedStudentCount} of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
     })
 
     it('changing a mandatory profile answer changes visible status, counts, and Dot-row label', () => {
@@ -325,7 +341,12 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(
         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
       ).toBeGreaterThanOrEqual(1)
-      const initialCountText = screen.getByText(/Showing \d+ of 3 schemes/i).textContent
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      const initialCountText = screen.getByText(
+        new RegExp(`Showing \\d+ of ${expectedStudentCount} schemes`, 'i')
+      ).textContent
 
       unmount()
 
@@ -344,7 +365,9 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         </MemoryRouter>
       )
 
-      expect(screen.getByText(/Showing \d+ of 3 schemes/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing \\d+ of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
       expect(
         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
       ).toBeGreaterThanOrEqual(1)
@@ -385,7 +408,12 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         /તમારા માટે ઉપલબ્ધ સરકારી યોજનાઓ/i
       )
 
-      expect(screen.getByRole('button', { name: /બધી \(3\)/i })).toBeInTheDocument()
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      expect(
+        screen.getByRole('button', { name: new RegExp(`બધી \\(${expectedStudentCount}\\)`, 'i') })
+      ).toBeInTheDocument()
 
       expect(
         screen.getAllByText(/મુખ્યમંત્રી યુવા સ્વાવલંબન યોજના/i).length

@@ -343,11 +343,11 @@ export const SchemeDetailPage: FC = () => {
             )}
 
             {/* 2. We need to confirm */}
-            {confirmChecks.length > 0 && (
+            {(confirmChecks.length > 0 || !!scheme.manualChecks?.length) && (
               <div className="p-4 sm:p-5 space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-haldi-ink flex items-center gap-1.5">
                   <CircleHalf weight="fill" className="size-4 text-haldi" />
-                  <span>{t('results.criteriaConfirmHeading', undefined, language)} ({confirmChecks.length})</span>
+                  <span>{t('results.criteriaConfirmHeading', undefined, language)} ({confirmChecks.length + (scheme.manualChecks?.length ?? 0)})</span>
                 </h3>
                 <div className="space-y-2.5">
                   {confirmChecks.map(({ check, rule }) => (
@@ -370,6 +370,17 @@ export const SchemeDetailPage: FC = () => {
                       )}
                       {rule.explanation && (
                         <p className="text-ink-2 italic pt-0.5">{getLocText(rule.explanation)}</p>
+                      )}
+                    </div>
+                  ))}
+                  {scheme.manualChecks?.map((criterion) => (
+                    <div
+                      key={criterion.id}
+                      className="p-3 bg-haldi-soft/30 border border-haldi/30 rounded-[8px] space-y-1 text-xs"
+                    >
+                      <p className="font-semibold text-neel">{getLocText(criterion.label)}</p>
+                      {criterion.explanation && (
+                        <p className="text-ink-2 italic pt-0.5">{getLocText(criterion.explanation)}</p>
                       )}
                     </div>
                   ))}

@@ -1107,12 +1107,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     hi: 'नई इकाइयों के लिए PMEGP सहायता 18 वर्ष से अधिक आयु के व्यक्तियों के लिए उपलब्ध है।',
                 },
             },
+        ],
+        manualChecks: [
             {
                 id: 'rule-pmegp-education',
-                field: 'educationLevel',
-                operator: 'in',
-                value: ['class_8', 'class_10', 'class_12', 'diploma_or_iti', 'undergraduate', 'postgraduate'],
-                mandatory: false,
                 label: {
                     en: 'Minimum Class 8 education is required for projects above specified cost limits',
                     gu: 'નક્કી કરેલી પ્રોજેક્ટ ખર્ચ મર્યાદાથી વધુના પ્રોજેક્ટ માટે ઓછામાં ઓછું ધોરણ ૮ પાસ હોવું જરૂરી',
@@ -1558,12 +1556,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     hi: 'आयु कम से कम 18 वर्ष होनी चाहिए',
                 },
             },
+        ],
+        manualChecks: [
             {
                 id: 'rule-vishwakarma-occupation',
-                field: 'occupation',
-                operator: 'in',
-                value: ['carpenter', 'boat_maker', 'blacksmith', 'hammer_tool_kit_maker', 'locksmith', 'goldsmith', 'potter', 'sculptor', 'stone_breaker', 'cobbler', 'mason', 'basket_mat_broom_maker', 'coir_weaver', 'doll_toy_maker', 'barber', 'garland_maker', 'washerman', 'tailor', 'fishing_net_maker'],
-                mandatory: true,
                 label: {
                     en: 'Must work in one of the 18 notified traditional trades',
                     gu: 'સૂચિત ૧૮ પરંપરાગત વ્યવસાયોમાંથી કોઈ એકમાં કામ કરતા હોવા જરૂરી',
@@ -1646,7 +1642,7 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
         verification: {
             status: 'needs_review',
             reviewer: null,
-            note: 'Trade list, age, family restriction, registration and benefit details based on official PM Vishwakarma information. Previous similar credit-scheme loan restrictions and government-service exclusions require additional profile fields before automated eligibility evaluation. Human sign-off pending.',
+            note: 'Trade list, age, family restriction, registration and benefit details based on official PM Vishwakarma information. The qualifying trade is a manual check: the profile does not capture exact trades, and the draft list needs reconciliation against the official list. Previous similar credit-scheme loan restrictions and government-service exclusions require additional profile fields before automated eligibility evaluation. Human sign-off pending.',
         },
     },
     {
@@ -2051,18 +2047,6 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                 },
             },
             {
-                id: 'rule-nmmss-education',
-                field: 'educationLevel',
-                operator: 'in',
-                value: ['class_8', 'class_9', 'class_10', 'class_11', 'class_12'],
-                mandatory: true,
-                label: {
-                    en: 'Fresh selection is for eligible Class 9 students; continuation is subject to renewal in Classes 10 to 12',
-                    gu: 'નવી પસંદગી પાત્ર ધોરણ ૯ ના વિદ્યાર્થીઓ માટે છે; ધોરણ ૧૦ થી ૧૨ માં લાભ નવીનીકરણને આધીન છે',
-                    hi: 'नया चयन पात्र कक्षा 9 के विद्यार्थियों के लिए है; कक्षा 10 से 12 में लाभ नवीनीकरण पर निर्भर है',
-                },
-            },
-            {
                 id: 'rule-nmmss-income',
                 field: 'annualHouseholdIncome',
                 operator: 'lte',
@@ -2072,6 +2056,16 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     en: 'Parental annual income must not exceed ₹3,50,000',
                     gu: 'માતાપિતાની વાર્ષિક આવક ₹૩,૫૦,૦૦૦ થી વધુ ન હોવી જોઈએ',
                     hi: 'माता-पिता की वार्षिक आय ₹3,50,000 से अधिक नहीं होनी चाहिए',
+                },
+            },
+        ],
+        manualChecks: [
+            {
+                id: 'rule-nmmss-education',
+                label: {
+                    en: 'Fresh selection is for eligible Class 9 students; continuation is subject to renewal in Classes 10 to 12',
+                    gu: 'નવી પસંદગી પાત્ર ધોરણ ૯ ના વિદ્યાર્થીઓ માટે છે; ધોરણ ૧૦ થી ૧૨ માં લાભ નવીનીકરણને આધીન છે',
+                    hi: 'नया चयन पात्र कक्षा 9 के विद्यार्थियों के लिए है; कक्षा 10 से 12 में लाभ नवीनीकरण पर निर्भर है',
                 },
             },
         ],
@@ -2215,9 +2209,9 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
             },
             {
                 id: 'rule-sc-prescholarship-caste',
-                field: 'casteCategory',
+                field: 'category',
                 operator: 'eq',
-                value: 'SC',
+                value: 'sc',
                 mandatory: true,
                 label: {
                     en: 'Must belong to the Scheduled Caste category',
@@ -2225,12 +2219,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     hi: 'अनुसूचित जाति श्रेणी से होना आवश्यक है',
                 },
             },
+        ],
+        manualChecks: [
             {
                 id: 'rule-sc-prescholarship-education',
-                field: 'educationLevel',
-                operator: 'in',
-                value: ['class_1', 'class_2', 'class_3', 'class_4', 'class_5', 'class_6', 'class_7', 'class_8', 'class_9', 'class_10'],
-                mandatory: true,
                 label: {
                     en: 'Must be studying in Classes 1 to 10',
                     gu: 'ધોરણ ૧ થી ૧૦ માં અભ્યાસ કરતા હોવા જરૂરી',
@@ -2358,26 +2350,14 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
             },
             {
                 id: 'rule-sarasvati-caste',
-                field: 'casteCategory',
+                field: 'category',
                 operator: 'eq',
-                value: 'SC',
+                value: 'sc',
                 mandatory: true,
                 label: {
                     en: 'Must belong to the Scheduled Caste category',
                     gu: 'અનુસૂચિત જાતિ શ્રેણીની હોવી જરૂરી',
                     hi: 'अनुसूचित जाति श्रेणी से होना आवश्यक है',
-                },
-            },
-            {
-                id: 'rule-sarasvati-education',
-                field: 'educationLevel',
-                operator: 'eq',
-                value: 'class_9',
-                mandatory: true,
-                label: {
-                    en: 'Must be studying in Standard 9',
-                    gu: 'ધોરણ ૯ માં અભ્યાસ કરતી હોવી જરૂરી',
-                    hi: 'कक्षा 9 में अध्ययनरत होना आवश्यक है',
                 },
             },
             {
@@ -2390,6 +2370,16 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     en: 'Annual family income must not exceed ₹6,00,000',
                     gu: 'કુટુંબની વાર્ષિક આવક ₹૬,૦૦,૦૦૦ થી વધુ ન હોવી જોઈએ',
                     hi: 'परिवार की वार्षिक आय ₹6,00,000 से अधिक नहीं होनी चाहिए',
+                },
+            },
+        ],
+        manualChecks: [
+            {
+                id: 'rule-sarasvati-education',
+                label: {
+                    en: 'Must be studying in Standard 9',
+                    gu: 'ધોરણ ૯ માં અભ્યાસ કરતી હોવી જરૂરી',
+                    hi: 'कक्षा 9 में अध्ययनरत होना आवश्यक है',
                 },
             },
         ],
@@ -2499,12 +2489,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
                     hi: 'गुजरात बोर्ड योजना की शर्तों के अंतर्गत शामिल होना आवश्यक है',
                 },
             },
+        ],
+        manualChecks: [
             {
                 id: 'rule-bocw-occupation',
-                field: 'occupation',
-                operator: 'eq',
-                value: 'construction_worker',
-                mandatory: true,
                 label: {
                     en: 'Parent or guardian must be a registered construction worker',
                     gu: 'માતા, પિતા અથવા વાલી નોંધાયેલા બાંધકામ શ્રમિક હોવા જરૂરી',
@@ -2513,10 +2501,6 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
             },
             {
                 id: 'rule-bocw-student',
-                field: 'occupation',
-                operator: 'eq',
-                value: 'student',
-                mandatory: true,
                 label: {
                     en: 'Benefit is intended for the eligible child of the registered worker',
                     gu: 'લાભ નોંધાયેલા શ્રમિકના પાત્ર બાળક માટે છે',
@@ -2599,7 +2583,7 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
         verification: {
             status: 'needs_review',
             reviewer: null,
-            note: 'The official Gujarat BOCW portal confirms education assistance for children of registered workers. Specific education-level benefit amounts, worker registration duration and renewal conditions are not encoded because the relevant detailed scheme rules must be checked before automation. Human sign-off pending.',
+            note: 'The official Gujarat BOCW portal confirms education assistance for children of registered workers. Manually confirm the parent or guardian’s registration and the child’s enrolment separately; the profile cannot evaluate those facts across two people. Specific education-level benefit amounts, worker registration duration and renewal conditions are not encoded because the relevant detailed scheme rules must be checked before automation. Human sign-off pending.',
         },
     },
 

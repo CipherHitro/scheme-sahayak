@@ -44,7 +44,7 @@ export function ProfileReview({
   const [memRelation, setMemRelation] = useState<'spouse' | 'child' | 'parent' | 'sibling' | 'other'>('spouse')
   const [memAge, setMemAge] = useState(30)
   const [memGender, setMemGender] = useState<'female' | 'male' | 'other'>('female')
-  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'retired_or_senior' | 'other'>('homemaker')
+  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'street_vendor' | 'retired_or_senior' | 'other'>('homemaker')
   const [memMarital, setMemMarital] = useState<'single' | 'married' | 'widowed' | 'divorced_or_separated'>('married')
 
   const handleSaveMember = (e: React.FormEvent) => {
@@ -230,6 +230,7 @@ export function ProfileReview({
                 <option value="student">Student</option>
                 <option value="farmer">Farmer</option>
                 <option value="salaried">Salaried</option>
+                <option value="street_vendor">{formatAnswerValue('occupation', 'street_vendor', language)}</option>
                 <option value="retired_or_senior">Retired / Senior</option>
                 <option value="other">Other</option>
               </select>

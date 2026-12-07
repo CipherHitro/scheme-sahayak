@@ -446,7 +446,7 @@ export const ResultsPage: FC = () => {
                   )}
 
                   {/* To Confirm */}
-                  {criteriaGrouping.confirm.length > 0 && (
+                  {(criteriaGrouping.confirm.length > 0 || !!selectedScheme.manualChecks?.length) && (
                     <div className="space-y-2">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-haldi-ink flex items-center gap-1.5">
                         <CircleHalf weight="fill" className="size-4 text-haldi" />
@@ -459,6 +459,14 @@ export const ResultsPage: FC = () => {
                             className="flex items-start gap-2 bg-haldi-soft/40 px-2.5 py-1.5 rounded-[6px]"
                           >
                             <span className="font-medium">{item.label}</span>
+                          </li>
+                        ))}
+                        {selectedScheme.manualChecks?.map((criterion) => (
+                          <li
+                            key={criterion.id}
+                            className="flex items-start gap-2 bg-haldi-soft/40 px-2.5 py-1.5 rounded-[6px]"
+                          >
+                            <span className="font-medium">{getLocText(criterion.label)}</span>
                           </li>
                         ))}
                       </ul>

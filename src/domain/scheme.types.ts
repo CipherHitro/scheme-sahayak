@@ -53,6 +53,8 @@ export interface SchemeRecord {
   benefitDescription: LocalisedText
   beneficiaryScope: 'individual' | 'household'
   rules: SchemeRule[]
+  /** Criteria the current profile cannot safely evaluate. */
+  manualChecks?: Pick<SchemeRule, 'id' | 'label' | 'explanation'>[]
   requiredDocuments: SchemeDocumentRequirement[]
   applicationSteps: Record<Language, string[]>
   applicationUrl: string | null

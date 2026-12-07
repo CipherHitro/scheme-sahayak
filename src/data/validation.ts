@@ -1,10 +1,9 @@
 import { z } from 'zod'
 import { PROFILE_FIELDS } from '../domain/profile.fields'
-import type { RuleField } from '../domain/profile.types'
+import { OCCUPATIONS, type BeneficiaryProfile, type RuleField } from '../domain/profile.types'
 import { DOCUMENT_CATALOG_MAP } from './documentCatalog'
 import type { DocumentTypeId } from '../domain/document.types'
 import type { SchemeRecord } from '../domain/scheme.types'
-import type { BeneficiaryProfile } from '../domain/profile.types'
 import type { SampleHelperFamily } from './helperFamilies'
 
 export const LocalisedTextSchema = z.object({
@@ -109,6 +108,11 @@ export const SchemeRecordSchema = z
         message: 'Scheme must contain at least one mandatory rule',
       }
     ),
+    manualChecks: z.array(z.object({
+      id: z.string().min(1),
+      label: LocalisedTextSchema,
+      explanation: LocalisedTextSchema.optional(),
+    })).optional(),
     requiredDocuments: z.array(SchemeDocumentRequirementSchema),
     applicationSteps: z.object({
       en: z.array(z.string().min(1)),
@@ -131,6 +135,13 @@ export const SchemeRecordSchema = z
     }),
   })
   .superRefine((data, ctx) => {
+    if (data.manualChecks?.length && data.verification.status !== 'needs_review') {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['verification', 'status'],
+        message: 'Schemes with manual checks must remain marked as needs_review',
+      })
+    }
     // lastVerifiedAt must be null unless verified
     if (data.verification.status !== 'verified' && data.lastVerifiedAt !== null) {
       ctx.addIssue({
@@ -148,17 +159,7 @@ export const BeneficiaryProfileSchema = z.object({
   age: z.number().nullable(),
   gender: z.enum(['female', 'male', 'other', 'unknown']),
   maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced_or_separated', 'unknown']),
-  occupation: z.enum([
-    'student',
-    'farmer',
-    'self_employed',
-    'salaried',
-    'unemployed',
-    'homemaker',
-    'retired_or_senior',
-    'other',
-    'unknown',
-  ]),
+  occupation: z.enum(OCCUPATIONS),
   educationLevel: z.enum([
     'below_class_8',
     'class_8_to_10',
@@ -192,17 +193,7 @@ export const BeneficiaryProfileSchema = z.object({
       age: z.number().nullable(),
       gender: z.enum(['female', 'male', 'other', 'unknown']),
       maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced_or_separated', 'unknown']),
-      occupation: z.enum([
-        'student',
-        'farmer',
-        'self_employed',
-        'salaried',
-        'unemployed',
-        'homemaker',
-        'retired_or_senior',
-        'other',
-        'unknown',
-      ]),
+      occupation: z.enum(OCCUPATIONS),
       educationLevel: z.enum([
         'below_class_8',
         'class_8_to_10',

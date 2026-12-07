@@ -169,6 +169,10 @@ export const QUESTION_DEFS: QuestionDef[] = [
         },
       },
       {
+        value: 'street_vendor',
+        label: { en: 'Street vendor', gu: 'શેરી વિક્રેતા', hi: 'पथ विक्रेता' },
+      },
+      {
         value: 'self_employed',
         label: {
           en: 'Self-employed / Artisan / Small Business',
@@ -467,6 +471,49 @@ export const QUESTION_DEFS: QuestionDef[] = [
           gu: 'મને ખાતરી નથી',
           hi: 'मुझे जानकारी नहीं है',
         },
+      },
+    ],
+  },
+  {
+    field: 'category',
+    title: {
+      en: 'What is your social category?',
+      gu: 'આપની સામાજિક શ્રેણી (કેટેગરી) કઈ છે?',
+      hi: 'आपकी सामाजिक श्रेणी (वर्ग) क्या है?',
+    },
+    helperText: {
+      en: 'Certain state scholarships and subsidies are reserved for SC, ST, SEBC, or EWS categories.',
+      gu: 'અમુક રાજ્ય શિષ્યવૃત્તિઓ અને સહાય SC, ST, SEBC અથવા EWS વર્ગ માટે અનામત હોય છે.',
+      hi: 'कुछ राज्य छात्रवृत्तियां एवं सहायता SC, ST, SEBC या EWS वर्गों के लिए आरक्षित हैं।',
+    },
+    options: [
+      {
+        value: 'general',
+        label: { en: 'General (Open)', gu: 'સામાન્ય (General)', hi: 'सामान्य (General)' },
+      },
+      {
+        value: 'sc',
+        label: { en: 'Scheduled Caste (SC)', gu: 'અનુસૂચિત જાતિ (SC)', hi: 'अनुसूचित जाति (SC)' },
+      },
+      {
+        value: 'st',
+        label: { en: 'Scheduled Tribe (ST)', gu: 'અનુસૂચિત જનજાતિ (ST)', hi: 'अनुसूचित जनजाति (ST)' },
+      },
+      {
+        value: 'sebc',
+        label: { en: 'SEBC / OBC', gu: 'સામાજિક અને શૈક્ષણિક રીતે પછાત વર્ગ (SEBC / OBC)', hi: 'SEBC / OBC (अन्य पिछड़ा वर्ग)' },
+      },
+      {
+        value: 'ews',
+        label: { en: 'Economically Weaker Section (EWS)', gu: 'આર્થિક રીતે નબળા વર્ગ (EWS)', hi: 'आर्थिक रूप से कमजोर वर्ग (EWS)' },
+      },
+      {
+        value: 'other',
+        label: { en: 'Other category', gu: 'અન્ય શ્રેણી', hi: 'अन्य श्रेणी' },
+      },
+      {
+        value: 'unknown',
+        label: { en: "I don't know", gu: 'મને ખાતરી નથી', hi: 'मुझे जानकारी नहीं है' },
       },
     ],
   },
