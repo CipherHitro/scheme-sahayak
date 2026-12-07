@@ -629,6 +629,9 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         </MemoryRouter>
       )
 
+      expect(
+        screen.getByPlaceholderText(/e\.g\. Scholarship, Pension, PM-KISAN/i)
+      ).toBeInTheDocument()
       expect(screen.getAllByText(/Documents you have \(2\)/i).length).toBeGreaterThanOrEqual(1)
       expect(screen.getAllByText(/Still required \(\d+\)/i).length).toBeGreaterThanOrEqual(1)
 

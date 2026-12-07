@@ -71,12 +71,19 @@ export function CatalogPage() {
 
         <label className="block space-y-1.5 text-sm font-semibold">
           <span>{t.catalog.search}</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            className="block w-full min-h-12 rounded-control border border-line bg-paper px-3 text-base"
-          />
+          <div className="relative">
+            <MagnifyingGlass
+              className="size-4 text-ink-2 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t.catalog.searchPlaceholder}
+              className="block w-full min-h-12 rounded-control border border-line bg-paper pl-9 pr-3 text-base placeholder:text-ink-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel"
+            />
+          </div>
         </label>
 
         <p className="text-sm text-ink-2" role="status">

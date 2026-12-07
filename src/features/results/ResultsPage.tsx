@@ -7,6 +7,7 @@ import {
   CheckCircle,
   CircleHalf,
   FileText,
+  MagnifyingGlass,
   MinusCircle,
   SlidersHorizontal,
   SpeakerHigh,
@@ -220,12 +221,19 @@ export const ResultsPage: FC = () => {
 
           <label className="block space-y-1.5 text-sm font-semibold">
             <span>{t('catalog.search', undefined, language)}</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              className="block w-full min-h-12 rounded-control border border-line bg-paper px-3 text-base"
-            />
+            <div className="relative">
+              <MagnifyingGlass
+                className="size-4 text-ink-2 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t('catalog.searchPlaceholder', undefined, language)}
+                className="block w-full min-h-12 rounded-control border border-line bg-paper pl-9 pr-3 text-base placeholder:text-ink-2/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel"
+              />
+            </div>
           </label>
           <label className="flex min-h-12 items-center gap-3 text-sm font-medium">
             <input
@@ -369,8 +377,9 @@ export const ResultsPage: FC = () => {
           {selectedScheme && selectedEvaluation ? (
             <article
               aria-label={getLocText(selectedScheme.name)}
-              className="bg-paper border border-line rounded-[14px] p-6 space-y-6 shadow-none"
+              className="bg-paper border border-line rounded-[14px] shadow-none flex flex-col max-h-[calc(100vh-3rem)] overflow-hidden"
             >
+              <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6">
               {/* Header */}
               <div className="space-y-3 pb-4 border-b border-line">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -603,8 +612,10 @@ export const ResultsPage: FC = () => {
                 return null
               })()}
 
-              {/* Action Buttons */}
-              <div className="space-y-3 pt-4 border-t border-line">
+              </div>
+
+              {/* Action Buttons (Pinned Footer so it never gets clipped off screen) */}
+              <div className="shrink-0 space-y-2.5 px-6 py-4 border-t border-line bg-paper">
                 <Button
                   fullWidth
                   size="default"
@@ -620,7 +631,7 @@ export const ResultsPage: FC = () => {
                     href={selectedScheme.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-neel hover:text-neel-700 py-2 underline"
+                    className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-neel hover:text-neel-700 py-1 underline"
                   >
                     <span>{t('results.officialSource', undefined, language)}</span>
                     <ArrowSquareOut className="size-4" />
@@ -628,7 +639,7 @@ export const ResultsPage: FC = () => {
                 )}
 
                 {/* Disclaimer line */}
-                <p className="text-xs text-ink-2 text-center pt-1 select-none">
+                <p className="text-xs text-ink-2 text-center select-none">
                   {t('common.guidanceDisclaimer', undefined, language)}
                 </p>
               </div>
