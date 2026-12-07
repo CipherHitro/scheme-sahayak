@@ -19,9 +19,12 @@ export interface QuestionStepProps {
   totalQuestions: number
   value: unknown
   onSelectAnswer: (val: unknown) => void
+  onSelectAndAdvance?: (val: unknown) => void
   onNext: () => void
   onBack: () => void
   isLastQuestion: boolean
+  isVoiceModalOpen?: boolean
+  onVoiceModalOpenChange?: (open: boolean) => void
 }
 
 export function QuestionStep({
@@ -30,13 +33,18 @@ export function QuestionStep({
   totalQuestions,
   value,
   onSelectAnswer,
+  onSelectAndAdvance,
   onNext,
   onBack,
   isLastQuestion,
+  isVoiceModalOpen: controlledVoiceOpen,
+  onVoiceModalOpenChange,
 }: QuestionStepProps) {
   const { t, language } = useTranslation()
   const [ageInput, setAgeInput] = useState(typeof value === 'number' ? String(value) : '')
-  const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false)
+  const [localVoiceOpen, setLocalVoiceOpen] = useState(false)
+  const isVoiceModalOpen = controlledVoiceOpen ?? localVoiceOpen
+  const setIsVoiceModalOpen = onVoiceModalOpenChange ?? setLocalVoiceOpen
   const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
 
   const progressPercent = Math.min(100, Math.round((currentNumber / totalQuestions) * 100))
@@ -101,14 +109,17 @@ export function QuestionStep({
               </button>
             )}
 
-            {question.inputType !== 'number' && <button
+            <button
               type="button"
-              onClick={() => setIsVoiceModalOpen(true)}
+              onClick={() => {
+                stop()
+                setIsVoiceModalOpen(true)
+              }}
               aria-label={t.voice.speakAnswerTitle}
               className="p-2 rounded-[8px] text-neel hover:bg-salt-2 transition-colors cursor-pointer min-h-[48px] min-w-[48px] flex items-center justify-center"
             >
               <Microphone className="size-5 text-neel" aria-hidden="true" />
-            </button>}
+            </button>
           </div>
         </div>
 
@@ -242,9 +253,15 @@ export function QuestionStep({
         onClose={() => setIsVoiceModalOpen(false)}
         questionTitle={questionTitle}
         options={question.options}
+        mode={question.inputType === 'number' ? 'age' : 'options'}
         onConfirmAnswer={(val) => {
-          onSelectAnswer(val)
-          setIsVoiceModalOpen(false)
+          setAgeInput(typeof val === 'number' ? String(val) : '')
+          if (onSelectAndAdvance) {
+            onSelectAndAdvance(val)
+          } else {
+            onSelectAnswer(val)
+            setIsVoiceModalOpen(false)
+          }
         }}
         language={language}
       />

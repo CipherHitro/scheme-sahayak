@@ -9,6 +9,8 @@ import {
   FileText,
   MinusCircle,
   SlidersHorizontal,
+  SpeakerHigh,
+  Stop,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
@@ -19,6 +21,8 @@ import { SubjectSwitcher } from '../../components/domain/SubjectSwitcher'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { useJourney } from '../../app/journey-context'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
+import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { SCHEMES_BY_ID as schemesById, SCHEMES_DATASET } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { evaluateScheme, sortEvaluations } from '../../domain/eligibility/evaluator'
@@ -93,6 +97,8 @@ export const ResultsPage: FC = () => {
 
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
   const [query, setQuery] = useState('')
+  const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
+  const [speakingSchemeId, setSpeakingSchemeId] = useState<string | null>(null)
   const searchableEvaluations = sortedEvaluations.filter(({ schemeId }) => {
     const scheme = schemesById.get(schemeId)
     return scheme && matchesSchemeQuery(scheme, query)
@@ -281,17 +287,50 @@ export const ResultsPage: FC = () => {
               {filteredEvaluations.map((evaluation) => {
                 const scheme = schemesById.get(evaluation.schemeId)
                 if (!scheme) return null
+                const isSchemeSpeaking = isSpeaking && speakingSchemeId === scheme.id
+                const schemeTitle = getLocText(scheme.name)
 
                 return (
-                  <SchemeRow
-                    key={evaluation.schemeId}
-                    scheme={scheme}
-                    evaluation={evaluation}
-                    language={language}
-                    selected={evaluation.schemeId === activeSelectedId}
-                    onClick={() => handleSchemeClick(evaluation.schemeId)}
-                    animateDots={!hasAnimated}
-                  />
+                  <div key={evaluation.schemeId} className="flex items-stretch">
+                    <SchemeRow
+                      scheme={scheme}
+                      evaluation={evaluation}
+                      language={language}
+                      selected={evaluation.schemeId === activeSelectedId}
+                      onClick={() => handleSchemeClick(evaluation.schemeId)}
+                      animateDots={!hasAnimated}
+                      className="flex-1 min-w-0"
+                    />
+                    {isTtsSupported && (
+                      <div className="flex items-center pr-3 bg-inherit" data-no-read>
+                        <button
+                          type="button"
+                          aria-label={isSchemeSpeaking ? t('voice.stopReading', undefined, language) : t('voice.listenSchemeAria', { name: schemeTitle }, language)}
+                          onClick={() => {
+                            if (isSchemeSpeaking) {
+                              stop()
+                              setSpeakingSchemeId(null)
+                            } else {
+                              setSpeakingSchemeId(scheme.id)
+                              speak(buildSchemeSpeechText(scheme, language), language)
+                            }
+                          }}
+                          className={cn(
+                            'size-11 shrink-0 rounded-[10px] border flex items-center justify-center transition-colors cursor-pointer',
+                            isSchemeSpeaking
+                              ? 'bg-neel text-paper border-neel'
+                              : 'bg-paper text-neel border-line hover:bg-salt-2',
+                          )}
+                        >
+                          {isSchemeSpeaking ? (
+                            <Stop weight="fill" className="size-4" aria-hidden="true" />
+                          ) : (
+                            <SpeakerHigh className="size-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 )
               })}
             </div>
@@ -334,6 +373,27 @@ export const ResultsPage: FC = () => {
                   <StatusBadge status={selectedEvaluation.profileMatch ?? selectedEvaluation.state} language={language} />
                 </div>
                 <p className="text-sm text-ink-2">{t('catalog.reviewPending', undefined, language)}</p>
+
+                {isTtsSupported && (
+                  <div data-no-read>
+                    <Button
+                      size="compact"
+                      variant={isSpeaking && speakingSchemeId === selectedScheme.id ? 'primary' : 'secondary'}
+                      icon={isSpeaking && speakingSchemeId === selectedScheme.id ? <Stop weight="fill" /> : <SpeakerHigh />}
+                      onClick={() => {
+                        if (isSpeaking && speakingSchemeId === selectedScheme.id) {
+                          stop()
+                          setSpeakingSchemeId(null)
+                        } else {
+                          setSpeakingSchemeId(selectedScheme.id)
+                          speak(buildSchemeSpeechText(selectedScheme, language), language)
+                        }
+                      }}
+                    >
+                      {t(isSpeaking && speakingSchemeId === selectedScheme.id ? 'voice.stopReading' : 'voice.listenScheme', undefined, language)}
+                    </Button>
+                  </div>
+                )}
 
                 {/* DotRow with text count */}
                 {selectedEvaluation.checks.length > 0 && (

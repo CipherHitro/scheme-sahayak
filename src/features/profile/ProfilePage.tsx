@@ -33,6 +33,7 @@ export function ProfilePage() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isReviewMode, setIsReviewMode] = useState(false)
   const [returnToReviewAfterEdit, setReturnToReviewAfterEdit] = useState(false)
+  const [isVoiceFlowActive, setIsVoiceFlowActive] = useState(false)
 
   // Dynamically recompute active questions based on current answers and loaded schemes
   const activeQuestions = useMemo(() => {
@@ -49,6 +50,30 @@ export function ProfilePage() {
       ...prev,
       [currentQuestion.field]: val,
     }))
+  }
+
+  const handleSelectAndAdvance = (val: unknown) => {
+    if (!currentQuestion) return
+    const nextAnswers: Partial<BeneficiaryProfile> = {
+      ...answers,
+      [currentQuestion.field]: val,
+    }
+    setAnswers(nextAnswers)
+
+    if (returnToReviewAfterEdit) {
+      setReturnToReviewAfterEdit(false)
+      setIsReviewMode(true)
+      setIsVoiceFlowActive(false)
+      return
+    }
+
+    const nextQuestions = getActiveQuestions(SCHEMES_DATASET, nextAnswers)
+    if (currentIndex >= nextQuestions.length - 1) {
+      setIsReviewMode(true)
+      setIsVoiceFlowActive(false)
+    } else {
+      setCurrentIndex((prev) => prev + 1)
+    }
   }
 
   const handleNext = () => {
@@ -165,9 +190,12 @@ export function ProfilePage() {
             totalQuestions={totalQuestions}
             value={answers[currentQuestion.field as keyof BeneficiaryProfile]}
             onSelectAnswer={handleSelectAnswer}
+            onSelectAndAdvance={handleSelectAndAdvance}
             onNext={handleNext}
             onBack={handleBack}
             isLastQuestion={isLastQuestion}
+            isVoiceModalOpen={isVoiceFlowActive}
+            onVoiceModalOpenChange={setIsVoiceFlowActive}
           />
         ) : (
           <div className="text-center py-8">

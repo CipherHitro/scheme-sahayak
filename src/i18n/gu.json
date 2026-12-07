@@ -312,7 +312,15 @@
     "startSpeaking": "બોલવાનું શરૂ કરો",
     "experimentalNotice": "વેબ સ્પીચ પ્રારંભિક સુવિધા: ચોકસાઈ બ્રાઉઝરના લેંગ્વેજ મૉડલ પર આધારિત છે. ટચ બટન હંમેશા ઉપલબ્ધ છે.",
     "readQuestion": "પ્રશ્ન સાંભળો",
-    "stopReading": "વાંચન બંધ કરો"
+    "stopReading": "વાંચન બંધ કરો",
+    "listenPage": "આ પેજ સાંભળો",
+    "listenScheme": "આ યોજના સાંભળો",
+    "listenSchemeAria": "{name} સાંભળો",
+    "askingQuestion": "{question}. કૃપા કરીને આપનો જવાબ અથવા વિકલ્પ નંબર બોલો.",
+    "retryChooseAgain": "આપેલો જવાબ કોઈ વિકલ્પ સાથે મેળ ખાતો નથી. કૃપા કરીને ફરીથી સ્પષ્ટ બોલીને વિકલ્પ પસંદ કરો.",
+    "retryNoSpeech": "કોઈ જવાબ સંભળાયો નથી. કૃપા કરીને આપનો વિકલ્પ ફરીથી બોલો.",
+    "readingQuestionStatus": "પ્રશ્ન વાંચી રહ્યા છીએ…",
+    "skipToSpeak": "હવે બોલો"
   },
   "catalog": {
     "browse": "યોજનાઓ જુઓ",

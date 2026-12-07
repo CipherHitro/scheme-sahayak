@@ -312,7 +312,15 @@
     "startSpeaking": "Start speaking",
     "experimentalNotice": "Web Speech Prototype: Recognition accuracy depends on browser language models. Touch controls remain fully available.",
     "readQuestion": "Listen to question",
-    "stopReading": "Stop reading"
+    "stopReading": "Stop reading",
+    "listenPage": "Listen to this page",
+    "listenScheme": "Listen to this scheme",
+    "listenSchemeAria": "Listen to {name}",
+    "askingQuestion": "{question}. Please say your choice or option number.",
+    "retryChooseAgain": "That did not match an option. Please choose again by speaking clearly.",
+    "retryNoSpeech": "I did not hear an answer. Please speak your choice again.",
+    "readingQuestionStatus": "Reading question aloud…",
+    "skipToSpeak": "Speak now"
   },
   "catalog": {
     "browse": "Browse schemes",

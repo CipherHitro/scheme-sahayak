@@ -312,7 +312,15 @@
     "startSpeaking": "बोलना शुरू करें",
     "experimentalNotice": "वेब स्पीच प्रोटोटाइप: पहचान की सटीकता ब्राउज़र भाषा मॉडल पर निर्भर करती है। टच बटन हमेशा उपलब्ध हैं।",
     "readQuestion": "प्रश्न सुनें",
-    "stopReading": "पढ़ना बंद करें"
+    "stopReading": "पढ़ना बंद करें",
+    "listenPage": "यह पेज सुनें",
+    "listenScheme": "यह योजना सुनें",
+    "listenSchemeAria": "{name} सुनें",
+    "askingQuestion": "{question}. कृपया अपना उत्तर या विकल्प संख्या बोलें।",
+    "retryChooseAgain": "यह उत्तर किसी विकल्प से मेल नहीं खाया। कृपया फिर से स्पष्ट बोलकर विकल्प चुनें।",
+    "retryNoSpeech": "कोई उत्तर सुनाई नहीं दिया। कृपया अपना विकल्प फिर से बोलें।",
+    "readingQuestionStatus": "प्रश्न पढ़कर सुनाया जा रहा है…",
+    "skipToSpeak": "अब बोलें"
   },
   "catalog": {
     "browse": "योजनाएँ देखें",

@@ -1,4 +1,3 @@
-import { useEffect, useState, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -13,6 +12,7 @@ import {
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
 import { useJourney } from '../../app/journey-context'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
 import { useTranslation } from '../../i18n'
 
 export function ConsentPage() {
@@ -20,31 +20,15 @@ export function ConsentPage() {
   const [params] = useSearchParams()
   const { consentGiven, setConsentGiven, currentProfile, language } = useJourney()
   const { t } = useTranslation()
+  const { isSupported: speechSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
 
-  const [isSpeaking, setIsSpeaking] = useState(false)
-  const [speechSupported] = useState(() => {
-    return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
-  })
-
-  // Cancel any active speech on unmount
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
-    }
-  }, [])
-
-  const handleToggleSpeech = useCallback(() => {
-    if (!speechSupported || typeof window === 'undefined') return
+  const handleToggleSpeech = () => {
+    if (!speechSupported) return
 
     if (isSpeaking) {
-      window.speechSynthesis.cancel()
-      setIsSpeaking(false)
+      stop()
       return
     }
-
-    window.speechSynthesis.cancel()
 
     const readText = [
       t.consent.title,
@@ -59,23 +43,8 @@ export function ConsentPage() {
       t.consent.checkboxLabel,
     ].join('. ')
 
-    const utterance = new SpeechSynthesisUtterance(readText)
-
-    // Language mapping
-    if (language === 'gu') {
-      utterance.lang = 'gu-IN'
-    } else if (language === 'hi') {
-      utterance.lang = 'hi-IN'
-    } else {
-      utterance.lang = 'en-IN'
-    }
-
-    utterance.onend = () => setIsSpeaking(false)
-    utterance.onerror = () => setIsSpeaking(false)
-
-    setIsSpeaking(true)
-    window.speechSynthesis.speak(utterance)
-  }, [isSpeaking, speechSupported, language, t])
+    speak(readText, language)
+  }
 
   const handleContinue = () => {
     if (!consentGiven) return

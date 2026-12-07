@@ -13,6 +13,7 @@ import {
   ArrowCounterClockwise,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { DotRow } from '../../components/domain/DotRow'
 import { useJourney } from '../../app/journey-context'
@@ -198,13 +199,16 @@ export function HelperPage() {
 
         {/* Page Title & Mission */}
         <header className="space-y-2">
-          <div className="flex items-center gap-3">
-            <div className="size-11 rounded-[10px] bg-neel text-paper flex items-center justify-center shrink-0">
-              <UsersThree className="size-6" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="size-11 rounded-[10px] bg-neel text-paper flex items-center justify-center shrink-0">
+                <UsersThree className="size-6" aria-hidden="true" />
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
+                {tr.helper.title}
+              </h1>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
-              {tr.helper.title}
-            </h1>
+            <PageListen variant="ghost" />
           </div>
           <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
             {tr.helper.subtitle}

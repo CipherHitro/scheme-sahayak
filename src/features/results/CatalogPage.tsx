@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight, GraduationCap, Heart, MagnifyingGlass, PersonSimpleCircle,
-  Tractor, User, UsersThree,
+  SpeakerHigh, Stop, Tractor, User, UsersThree,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { SCHEMES_DATASET } from '../../data/schemes'
 import { SCHEME_AUDIENCES, type SchemeAudience } from '../../domain/scheme.types'
 import { matchesSchemeQuery } from '../../domain/scheme-search'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
+import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { useTranslation } from '../../i18n'
 import { cn } from '../../lib/utils'
 
@@ -20,6 +23,8 @@ export function CatalogPage() {
   const { t, language } = useTranslation()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
+  const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
+  const [speakingSchemeId, setSpeakingSchemeId] = useState<string | null>(null)
   const group = SCHEME_AUDIENCES.find((item) => item === params.get('group')) ?? 'all'
   const results = SCHEMES_DATASET.filter((scheme) =>
     (group === 'all' || scheme.catalog?.audiences.includes(group)) &&
@@ -34,7 +39,10 @@ export function CatalogPage() {
     <AppShell>
       <section className="space-y-5" aria-labelledby="catalog-title">
         <header className="space-y-2">
-          <h1 id="catalog-title" className="text-3xl font-bold leading-tight">{t.catalog.browse}</h1>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h1 id="catalog-title" className="text-3xl font-bold leading-tight">{t.catalog.browse}</h1>
+            <PageListen variant="ghost" />
+          </div>
           <p className="text-base leading-relaxed text-ink-2">{t.catalog.browseIntro}</p>
         </header>
         <fieldset className="space-y-3 min-w-0">
@@ -77,20 +85,52 @@ export function CatalogPage() {
 
         {results.length === 0 ? <p>{t.catalog.empty}</p> : (
           <ul className="rounded-panel border border-line bg-paper divide-y divide-line">
-            {results.map((scheme) => (
-              <li key={scheme.id}>
-                <Link
-                  to={`/schemes/${scheme.id}?browse=${group}`}
-                  className="flex items-center justify-between gap-3 p-4 min-h-12 hover:bg-salt-2"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-lg font-semibold leading-snug">{scheme.name[language]}</span>
-                    <span className="block text-sm text-ink-2">{scheme.department[language]}</span>
-                  </span>
-                  <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+            {results.map((scheme) => {
+              const isSchemeSpeaking = isSpeaking && speakingSchemeId === scheme.id
+              const schemeTitle = scheme.name[language] ?? scheme.name.en
+              return (
+                <li key={scheme.id} className="flex items-center">
+                  <Link
+                    to={`/schemes/${scheme.id}?browse=${group}`}
+                    className="flex-1 min-w-0 flex items-center justify-between gap-3 p-4 min-h-12 hover:bg-salt-2"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-lg font-semibold leading-snug">{schemeTitle}</span>
+                      <span className="block text-sm text-ink-2">{scheme.department[language]}</span>
+                    </span>
+                    <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+                  </Link>
+                  {isTtsSupported && (
+                    <button
+                      type="button"
+                      data-no-read
+                      aria-label={isSchemeSpeaking ? t.voice.stopReading : t('voice.listenSchemeAria', { name: schemeTitle })}
+                      onClick={() => {
+                        if (isSchemeSpeaking) {
+                          stop()
+                          setSpeakingSchemeId(null)
+                        } else {
+                          setSpeakingSchemeId(scheme.id)
+                          speak(buildSchemeSpeechText(scheme, language), language)
+                        }
+                      }}
+                      className={cn(
+                        'mr-3 size-11 shrink-0 rounded-[10px] border flex items-center justify-center transition-colors cursor-pointer',
+                        isSchemeSpeaking
+                          ? 'bg-neel text-paper border-neel'
+                          : 'bg-paper text-neel border-line hover:bg-salt-2',
+                      )}
+                    >
+                      {isSchemeSpeaking ? (
+                        <Stop weight="fill" className="size-4" aria-hidden="true" />
+                      ) : (
+                        <SpeakerHigh className="size-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         )}
       </section>

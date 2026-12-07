@@ -12,6 +12,7 @@ import {
   Scan,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { DotRow } from '../../components/domain/DotRow'
@@ -140,9 +141,12 @@ export function ChecklistPage() {
 
         {/* Screen Header */}
         <header className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-neel tracking-tight">
-            {t('checklist.title', undefined, language)}: {checklist.schemeName}
-          </h1>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h1 className="text-xl sm:text-2xl font-bold text-neel tracking-tight">
+              {t('checklist.title', undefined, language)}: {checklist.schemeName}
+            </h1>
+            <PageListen variant="ghost" className="no-print" />
+          </div>
           <p className="text-xs sm:text-sm text-ink-2">
             {t('checklist.subtitle', undefined, language)}
           </p>

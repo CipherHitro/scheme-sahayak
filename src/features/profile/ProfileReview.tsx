@@ -8,6 +8,7 @@ import {
   Trash,
 } from '@phosphor-icons/react'
 import { Button } from '../../components/ui/Button'
+import { PageListen } from '../../components/layout/PageListen'
 import type { QuestionDef } from '../../domain/question.defs'
 import { formatAnswerValue } from '../../domain/question.defs'
 import type { BeneficiaryProfile, FamilyMember } from '../../domain/profile.types'
@@ -69,9 +70,12 @@ export function ProfileReview({
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
-          {t.profile.reviewTitle}
-        </h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
+            {t.profile.reviewTitle}
+          </h1>
+          <PageListen variant="ghost" pageKey="review" />
+        </div>
         <p className="text-sm text-ink-2 leading-relaxed">
           {t.profile.reviewSubtitle}
         </p>

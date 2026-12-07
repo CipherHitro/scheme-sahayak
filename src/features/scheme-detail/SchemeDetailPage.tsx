@@ -23,6 +23,7 @@ import { DotRow } from '../../components/domain/DotRow'
 import { DocumentRow } from '../../components/domain/DocumentRow'
 import { CatalogFacts } from './CatalogFacts'
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
+import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { useJourney } from '../../app/journey-context'
 import { SCHEMES_BY_ID } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
@@ -146,7 +147,6 @@ export const SchemeDetailPage: FC = () => {
   const departmentName = getLocText(scheme.department)
   const summaryText = getLocText(scheme.summary)
   const benefitText = getLocText(scheme.benefitDescription)
-  const catalog = scheme.catalog
   const appSteps = scheme.applicationSteps[language] ?? scheme.applicationSteps.en ?? []
 
   return (
@@ -181,17 +181,17 @@ export const SchemeDetailPage: FC = () => {
               {t('results.editAnswersBtn', undefined, language)}
             </Button>
           )}
-          {isSupported && catalog && (
+          {isSupported && (
             <Button
               size="compact"
-              variant="secondary"
-              icon={isSpeaking ? <Stop /> : <SpeakerHigh />}
+              variant={isSpeaking ? 'primary' : 'secondary'}
+              icon={isSpeaking ? <Stop weight="fill" /> : <SpeakerHigh />}
               onClick={() => {
                 if (isSpeaking) stop()
-                else speak([schemeName, summaryText, ...catalog.eligibility.map((line) => line[language])].join(' '), language)
+                else speak(buildSchemeSpeechText(scheme, language), language)
               }}
             >
-              {t(isSpeaking ? 'voice.stopReading' : 'catalog.readDetails', undefined, language)}
+              {t(isSpeaking ? 'voice.stopReading' : 'voice.listenScheme', undefined, language)}
             </Button>
           )}
         </div>

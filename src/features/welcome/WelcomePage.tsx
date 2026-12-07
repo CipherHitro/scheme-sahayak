@@ -16,6 +16,7 @@ import {
   Heart,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { BandhaniBand } from '../../components/ui/BandhaniBand'
 import { useJourney } from '../../app/journey-context'
@@ -63,6 +64,7 @@ export function WelcomePage() {
           <p className="text-base text-ink-2 leading-relaxed">
             {t.welcome.description}
           </p>
+          <PageListen variant="ghost" />
         </header>
 
         {/* Primary and Secondary Actions */}

@@ -1,11 +1,16 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import {
   getSpeechLocale,
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
   matchTranscriptToOption,
+  parseSpokenAge,
 } from '../lib/speech'
+import { buildSchemeSpeechText, joinSpeechLines, splitSpeechText, visiblePageText } from '../lib/page-speech'
+import { SCHEMES_DATASET } from '../data/schemes'
+import { AppShell } from '../components/layout/AppShell'
+import { PageListen } from '../components/layout/PageListen'
 import { VoiceInputModal } from '../features/voice/VoiceInputModal'
 import { JourneyProvider } from '../app/JourneyContext'
 import type { QuestionOption } from '../domain/question.defs'
@@ -134,6 +139,21 @@ describe('Phase 13: Voice Enhancement & Web Speech APIs', () => {
       expect(matchedEn?.value).toBe('farmer')
     })
 
+    it('matches numbered choices, "I don\'t know" safely, and spoken ages', () => {
+      expect(matchTranscriptToOption('option 2', categoryOptions, 'en')?.value).toBe('student')
+      expect(matchTranscriptToOption('વિકલ્પ ત્રણ', categoryOptions, 'gu')?.value).toBe('senior')
+      expect(matchTranscriptToOption('विकल्प दो', categoryOptions, 'hi')?.value).toBe('student')
+
+      const withUnknown: QuestionOption[] = [
+        ...booleanOptions,
+        { value: 'unknown', label: { en: "I don't know", gu: 'મને ખબર નથી', hi: 'मुझे जानकारी नहीं है' } },
+      ]
+      expect(matchTranscriptToOption("I don't know", withUnknown, 'en')?.value).toBe('unknown')
+      expect(parseSpokenAge('I am 24 years old')).toBe(24)
+      expect(parseSpokenAge('મારી ઉંમર ૬૯ વર્ષ છે')).toBe(69)
+      expect(parseSpokenAge('150')).toBeUndefined()
+    })
+
     it('returns null on empty string or unrecognized transcript', () => {
       expect(matchTranscriptToOption('', booleanOptions, 'en')).toBeNull()
       expect(matchTranscriptToOption('random gibberish 12345', booleanOptions, 'en')).toBeNull()
@@ -201,6 +221,230 @@ describe('Phase 13: Voice Enhancement & Web Speech APIs', () => {
       const closeBtns = screen.getAllByRole('button', { name: /Close|બંધ કરો/i })
       fireEvent.click(closeBtns[0])
       expect(handleClose).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  describe('Page & Scheme Read-Aloud', () => {
+    const originalSpeechSynthesis = window.speechSynthesis
+    const originalUtterance = window.SpeechSynthesisUtterance
+
+    afterEach(() => {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: originalSpeechSynthesis,
+      })
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        configurable: true,
+        writable: true,
+        value: originalUtterance,
+      })
+      if (!originalSpeechSynthesis) {
+        delete (window as unknown as Record<string, unknown>).speechSynthesis
+      }
+      if (!originalUtterance) {
+        delete (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance
+      }
+    })
+
+    it('splits long text into bounded chunks and extracts visible page text cleanly', () => {
+      const longText = `${'A'.repeat(120)}. ${'B'.repeat(120)}.`
+      const chunks = splitSpeechText(longText, 180)
+      expect(chunks).toHaveLength(2)
+      expect(chunks.every((c) => c.length <= 180)).toBe(true)
+
+      render(
+        <main>
+          <h1>Welcome</h1>
+          <p hidden>Hidden</p>
+          <button data-no-read>Listen</button>
+          <details>
+            <summary>Documents</summary>
+            <p>Inside collapsed details</p>
+          </details>
+          <p>Check eligibility</p>
+        </main>,
+      )
+      const lines = visiblePageText(screen.getByRole('main'))
+      expect(lines).toEqual(['Welcome', 'Documents', 'Check eligibility'])
+      expect(joinSpeechLines(lines)).toBe('Welcome. Documents. Check eligibility.')
+    })
+
+    it('builds localized scheme speech text in English, Gujarati, and Hindi', () => {
+      const scheme = SCHEMES_DATASET[0]
+      expect(buildSchemeSpeechText(scheme, 'en')).toContain(scheme.name.en)
+      expect(buildSchemeSpeechText(scheme, 'gu')).toContain(scheme.name.gu)
+      expect(buildSchemeSpeechText(scheme, 'hi')).toContain(scheme.name.hi)
+    })
+
+    it('renders Listen to this page button inside AppShell and speaks in active language', () => {
+      const spoken: { text: string; lang: string }[] = []
+      const speakMock = vi.fn((utt: { text: string; lang: string; onend?: () => void }) => {
+        spoken.push({ text: utt.text, lang: utt.lang })
+      })
+      const cancelMock = vi.fn()
+
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: { speak: speakMock, cancel: cancelMock },
+      })
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        configurable: true,
+        writable: true,
+        value: class MockUtterance {
+          text: string
+          lang = ''
+          onend: (() => void) | null = null
+          onerror: (() => void) | null = null
+          constructor(text: string) {
+            this.text = text
+          }
+        },
+      })
+
+      render(
+        <JourneyProvider>
+          <AppShell>
+            <h1>Track Gujarat Government Schemes</h1>
+            <p>Find eligible schemes for your household.</p>
+            <PageListen />
+          </AppShell>
+        </JourneyProvider>,
+      )
+
+      const listenBtns = screen.getAllByRole('button', { name: /Listen to this page/i })
+      expect(listenBtns).toHaveLength(1)
+      fireEvent.click(listenBtns[0])
+
+      expect(speakMock).toHaveBeenCalledTimes(1)
+      expect(spoken[0].lang).toBe('en-IN')
+      expect(spoken[0].text).toContain('Track Gujarat Government Schemes')
+
+      const stopBtn = screen.getByRole('button', { name: /Stop reading/i })
+      fireEvent.click(stopBtn)
+      expect(cancelMock).toHaveBeenCalled()
+    })
+
+    it('speaks question, auto-selects on match, and asks to choose again on mismatch', () => {
+      const spokenUtterances: { text: string; lang: string; onend: (() => void) | null }[] = []
+      const recognitionInstances: {
+        lang: string
+        onstart: (() => void) | null
+        onresult: ((e: unknown) => void) | null
+        onend: (() => void) | null
+        start: ReturnType<typeof vi.fn>
+        stop: ReturnType<typeof vi.fn>
+        abort: ReturnType<typeof vi.fn>
+      }[] = []
+
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: {
+          speak: vi.fn((utt: { text: string; lang: string; onend: (() => void) | null }) => {
+            spokenUtterances.push(utt)
+          }),
+          cancel: vi.fn(),
+        },
+      })
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+        configurable: true,
+        writable: true,
+        value: class MockUtterance {
+          text: string
+          lang = ''
+          onend: (() => void) | null = null
+          onerror: (() => void) | null = null
+          constructor(text: string) {
+            this.text = text
+          }
+        },
+      })
+      Object.defineProperty(window, 'SpeechRecognition', {
+        configurable: true,
+        writable: true,
+        value: class MockRecognition {
+          lang = ''
+          continuous = false
+          interimResults = false
+          maxAlternatives = 1
+          onstart: (() => void) | null = null
+          onresult: ((e: unknown) => void) | null = null
+          onerror: ((e: unknown) => void) | null = null
+          onend: (() => void) | null = null
+          start = vi.fn(() => {
+            this.onstart?.()
+          })
+          stop = vi.fn()
+          abort = vi.fn()
+          constructor() {
+            recognitionInstances.push(this)
+          }
+        },
+      })
+
+      const onConfirm = vi.fn()
+      const options: QuestionOption[] = [
+        { value: 'student', label: { en: 'Student', gu: 'વિદ્યાર્થી', hi: 'विद्यार्थी' } },
+        { value: 'farmer', label: { en: 'Farmer', gu: 'ખેડૂત', hi: 'किसान' } },
+      ]
+
+      render(
+        <JourneyProvider>
+          <VoiceInputModal
+            isOpen={true}
+            onClose={vi.fn()}
+            questionTitle="What is your occupation?"
+            options={options}
+            onConfirmAnswer={onConfirm}
+            language="en"
+          />
+        </JourneyProvider>,
+      )
+
+      // 1. Speaks question first before listening
+      expect(spokenUtterances).toHaveLength(1)
+      expect(spokenUtterances[0].text).toContain('What is your occupation?')
+      expect(recognitionInstances).toHaveLength(0)
+
+      act(() => {
+        spokenUtterances[0].onend?.()
+      })
+      expect(recognitionInstances).toHaveLength(1)
+
+      // 2. Unmatched answer triggers spoken retry prompt and re-listens
+      act(() => {
+        recognitionInstances[0].onresult?.({
+          resultIndex: 0,
+          results: [[{ transcript: 'random unrelated words' }]],
+        })
+        // Simulate final flag
+        const item = Object.assign([{ transcript: 'random unrelated words' }], { isFinal: true })
+        recognitionInstances[0].onresult?.({ resultIndex: 0, results: [item] })
+        recognitionInstances[0].onend?.()
+      })
+
+      expect(onConfirm).not.toHaveBeenCalled()
+      expect(spokenUtterances).toHaveLength(2)
+      expect(spokenUtterances[1].text).toContain('choose again')
+
+      act(() => {
+        spokenUtterances[1].onend?.()
+      })
+      expect(recognitionInstances).toHaveLength(2)
+
+      // 3. Matching answer directly confirms and advances without manual click
+      act(() => {
+        const item = Object.assign([{ transcript: 'farmer' }], { isFinal: true })
+        recognitionInstances[1].onresult?.({ resultIndex: 0, results: [item] })
+        recognitionInstances[1].onend?.()
+      })
+
+      expect(onConfirm).toHaveBeenCalledTimes(1)
+      expect(onConfirm).toHaveBeenCalledWith('farmer')
+
+      delete (window as unknown as Record<string, unknown>).SpeechRecognition
     })
   })
 })
