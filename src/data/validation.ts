@@ -3,7 +3,7 @@ import { PROFILE_FIELDS } from '../domain/profile.fields'
 import { OCCUPATIONS, type BeneficiaryProfile, type RuleField } from '../domain/profile.types'
 import { DOCUMENT_CATALOG_MAP } from './documentCatalog'
 import type { DocumentTypeId } from '../domain/document.types'
-import type { SchemeRecord } from '../domain/scheme.types'
+import { SCHEME_AUDIENCES, type SchemeRecord } from '../domain/scheme.types'
 import type { SampleHelperFamily } from './helperFamilies'
 
 export const LocalisedTextSchema = z.object({
@@ -102,12 +102,16 @@ export const SchemeRecordSchema = z
     summary: LocalisedTextSchema,
     benefitDescription: LocalisedTextSchema,
     beneficiaryScope: z.enum(['individual', 'household']),
-    rules: z.array(SchemeRuleSchema).refine(
-      (rules) => rules.some((r) => r.mandatory),
-      {
-        message: 'Scheme must contain at least one mandatory rule',
-      }
-    ),
+    rules: z.array(SchemeRuleSchema),
+    catalog: z.object({
+      audiences: z.array(z.enum(SCHEME_AUDIENCES)).min(1),
+      eligibility: z.array(LocalisedTextSchema),
+      benefits: z.array(LocalisedTextSchema),
+      documents: z.array(LocalisedTextSchema),
+      applicationChannel: LocalisedTextSchema,
+      sourceUrls: z.array(z.url({ protocol: /^https$/ })).min(1),
+      resourceUrls: z.array(z.url({ protocol: /^https$/ })),
+    }).optional(),
     manualChecks: z.array(z.object({
       id: z.string().min(1),
       label: LocalisedTextSchema,
@@ -135,6 +139,13 @@ export const SchemeRecordSchema = z
     }),
   })
   .superRefine((data, ctx) => {
+    if (!data.catalog && !data.rules.some((rule) => rule.mandatory)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['rules'],
+        message: 'Scheme must contain at least one mandatory rule',
+      })
+    }
     if (data.manualChecks?.length && data.verification.status !== 'needs_review') {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

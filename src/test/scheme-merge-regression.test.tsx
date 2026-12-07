@@ -1,108 +1,96 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+import intake from '../../scheme-sahayak-gujarat-catalog-2026-12-06.json'
 import { JourneyProvider } from '../app/JourneyContext'
+import { CatalogPage } from '../features/results/CatalogPage'
 import { SchemeDetailPage } from '../features/scheme-detail/SchemeDetailPage'
-import { setStoredJourneyState, setStoredLanguage } from '../lib/storage'
-import { SCHEMES_DATASET } from '../data/schemes'
+import { SCHEMES_BY_ID, SCHEMES_DATASET } from '../data/schemes'
 import { SAMPLE_PERSONAS } from '../data/personas'
-import { BeneficiaryProfileSchema, SchemeRecordSchema } from '../data/validation'
-import { evaluateRule, evaluateScheme } from '../domain/eligibility/evaluator'
+import { evaluateScheme } from '../domain/eligibility/evaluator'
 import { isSchemeTargetedToSubject } from '../domain/eligibility/targeting'
-import { formatAnswerValue } from '../domain/question.defs'
 import { buildSubject } from '../domain/subject'
 
+afterEach(() => localStorage.clear())
+
+const asOf = new Date(intake.asOf)
+
 function schemeById(id: string) {
-  const scheme = SCHEMES_DATASET.find((record) => record.id === id)
+  const scheme = SCHEMES_BY_ID.get(id)
   if (!scheme) throw new Error(`Missing scheme: ${id}`)
   return scheme
 }
 
-describe('Merged scheme dataset', () => {
-  it('keeps all 11 contributed schemes available in the validated dataset', () => {
-    for (const id of [
-      'pmegp', 'mahila_swavalamban', 'manav_kalyan', 'pm_vishwakarma', 'pmfme',
-      'cgtmse', 'pm_svanidhi', 'nmmss', 'gujarat_sc_pre_ssc',
-      'sarasvati_sadhana', 'gujarat_bocw_education',
-    ]) {
-      expect(schemeById(id).verification.status).toBe('needs_review')
+describe('Static Gujarat catalog', () => {
+  it('ships exactly the supplied IDs and preserves audience tags, source facts and application URLs', () => {
+    expect(SCHEMES_DATASET.map((scheme) => scheme.id)).toEqual(intake.schemes.map((scheme) => scheme.id))
+    for (const source of intake.schemes) {
+      const scheme = schemeById(source.id)
+      expect(scheme.catalog?.audiences).toEqual([source.primaryAudience, ...source.otherAudiences])
+      expect(scheme.catalog?.eligibility.map((text) => text.en)).toEqual(source.eligibility ?? [])
+      expect(scheme.catalog?.benefits.map((text) => text.en)).toEqual(source.benefits ?? [])
+      expect(scheme.catalog?.documents.map((text) => text.en)).toEqual(source.requiredDocuments ?? [])
+      expect(scheme.applicationSteps.en).toEqual(source.application.steps ?? [])
+      expect(scheme.applicationUrl).toBe(source.application.url)
+      expect(scheme.verification.status).toBe('needs_review')
     }
   })
 
-  it.each(['gujarat_sc_pre_ssc', 'sarasvati_sadhana'])(
-    'evaluates the caste criterion of %s using the profile category',
-    (id) => {
-      const rule = schemeById(id).rules.find((candidate) => candidate.field === 'category')
-      if (!rule) throw new Error('Missing category rule')
-      const subject = buildSubject(SAMPLE_PERSONAS.student)
-      expect(evaluateRule(rule, { ...subject, category: 'sc' }).result).toBe('pass')
-      expect(evaluateRule(rule, { ...subject, category: 'general' }).result).toBe('fail')
-    },
-  )
-
-  it('accepts and matches street vending for both primary and family profiles', () => {
-    const sample = SAMPLE_PERSONAS.student
-    const parsed = BeneficiaryProfileSchema.parse({
-      ...sample,
-      occupation: 'street_vendor',
-      familyMembers: sample.familyMembers.map((member) => ({ ...member, occupation: 'street_vendor' })),
+  it('keeps an audience-relevant mismatch in the results while preserving source review status', () => {
+    const scheme = schemeById('sarasvati_sadhana')
+    const student = buildSubject(SAMPLE_PERSONAS.student)
+    expect(isSchemeTargetedToSubject(scheme, student)).toBe(true)
+    expect(isSchemeTargetedToSubject(scheme, buildSubject(SAMPLE_PERSONAS.farmer))).toBe(false)
+    expect(evaluateScheme(scheme, student, asOf)).toMatchObject({
+      state: 'needs_verification',
+      profileMatch: 'not_matching',
     })
-    const scheme = schemeById('pm_svanidhi')
-    expect(isSchemeTargetedToSubject(scheme, buildSubject(parsed))).toBe(true)
-    expect(isSchemeTargetedToSubject(scheme, buildSubject(parsed, parsed.familyMembers[0].id))).toBe(true)
-    expect(isSchemeTargetedToSubject(scheme, buildSubject(sample))).toBe(false)
-    for (const language of ['en', 'gu', 'hi'] as const) {
-      expect(formatAnswerValue('occupation', 'street_vendor', language)).not.toBe('street_vendor')
-    }
   })
 
-  it('preserves unmodeled grade and trade criteria without treating them as automated rules', () => {
-    for (const [id, checkId] of [
-      ['pmegp', 'rule-pmegp-education'],
-      ['pm_vishwakarma', 'rule-vishwakarma-occupation'],
-      ['nmmss', 'rule-nmmss-education'],
-      ['gujarat_sc_pre_ssc', 'rule-sc-prescholarship-education'],
-      ['sarasvati_sadhana', 'rule-sarasvati-education'],
-    ]) {
-      const scheme = schemeById(id)
-      expect(scheme.rules.some((rule) => rule.id === checkId)).toBe(false)
-      expect(scheme.manualChecks?.map((criterion) => criterion.id)).toContain(checkId)
-      expect(SchemeRecordSchema.safeParse({
-        ...scheme, verification: { status: 'verified', reviewer: null },
-      }).success).toBe(false)
-    }
+  it('routes an older widow to both pensions and compares the actual age cutoff', () => {
+    const widow = buildSubject(SAMPLE_PERSONAS.widow)
+    expect(isSchemeTargetedToSubject(schemeById('ganga-swarupa'), widow)).toBe(true)
+    const ayushman = schemeById('ayushman-vay-vandana-70-plus')
+    expect(isSchemeTargetedToSubject(ayushman, widow)).toBe(true)
+    expect(evaluateScheme(ayushman, { ...widow, age: 69 }, asOf).profileMatch).toBe('not_matching')
+    expect(evaluateScheme(ayushman, { ...widow, age: 70 }, asOf).profileMatch).toBe('possible')
+    expect(evaluateScheme(ayushman, { ...widow, age: null }, asOf).profileMatch).toBe('needs_verification')
   })
 
-  it('shows parent and child requirements on the scheme detail page', () => {
-    const profile = SAMPLE_PERSONAS.student
-    setStoredLanguage('en')
-    setStoredJourneyState({
-      language: 'en', textScale: 1, consentGiven: true, mode: 'citizen',
-      currentProfile: profile, activeSubjectId: profile.id,
-      selectedSchemeId: 'gujarat_bocw_education', documentConfirmations: {},
-    })
+  it('keeps unclear conditions and unavailable application links pending', () => {
+    const scheme = schemeById('gujarat-kisan-parivahan')
+    expect(scheme.rules).toHaveLength(0)
+    expect(scheme.applicationUrl).toBeNull()
+    expect(evaluateScheme(scheme, buildSubject(SAMPLE_PERSONAS.farmer), asOf).profileMatch).toBe('needs_verification')
+  })
+
+  it('browses a category, searches by abbreviation, and localizes the detail without a profile', () => {
     render(
-      <MemoryRouter initialEntries={['/schemes/gujarat_bocw_education']}>
+      <MemoryRouter initialEntries={['/browse']}>
         <JourneyProvider>
           <Routes>
+            <Route path="/browse" element={<CatalogPage />} />
             <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
           </Routes>
         </JourneyProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByText('Parent or guardian must be a registered construction worker')).toBeVisible()
-    expect(screen.getByText('Benefit is intended for the eligible child of the registered worker')).toBeVisible()
-  })
 
-  it('keeps construction-worker education assistance visible and pending a manual check', () => {
-    const scheme = schemeById('gujarat_bocw_education')
-    const parent = buildSubject(SAMPLE_PERSONAS.farmer)
-    const child = buildSubject(SAMPLE_PERSONAS.student)
-    expect(scheme.rules.every((rule) => rule.field !== 'occupation')).toBe(true)
-    expect(isSchemeTargetedToSubject(scheme, parent)).toBe(true)
-    expect(isSchemeTargetedToSubject(scheme, child)).toBe(true)
-    expect(evaluateScheme(scheme, parent, new Date('2026-12-06')).state).toBe('needs_verification')
-    expect(scheme.verification.note).toMatch(/registration and the child’s enrolment/)
-    expect(scheme.requiredDocuments.some((document) => document.documentTypeId === 'worker_registration_card')).toBe(true)
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 85 of 85 schemes')
+    fireEvent.click(screen.getByRole('button', { name: 'Farmers' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 33 of 85 schemes')
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'PM Kisan' } })
+    fireEvent.click(screen.getByRole('link', { name: /Pradhan Mantri Kisan Samman Nidhi/i }))
+    expect(screen.getByRole('heading', { name: /Eligibility in the source/i })).toBeVisible()
+    expect(screen.getByRole('heading', { name: /Documents mentioned in the source/i })).toBeVisible()
+    expect(screen.getByRole('heading', { name: /How to apply/i })).toBeVisible()
+
+    fireEvent.click(screen.getByRole('button', { name: 'ગુજરાતી' }))
+    expect(screen.getByRole('heading', { name: /પ્રધાનમંત્રી કિસાન સન્માન નિધિ/i })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'અરજી કેવી રીતે કરવી' })).toBeVisible()
+
+    fireEvent.click(screen.getByRole('button', { name: 'हिन्दी' }))
+    expect(screen.getByRole('heading', { name: /प्रधानमंत्री किसान सम्मान निधि/i })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'आवेदन कैसे करें' })).toBeVisible()
   })
 })

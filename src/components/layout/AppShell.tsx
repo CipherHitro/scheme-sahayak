@@ -2,6 +2,7 @@ import { AppHeader } from './AppHeader'
 import type { Language as AppLanguage, TextScale } from '../../domain/journey.types'
 import { PrototypeBanner } from './PrototypeBanner'
 import { cn } from '../../lib/utils'
+import { useTranslation } from '../../i18n'
 
 export interface AppShellProps {
   children: React.ReactNode
@@ -29,6 +30,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   contentClassName,
   singleColumn = true,
 }) => {
+  const { t } = useTranslation()
   return (
     <div className={cn('min-h-screen bg-salt text-neel flex flex-col', className)}>
       {/* Top Chrome */}
@@ -56,7 +58,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Sticky Bottom Action Bar for Mobile if supplied */}
       {bottomAction && (
         <aside
-          aria-label="Action bar"
+          aria-label={t.common.actionBar}
           className="sticky bottom-0 z-20 w-full bg-paper border-t border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-none"
         >
           <div className="max-w-[640px] mx-auto">{bottomAction}</div>

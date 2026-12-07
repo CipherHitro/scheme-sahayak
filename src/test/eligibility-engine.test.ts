@@ -565,7 +565,7 @@ describe('Eligibility Engine — Sorting, Evaluation Explanation & Multi-subject
 
     const explanationEn = explainEvaluation(straddlingEval, mockScheme, 'en')
     expect(explanationEn).toContain('confirm with your income certificate')
-    expect(explanationEn).toContain('150000')
+    expect(explanationEn).toContain('1,50,000')
 
     const explanationGu = explainEvaluation(straddlingEval, mockScheme, 'gu')
     expect(explanationGu).toContain('આવકના પ્રમાણપત્ર સાથે ખાતરી કરો')

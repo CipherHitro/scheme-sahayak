@@ -1,4 +1,4 @@
-import type { SchemeRecord } from '../scheme.types'
+import type { SchemeAudience, SchemeRecord } from '../scheme.types'
 import type { EvaluationSubject } from '../profile.types'
 
 /**
@@ -10,7 +10,15 @@ export function isSchemeTargetedToSubject(
   scheme: SchemeRecord,
   subject: EvaluationSubject
 ): boolean {
-  if (!subject) return true
+  if (scheme.catalog) {
+    const audiences = new Set<SchemeAudience>()
+    if (subject.occupation === 'student' || subject.occupation === 'farmer') audiences.add(subject.occupation)
+    if (subject.occupation === 'retired_or_senior' || (subject.age !== null && subject.age >= 60)) audiences.add('senior')
+    if (subject.maritalStatus === 'widowed' && subject.gender !== 'male') audiences.add('widow')
+    if (subject.gender === 'female' || subject.occupation === 'homemaker') audiences.add('women-and-family')
+    if (subject.disability === 'yes') audiences.add('disability')
+    return audiences.size === 0 || scheme.catalog.audiences.some((item) => audiences.has(item))
+  }
 
   for (const rule of scheme.rules) {
     // 1. Occupation check

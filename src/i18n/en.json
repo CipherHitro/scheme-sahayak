@@ -1,7 +1,8 @@
 {
   "banner": {
     "prototypeNotice": "Prototype: sample data and simulated document reading.",
-    "nativeReviewNotice": "Gujarati & Hindi copy pending official native-speaker review."
+    "nativeReviewNotice": "Gujarati & Hindi copy pending official native-speaker review.",
+    "catalogNotice": "Prototype. Scheme summaries are pending review. Sample profiles and document reading are simulated."
   },
   "common": {
     "appName": "Gujarat SchemeSahayak",
@@ -17,7 +18,30 @@
     "sampleFarmer": "Sample Farmer",
     "sampleSenior": "Sample Senior",
     "language": "Language",
-    "textSize": "Text size"
+    "textSize": "Text size",
+    "applicant": "Applicant",
+    "closeDialog": "Close dialog",
+    "actionBar": "Actions",
+    "home": "SchemeSahayak Home",
+    "normalText": "Normal text (100%)",
+    "largeText": "Large text (112.5%)",
+    "extraLargeText": "Extra large text (125%)",
+    "switchSample": "Change profile",
+    "sampleProfiles": "Sample profiles",
+    "sampleIntro": "Choose a sample to see how scheme matching works.",
+    "newProfile": "Answer my own questions",
+    "sampleWidow": "Try widow profile",
+    "relationship": {
+      "self": "Self",
+      "spouse": "Spouse",
+      "child": "Child",
+      "parent": "Parent",
+      "sibling": "Sibling",
+      "other": "Other relation"
+    },
+    "loading": "Loading…",
+    "notFound": "Page not found",
+    "notFoundDescription": "Use the home page to find schemes or open a profile."
   },
   "welcome": {
     "headline": "Discover government schemes your family may qualify for.",
@@ -71,11 +95,16 @@
     "loadSamplePrompt": "Or quickly test with a sample persona:",
     "nextQuestion": "Next question",
     "reviewProfileBtn": "Review answers",
-    "questionRequired": "Please select an answer to continue."
+    "questionRequired": "Please select an answer to continue.",
+    "ageHint": "Enter your age in years. For example, enter 70 if you are 70 years old.",
+    "unknownAge": "I don’t know my age",
+    "memberName": "Sample name or nickname",
+    "memberAge": "Age in years",
+    "saveMember": "Save member"
   },
   "results": {
     "title": "Matching benefits for your household",
-    "subtitle": "Evaluated using our local deterministic rules engine against verified scheme criteria.",
+    "subtitle": "We compare the answers you gave with the criteria we can check. Confirm the full rules with the department.",
     "viewSchemeBtn": "View scheme criteria & evidence",
     "profileMissingTitle": "Profile answers not found",
     "profileMissingDesc": "To evaluate schemes, SchemeSahayak needs your household answers. Please start from the beginning.",
@@ -102,7 +131,8 @@
     "dotRowAria": "{passed} of {total} conditions met, {unknown} to confirm, {failed} not matching",
     "documentsReady": "{ready} of {total} documents ready",
     "requiredDocuments": "Required documents",
-    "estimatedBenefit": "Estimated benefit"
+    "estimatedBenefit": "Estimated benefit",
+    "statusFilters": "Filter schemes by eligibility status"
   },
   "status": {
     "likely": "Likely eligible",
@@ -150,7 +180,14 @@
     "validityPeriodLabel": "Validity Period",
     "sampleWatermark": "SAMPLE • NOT OFFICIAL • DEMO ONLY",
     "viewChecklistBtn": "View final readiness checklist",
-    "backToScheme": "Back to scheme details"
+    "backToScheme": "Back to scheme details",
+    "sampleTitle": "Sample Gujarat income certificate",
+    "sampleIssuer": "Mamlatdar office, Ahmedabad (sample)",
+    "samplePrompt": "Open the sample certificate to see how the checklist updates.",
+    "sampleCertificateNumber": "Sample certificate number {number}",
+    "sampleValidUntil": "Until {date}",
+    "confirmPrompt": "Confirm these sample values to update the document checklist.",
+    "editPrompt": "You can correct the sample details before confirming."
   },
   "checklist": {
     "title": "Readiness Checklist",
@@ -170,7 +207,10 @@
     "printDisclaimer": "Guidance tool. Not an official government service. The respective department makes the final determination.",
     "printedFor": "Prepared for",
     "printGeneratedOn": "Generated on",
-    "backToDetail": "Back to scheme details"
+    "backToDetail": "Back to scheme details",
+    "schemeCoverage": "Scheme coverage",
+    "readinessCount": "{ready} of {total} tracked documents ready",
+    "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department."
   },
   "helper": {
     "title": "Helper Mode: Beneficiary Households",
@@ -216,7 +256,18 @@
     "backToWelcome": "Return to Citizen Welcome",
     "whereToGetMissingDocs": "Where to get missing documents",
     "noMissingDocs": "All required certificates for this scheme are ready.",
-    "resetSampleFamilies": "Reset to sample families"
+    "resetSampleFamilies": "Reset to sample families",
+    "navigation": "Navigation",
+    "householdOverview": "Household profile",
+    "headOfHousehold": "Household head",
+    "memberCountLabel": "Household members",
+    "lastAssisted": "Last assisted",
+    "sampleConsent": "Consent is recorded for this sample household.",
+    "documentOverview": "Document readiness",
+    "issuingOffice": "Issuing office",
+    "selectHousehold": "Choose a household to see its schemes and documents.",
+    "districtCaption": "District",
+    "primarySchemeCaption": "Primary scheme"
   },
   "recovery": {
     "title": "Profile answers not found",
@@ -224,7 +275,10 @@
     "testPrompt": "Testing or evaluating this view directly?",
     "loadStudentBtn": "Load sample student profile",
     "startOverBtn": "Start from beginning",
-    "defaultLabel": "Go to Welcome"
+    "defaultLabel": "Go to Welcome",
+    "results": "scheme results",
+    "checklist": "your checklist",
+    "documents": "the sample document"
   },
   "engine": {
     "straddlesBand": "Your income band falls across the ₹{limit} threshold. Please confirm with your income certificate.",
@@ -259,5 +313,46 @@
     "experimentalNotice": "Web Speech Prototype: Recognition accuracy depends on browser language models. Touch controls remain fully available.",
     "readQuestion": "Listen to question",
     "stopReading": "Stop reading"
+  },
+  "catalog": {
+    "browse": "Browse schemes",
+    "browseIntro": "Choose a group or search by scheme name.",
+    "findMatches": "Check my eligibility",
+    "search": "Search schemes by name",
+    "allAudiences": "All audiences",
+    "audienceLabel": "Who is the scheme for?",
+    "empty": "No schemes found. Try a different name or choose another group.",
+    "forProfile": "For this profile",
+    "showAllAudiences": "Include every audience",
+    "filterNotMatching": "Doesn’t match",
+    "filterNeedsChecking": "Needs checking",
+    "possibleExplanation": "Some conditions match. Check the remaining requirements with the department.",
+    "reviewPending": "Scheme information pending review",
+    "publishedCriteria": "Eligibility in the source",
+    "missingCriteria": "The catalog has no eligibility summary for this scheme. Ask the department for the current rules.",
+    "documentsFromSource": "Documents mentioned in the source",
+    "missingDocuments": "Ask the department which documents you need.",
+    "checklistScope": "This checklist tracks common documents. Check the full list before applying.",
+    "howToApply": "How to apply",
+    "missingSteps": "Confirm the current process and dates with the official office or portal.",
+    "sourceLinks": "Official sources",
+    "sourceNumber": "Official source {number}",
+    "benefits": "What the scheme offers",
+    "checkThisScheme": "Answer questions to check my eligibility",
+    "backToBrowse": "Back to schemes",
+    "schemeNotFound": "This scheme is unavailable",
+    "browseWithoutProfile": "Browse by group without answering questions",
+    "readDetails": "Listen to the scheme summary",
+    "audience": {
+      "student": "Students",
+      "farmer": "Farmers",
+      "senior": "Older people",
+      "widow": "Widows",
+      "women-and-family": "Women and families",
+      "disability": "People with disabilities",
+      "bereaved-family": "Families after a death"
+    },
+    "formsAndGuidance": "Forms and guidance",
+    "resourceNumber": "Official resource {number}"
   }
 }

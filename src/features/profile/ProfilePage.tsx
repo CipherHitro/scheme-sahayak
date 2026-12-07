@@ -1,12 +1,12 @@
 import { useState, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
 import { QuestionStep } from './QuestionStep'
 import { ProfileReview } from './ProfileReview'
 import { useJourney } from '../../app/journey-context'
-import { SCHEMES_DATASET } from '../../data/schemes'
+import { SCHEMES_BY_ID, SCHEMES_DATASET } from '../../data/schemes'
 import { getActiveQuestions } from '../../domain/question.defs'
 import type { BeneficiaryProfile, FamilyMember } from '../../domain/profile.types'
 import { SAMPLE_PERSONAS } from '../../data/personas'
@@ -14,6 +14,7 @@ import { useTranslation } from '../../i18n'
 
 export function ProfilePage() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const { currentProfile, setCurrentProfile } = useJourney()
   const { t } = useTranslation()
 
@@ -22,14 +23,7 @@ export function ProfilePage() {
     if (currentProfile) {
       return { ...currentProfile }
     }
-    return {
-      residenceState: 'Gujarat',
-      district: 'Ahmedabad',
-      category: 'general',
-      disability: 'no',
-      rationCardType: 'apl',
-      ownsAgriculturalLand: 'no',
-    }
+    return {}
   })
 
   const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>(() => {
@@ -79,7 +73,8 @@ export function ProfilePage() {
     }
 
     if (currentIndex === 0) {
-      navigate('/consent')
+      const scheme = params.get('scheme')
+      navigate(scheme ? `/consent?scheme=${encodeURIComponent(scheme)}` : '/consent')
     } else {
       setCurrentIndex((prev) => Math.max(prev - 1, 0))
     }
@@ -110,28 +105,29 @@ export function ProfilePage() {
     // Build full validated BeneficiaryProfile
     const profile: BeneficiaryProfile = {
       id: currentProfile?.id ?? `citizen-${Date.now()}`,
-      displayName: answers.displayName ?? 'Citizen Applicant',
+      displayName: answers.displayName ?? t.common.applicant,
       isSynthetic: true,
       // PersonFacts
-      age: typeof answers.age === 'number' ? answers.age : 25,
-      gender: answers.gender ?? 'female',
-      maritalStatus: answers.maritalStatus ?? 'single',
-      occupation: answers.occupation ?? 'other',
-      educationLevel: answers.educationLevel ?? 'undergraduate',
-      institutionType: answers.institutionType ?? 'government',
-      disability: answers.disability ?? 'no',
+      age: answers.age ?? null,
+      gender: answers.gender ?? 'unknown',
+      maritalStatus: answers.maritalStatus ?? 'unknown',
+      occupation: answers.occupation ?? 'unknown',
+      educationLevel: answers.educationLevel ?? 'unknown',
+      institutionType: answers.institutionType ?? 'unknown',
+      disability: answers.disability ?? 'unknown',
       // HouseholdFacts
-      district: answers.district ?? 'Ahmedabad',
-      residenceState: answers.residenceState ?? 'Gujarat',
-      category: answers.category ?? 'general',
-      annualHouseholdIncome: answers.annualHouseholdIncome ?? '1l_2_5l',
-      ownsAgriculturalLand: answers.ownsAgriculturalLand ?? 'no',
-      rationCardType: answers.rationCardType ?? 'apl',
+      district: answers.district ?? null,
+      residenceState: answers.residenceState ?? 'unknown',
+      category: answers.category ?? 'unknown',
+      annualHouseholdIncome: answers.annualHouseholdIncome ?? 'unknown',
+      ownsAgriculturalLand: answers.ownsAgriculturalLand ?? 'unknown',
+      rationCardType: answers.rationCardType ?? 'unknown',
       familyMembers,
     }
 
     setCurrentProfile(profile)
-    navigate('/results')
+    const scheme = params.get('scheme')
+    navigate(scheme && SCHEMES_BY_ID.has(scheme) ? `/schemes/${scheme}` : '/results')
   }
 
   return (
@@ -151,10 +147,6 @@ export function ProfilePage() {
       }
     >
       <div className="space-y-6">
-        <div className="inline-block px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-          Route: /profile • {isReviewMode ? 'Review Mode' : `Question ${currentIndex + 1}/${totalQuestions}`}
-        </div>
-
         {isReviewMode ? (
           <ProfileReview
             questions={activeQuestions}
@@ -164,10 +156,10 @@ export function ProfilePage() {
             onAddFamilyMember={handleAddFamilyMember}
             onRemoveFamilyMember={handleRemoveFamilyMember}
             onLoadSample={handleLoadSample}
-            onSubmit={handleSubmitProfile}
           />
         ) : currentQuestion ? (
           <QuestionStep
+            key={currentQuestion.field}
             question={currentQuestion}
             currentNumber={currentIndex + 1}
             totalQuestions={totalQuestions}
@@ -184,7 +176,7 @@ export function ProfilePage() {
               variant="primary"
               onClick={() => setIsReviewMode(true)}
             >
-              Go to review
+              {t.profile.reviewProfileBtn}
             </Button>
           </div>
         )}

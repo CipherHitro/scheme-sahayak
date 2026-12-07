@@ -281,14 +281,14 @@ export const QUESTION_DEFS: QuestionDef[] = [
   {
     field: 'ownsAgriculturalLand',
     title: {
-      en: 'Does your family own cultivable agricultural land in Gujarat?',
-      gu: 'શું આપના પરિવાર પાસે ગુજરાતમાં ખેતીલાયક જમીન છે?',
-      hi: 'क्या आपके परिवार के पास गुजरात में कृषि योग्य भूमि है?',
+      en: 'Does your family own land that can be farmed?',
+      gu: 'શું તમારા પરિવાર પાસે ખેતીલાયક જમીન છે?',
+      hi: 'क्या आपके परिवार के पास खेती योग्य ज़मीन है?',
     },
     helperText: {
-      en: 'PM-KISAN and i-Khedut assistance require cultivable land in State records (7/12 & 8-A).',
-      gu: 'પીએમ-કિસાન અને આઇ-ખેડૂત યોજનાઓ માટે જમીન રેકોર્ડ (૭/૧૨ અને ૮-અ) માં નામ હોવું જરૂરી છે.',
-      hi: 'पीएम-किसान एवं आई-खेड़ूत योजनाओं हेतु भूमि अभिलेखों (7/12 और 8-A) में नाम आवश्यक है।',
+      en: 'Some schemes check whether the family owns cultivable land in official records.',
+      gu: 'કેટલીક યોજનાઓ માટે પરિવારની ખેતીલાયક જમીનનો સત્તાવાર રેકોર્ડ તપાસાય છે.',
+      hi: 'कुछ योजनाओं में परिवार की खेती योग्य ज़मीन का सरकारी रिकॉर्ड देखा जाता है।',
     },
     askWhen: (p) => p.occupation === 'farmer',
     options: [
@@ -320,36 +320,16 @@ export const QUESTION_DEFS: QuestionDef[] = [
   },
   {
     field: 'age',
+    inputType: 'number',
     title: {
-      en: 'What is your age in completed years?',
-      gu: 'આપની ઉંમર પૂરા થયેલ વર્ષોમાં કેટલી છે?',
-      hi: 'आपकी आयु पूर्ण वर्षों में कितनी है?',
-    },
-    helperText: {
-      en: 'Old age pensions require 60+; widow pension requires 18+.',
-      gu: 'વૃદ્ધ પેન્શન માટે ૬૦+ વર્ષ અને વિધવા સહાય માટે ૧૮+ વર્ષ જરૂરી છે.',
-      hi: 'वृद्धावस्था पेंशन हेतु 60+ वर्ष एवं विधवा सहायता हेतु 18+ वर्ष आवश्यक है।',
+      en: 'How old are you?',
+      gu: 'તમારી ઉંમર કેટલી છે?',
+      hi: 'आपकी उम्र कितनी है?',
     },
     options: [
       {
-        value: 19,
-        label: { en: '18 to 25 years (Youth / Student)', gu: '૧૮ થી ૨૫ વર્ષ (યુવા / વિદ્યાર્થી)', hi: '18 से 25 वर्ष (युवा / विद्यार्थी)' },
-      },
-      {
-        value: 40,
-        label: { en: '26 to 59 years (Adult)', gu: '૨૬ થી ૫૯ વર્ષ (પુખ્ત)', hi: '26 से 59 वर्ष (वयस्क)' },
-      },
-      {
-        value: 65,
-        label: { en: '60 to 79 years (Senior Citizen)', gu: '૬૦ થી ૭૯ વર્ષ (વરિષ્ઠ નાગરિક)', hi: '60 से 79 वर्ष (वरिष्ठ नागरिक)' },
-      },
-      {
-        value: 82,
-        label: { en: '80 years or above (Super Senior)', gu: '૮૦ વર્ષ કે તેથી વધુ (અતિ વરિષ્ઠ નાગરિક)', hi: '80 वर्ष या अधिक (अति वरिष्ठ नागरिक)' },
-      },
-      {
         value: null,
-        label: { en: "I don't know", gu: 'મને ખાતરી નથી', hi: 'मुझे जानकारी नहीं है' },
+        label: { en: 'I don’t know my age', gu: 'મને મારી ઉંમર ખબર નથી', hi: 'मुझे अपनी उम्र नहीं पता' },
       },
     ],
   },
@@ -392,9 +372,9 @@ export const QUESTION_DEFS: QuestionDef[] = [
       hi: 'आपकी वैवाहिक स्थिति क्या है?',
     },
     helperText: {
-      en: 'Widow pension schemes require widowed status with death certificate.',
-      gu: 'વિધવા પેન્શન માટે વિધવા સ્થિતિ અને પતિના અવસાનનું પ્રમાણપત્ર જરૂરી છે.',
-      hi: 'विधवा पेंशन हेतु विधवा स्थिति एवं मृत्यु प्रमाण पत्र आवश्यक है।',
+      en: 'Some schemes depend on your marital status.',
+      gu: 'કેટલીક યોજનાઓ તમારી વૈવાહિક સ્થિતિ પર આધાર રાખે છે.',
+      hi: 'कुछ योजनाएँ आपकी वैवाहिक स्थिति पर निर्भर करती हैं।',
     },
     options: [
       {
@@ -564,14 +544,12 @@ export function getReferencedRuleFields(schemes: SchemeRecord[]): Set<RuleField>
       fields.add(rule.field)
     }
   }
-  // District is essential for geographic resolution
-  fields.add('district')
   return fields
 }
 
 /**
  * Derives the active list of questions based on loaded schemes and the current answers profile.
- * Questions only appear if referenced by at least one scheme and their askWhen predicate holds.
+ * Include fields used for audience selection or profile checks when their askWhen predicate holds.
  */
 export function getActiveQuestions(
   schemes: SchemeRecord[],
@@ -579,8 +557,10 @@ export function getActiveQuestions(
 ): QuestionDef[] {
   const referenced = getReferencedRuleFields(schemes)
 
+  const audienceFields: RuleField[] = ['occupation', 'age', 'gender', 'maritalStatus', 'disability']
+
   return QUESTION_DEFS.filter((q) => {
-    if (!referenced.has(q.field)) return false
+    if (!referenced.has(q.field) && !audienceFields.includes(q.field)) return false
     if (q.askWhen && !q.askWhen(profile)) return false
     return true
   })

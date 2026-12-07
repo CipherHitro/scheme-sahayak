@@ -127,7 +127,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Route: \/ /i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /મારા માટે યોજનાઓ શોધો|Find benefits for me/i })[0]).toBeInTheDocument()
   })
 
@@ -142,7 +142,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Route: \/consent/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(screen.getByRole('checkbox')).not.toBeChecked()
   })
 
@@ -157,7 +157,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Route: \/profile/i)).toBeInTheDocument()
+    expect(screen.getByText(/Question 1 of /i)).toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toBeInTheDocument()
   })
 
@@ -176,7 +176,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
     expect(screen.getByRole('button', { name: /Load sample student profile|વિદ્યાર્થી નમૂનો લોડ કરો/i })).toBeInTheDocument()
   })
 
-  it('deep-link refresh on /schemes/:schemeId without profile renders recovery card', () => {
+  it('deep-link refresh on /schemes/:schemeId without profile renders public scheme details', () => {
     render(
       <MemoryRouter initialEntries={['/schemes/mysy']}>
         <JourneyProvider>
@@ -187,8 +187,8 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Profile answers not found|પ્રોફાઇલ જવાબો મળ્યા નથી/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Load sample student profile|વિદ્યાર્થી નમૂનો લોડ કરો/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Mukhyamantri Yuva Swavalamban Yojana/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Answer questions to check my eligibility/i })).toBeInTheDocument()
   })
 
   it('deep-link refresh on /documents/:schemeId without profile renders recovery card', () => {
@@ -230,7 +230,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Route: \/helper/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Helper Mode/i })).toBeInTheDocument()
     expect(screen.getAllByText(/રમેશભાઈ પટેલ|Rameshbhai Patel/i).length).toBeGreaterThanOrEqual(1)
   })
 
@@ -245,7 +245,7 @@ describe('Phase 3 — Route Placeholders & Deep-Link Recovery', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Route: \/helper\/families\/fam-patel/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(screen.getAllByText(/રમેશભાઈ પટેલ|Rameshbhai Patel/i).length).toBeGreaterThanOrEqual(1)
   })
 })

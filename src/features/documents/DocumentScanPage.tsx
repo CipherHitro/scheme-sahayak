@@ -15,6 +15,7 @@ import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { useJourney } from '../../app/journey-context'
+import { DOCUMENT_CATALOG_MAP } from '../../data/documentCatalog'
 import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
 
@@ -37,16 +38,18 @@ export function DocumentScanPage() {
     holderName: currentProfile?.displayName ?? 'Pooja Patel',
     annualIncomeFormatted: '₹1,50,000',
     annualIncomeValue: 150000,
-    issuingAuthority: 'Office of the Mamlatdar, Ahmedabad',
+    issuingAuthority: null as string | null,
     validUntil: '31/03/2027',
   }))
+
+  const issuingAuthority = extractedData.issuingAuthority ?? t('documents.sampleIssuer', undefined, language)
 
   // Deep-link recovery guard
   if (!currentProfile) {
     return (
       <AppShell singleColumn>
         <StateRecoveryCard
-          requiredFor={`document verification (${schemeId ?? 'demo'})`}
+          requiredFor={t('recovery.documents', undefined, language)}
           recoveryPath="/results"
           recoveryLabel={t('recovery.defaultLabel', undefined, language)}
         />
@@ -88,7 +91,7 @@ export function DocumentScanPage() {
   }
 
   const handleGoToChecklist = () => {
-    navigate(`/checklist/${schemeId ?? 'mysy'}`)
+    navigate(schemeId ? `/checklist/${schemeId}` : '/browse')
   }
 
   return (
@@ -159,10 +162,10 @@ export function DocumentScanPage() {
             </div>
             <div className="space-y-1 max-w-md mx-auto">
               <h2 className="text-base font-bold text-neel">
-                Sample Gujarat Income Certificate
+                {t('documents.sampleTitle', undefined, language)}
               </h2>
               <p className="text-xs text-ink-2">
-                Click below to load the bundled synthetic sample certificate and test automated data extraction.
+                {t('documents.samplePrompt', undefined, language)}
               </p>
             </div>
             <Button
@@ -206,14 +209,14 @@ export function DocumentScanPage() {
               {/* Synthetic Certificate Content (Strictly no official emblem or real Aadhaar/PAN) */}
               <div className="space-y-4 relative z-10 text-neel">
                 <div className="text-center pb-3 border-b border-line space-y-0.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-2">
-                    Government of Gujarat (Demonstration Sample)
+                  <div className="text-sm font-semibold text-ink-2">
+                    {t('documents.sampleTitle', undefined, language)}
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-neel">
-                    Certificate of Family Income (આવકનું પ્રમાણપત્ર)
+                    {DOCUMENT_CATALOG_MAP.income_certificate.name[language]}
                   </h3>
                   <div className="text-[10px] text-ink-2 font-mono">
-                    Certificate No: {extractedData.certNumber}
+                    {t('documents.sampleCertificateNumber', { number: extractedData.certNumber }, language)}
                   </div>
                 </div>
 
@@ -241,7 +244,7 @@ export function DocumentScanPage() {
                       {t('documents.issuingAuthorityLabel', undefined, language)}
                     </span>
                     <span className="font-medium text-neel">
-                      {extractedData.issuingAuthority}
+                      {issuingAuthority}
                     </span>
                   </div>
 
@@ -250,7 +253,7 @@ export function DocumentScanPage() {
                       {t('documents.validityPeriodLabel', undefined, language)}
                     </span>
                     <span className="font-medium text-neel tabular-nums">
-                      Until {extractedData.validUntil}
+                      {t('documents.sampleValidUntil', { date: extractedData.validUntil }, language)}
                     </span>
                   </div>
                 </div>
@@ -277,14 +280,14 @@ export function DocumentScanPage() {
                     {t('documents.isThisCorrect', undefined, language)}
                   </h3>
                   <p className="text-xs text-ink-2">
-                    Review the extracted values below. Confirm to update readiness across all matching schemes.
+                    {t('documents.confirmPrompt', undefined, language)}
                   </p>
                 </div>
 
                 <div className="space-y-2 p-3 bg-salt-2 rounded-[10px] text-xs divide-y divide-line/60">
                   <div className="flex justify-between py-1">
                     <span className="text-ink-2">{t('documents.docTypeLabel', undefined, language)}:</span>
-                    <span className="font-semibold text-neel">Income Certificate</span>
+                    <span className="font-semibold text-neel">{DOCUMENT_CATALOG_MAP.income_certificate.name[language]}</span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-ink-2">{t('documents.holderNameLabel', undefined, language)}:</span>
@@ -296,7 +299,7 @@ export function DocumentScanPage() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-ink-2">{t('documents.issuingAuthorityLabel', undefined, language)}:</span>
-                    <span className="font-semibold text-neel">{extractedData.issuingAuthority}</span>
+                    <span className="font-semibold text-neel">{issuingAuthority}</span>
                   </div>
                 </div>
 
@@ -330,7 +333,7 @@ export function DocumentScanPage() {
                     {t('documents.fixValue', undefined, language)}
                   </h3>
                   <p className="text-xs text-ink-2">
-                    Adjust any value as needed before confirming readiness.
+                    {t('documents.editPrompt', undefined, language)}
                   </p>
                 </div>
 
@@ -377,7 +380,7 @@ export function DocumentScanPage() {
                     <input
                       id="edit-authority"
                       type="text"
-                      value={extractedData.issuingAuthority}
+                      value={issuingAuthority}
                       onChange={(e) => setExtractedData((prev) => ({ ...prev, issuingAuthority: e.target.value }))}
                       required
                       className="w-full p-2.5 rounded-[8px] border border-line bg-paper text-sm text-neel focus:outline-none focus:border-neel"

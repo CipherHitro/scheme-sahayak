@@ -35,6 +35,7 @@ export function QuestionStep({
   isLastQuestion,
 }: QuestionStepProps) {
   const { t, language } = useTranslation()
+  const [ageInput, setAgeInput] = useState(typeof value === 'number' ? String(value) : '')
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false)
   const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
 
@@ -100,15 +101,14 @@ export function QuestionStep({
               </button>
             )}
 
-            {/* Voice Input Modal Trigger */}
-            <button
+            {question.inputType !== 'number' && <button
               type="button"
               onClick={() => setIsVoiceModalOpen(true)}
               aria-label={t.voice.speakAnswerTitle}
               className="p-2 rounded-[8px] text-neel hover:bg-salt-2 transition-colors cursor-pointer min-h-[48px] min-w-[48px] flex items-center justify-center"
             >
               <Microphone className="size-5 text-neel" aria-hidden="true" />
-            </button>
+            </button>}
           </div>
         </div>
 
@@ -139,6 +139,29 @@ export function QuestionStep({
         )}
       </header>
 
+      {question.inputType === 'number' && (
+        <label className="block space-y-2">
+          <span className="block text-sm text-ink-2">{t.profile.ageHint}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={ageInput}
+            maxLength={3}
+            onChange={(event) => {
+              const text = event.target.value
+                .replace(/[૦-૯]/g, (digit) => String(digit.charCodeAt(0) - 0x0AE6))
+                .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
+                .replace(/[^0-9]/g, '')
+              setAgeInput(text)
+              const age = Number(text)
+              onSelectAnswer(text && age <= 120 ? age : undefined)
+            }}
+            aria-invalid={ageInput !== '' && Number(ageInput) > 120}
+            className="block min-h-12 w-32 rounded-control border border-line bg-paper px-3 text-lg"
+          />
+        </label>
+      )}
+
       {/* Answer Options Radio Group */}
       <div
         role="radiogroup"
@@ -155,10 +178,11 @@ export function QuestionStep({
               role="radio"
               aria-checked={isSelected}
               tabIndex={0}
-              onClick={() => onSelectAnswer(option.value)}
+              onClick={() => { setAgeInput(''); onSelectAnswer(option.value) }}
               onKeyDown={(e) => {
                 if (e.key === ' ' || e.key === 'Enter') {
                   e.preventDefault()
+                  setAgeInput('')
                   onSelectAnswer(option.value)
                 }
               }}

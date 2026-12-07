@@ -1,7 +1,9 @@
 import type { BeneficiaryProfile } from '../domain/profile.types'
 import { validatePersonas } from './validation'
 
-const RAW_SAMPLE_PERSONAS: Record<'student' | 'farmer' | 'senior', BeneficiaryProfile> = {
+export type SamplePersona = 'student' | 'farmer' | 'senior' | 'widow'
+
+const RAW_SAMPLE_PERSONAS: Record<SamplePersona, BeneficiaryProfile> = {
   student: {
     id: 'sample-student',
     displayName: 'Pooja Patel (Sample Student)',
@@ -94,6 +96,25 @@ const RAW_SAMPLE_PERSONAS: Record<'student' | 'farmer' | 'senior', BeneficiaryPr
       },
     ],
   },
+  widow: {
+    id: 'sample-widow',
+    displayName: 'Bhavnaben Shah',
+    isSynthetic: true,
+    age: 64,
+    gender: 'female',
+    maritalStatus: 'widowed',
+    occupation: 'retired_or_senior',
+    educationLevel: 'below_class_8',
+    institutionType: 'not_applicable',
+    disability: 'unknown',
+    district: 'Vadodara',
+    residenceState: 'Gujarat',
+    category: 'unknown',
+    annualHouseholdIncome: 'under_1l',
+    ownsAgriculturalLand: 'unknown',
+    rationCardType: 'unknown',
+    familyMembers: [],
+  },
   senior: {
     id: 'sample-senior',
     displayName: 'Kantilal Shah (Sample Senior)',
@@ -130,6 +151,6 @@ const RAW_SAMPLE_PERSONAS: Record<'student' | 'farmer' | 'senior', BeneficiaryPr
   },
 }
 
-export const SAMPLE_PERSONAS: Record<'student' | 'farmer' | 'senior', BeneficiaryProfile> =
-  validatePersonas(RAW_SAMPLE_PERSONAS) as Record<'student' | 'farmer' | 'senior', BeneficiaryProfile>
+export const SAMPLE_PERSONAS: Record<SamplePersona, BeneficiaryProfile> =
+  validatePersonas(RAW_SAMPLE_PERSONAS) as Record<SamplePersona, BeneficiaryProfile>
 

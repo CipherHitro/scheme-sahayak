@@ -248,7 +248,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(screen.getAllByText(/PM-USP/i).length).toBeGreaterThanOrEqual(1)
 
       // Farmer schemes are NOT displayed to student
-      expect(screen.queryByText(/PM-KISAN/i)).not.toBeInTheDocument()
+      expect(screen.queryByText(/Pradhan Mantri Kisan Samman Nidhi/i)).not.toBeInTheDocument()
       expect(screen.queryByText(/Wire Fencing/i)).not.toBeInTheDocument()
     })
 
@@ -264,7 +264,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Farmer schemes are displayed
-      expect(screen.getAllByText(/PM-KISAN/i).length).toBeGreaterThanOrEqual(1)
+      expect(screen.getAllByText(/Pradhan Mantri Kisan Samman Nidhi/i).length).toBeGreaterThanOrEqual(1)
       expect(screen.getAllByText(/Wire Fencing/i).length).toBeGreaterThanOrEqual(1)
 
       // Student scholarships are NOT displayed to farmer
@@ -294,7 +294,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
   })
 
   describe('ResultsPage Filters and Master-Detail Flow', () => {
-    it('filters list when filter chips are clicked (All / Likely / Possibly)', () => {
+    it('filters list when filter chips are clicked (All / Doesn’t match / Possibly)', () => {
       setTestJourneyState(POOJA_STUDENT_PROFILE, 'en')
 
       render(
@@ -305,9 +305,9 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         </MemoryRouter>
       )
 
-      const likelyButton = screen.getByRole('button', { name: /Likely \(\d+\)/i })
-      fireEvent.click(likelyButton)
-      expect(likelyButton).toHaveAttribute('aria-pressed', 'true')
+      const mismatchButton = screen.getByRole('button', { name: /Doesn’t match \(\d+\)/i })
+      fireEvent.click(mismatchButton)
+      expect(mismatchButton).toHaveAttribute('aria-pressed', 'true')
 
       const possibleButton = screen.getByRole('button', { name: /Possibly \(\d+\)/i })
       fireEvent.click(possibleButton)
@@ -386,7 +386,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       expect(screen.getByText(/What matches/i)).toBeInTheDocument()
-      expect(screen.getByText(/Required documents/i)).toBeInTheDocument()
+      expect(screen.getByText(/Scheme information pending review/i, { selector: "article p" })).toBeInTheDocument()
       expect(
         screen.getByText(/This is guidance\. The department makes the final decision\./i)
       ).toBeInTheDocument()
@@ -467,7 +467,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       ).toBeInTheDocument()
 
       // Department & scope
-      expect(screen.getByText(/Government of Gujarat/i)).toBeInTheDocument()
+      expect(screen.getByText(/Gujarat state scheme/i)).toBeInTheDocument()
 
       // Section titles
       expect(screen.getByRole('heading', { name: /Eligibility criteria/i })).toBeInTheDocument()
@@ -479,7 +479,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       // Official portal link
       const officialLink = screen.getByRole('link', { name: /Open official application portal/i })
       expect(officialLink).toBeInTheDocument()
-      expect(officialLink).toHaveAttribute('href', 'https://mysy.guj.nic.in/')
+      expect(officialLink).toHaveAttribute('href', 'https://mysy.gujarat.gov.in/FrmStudentRegistration.aspx')
 
       // Report button
       expect(screen.getByRole('button', { name: /Report outdated information/i })).toBeInTheDocument()
@@ -530,8 +530,8 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Subject switcher exists with "For:" and member chips
-      const switcher = screen.getByRole('group', { name: /Household subject lens/i })
-      expect(within(switcher).getByText('For:')).toBeInTheDocument()
+      const switcher = screen.getByRole('group', { name: /For this profile/i })
+      expect(within(switcher).getByText('For this profile')).toBeInTheDocument()
       expect(within(switcher).getByRole('button', { name: /Kantilal/i })).toBeInTheDocument()
       const meenabenChip = within(switcher).getByRole('button', { name: /Meenaben/i })
       expect(meenabenChip).toBeInTheDocument()
@@ -562,7 +562,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(screen.getByText(/Pooja \(Student\)/i)).toBeInTheDocument()
 
       // Log out button is present
-      const logoutBtn = screen.getByRole('button', { name: /Log out and reset session/i })
+      const logoutBtn = screen.getByRole('button', { name: /Start over \/ Clear demo data/i })
       expect(logoutBtn).toBeInTheDocument()
 
       // Click logout
@@ -588,13 +588,13 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Click user button to open persona modal
-      const userBtn = screen.getByTitle(/Click to switch persona/i)
+      const userBtn = screen.getByTitle(/Change profile/i)
       fireEvent.click(userBtn)
 
-      expect(screen.getByText(/Switch Persona /i)).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: /Sample profiles/i })).toBeInTheDocument()
 
       // Click Rameshbhai (Farmer)
-      const farmerOption = screen.getByText(/Rameshbhai/i)
+      const farmerOption = screen.getByRole('button', { name: /Sample Farmer/i })
       fireEvent.click(farmerOption)
 
       // User state is switched

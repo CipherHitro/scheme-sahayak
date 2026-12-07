@@ -93,7 +93,7 @@ describe('Phase 7: Guided Profile Flow', () => {
       renderProfileFlow()
 
       expect(screen.getByRole('progressbar')).toBeDefined()
-      expect(screen.getByText(/Question 1\//i)).toBeDefined()
+      expect(screen.getByText(/Question 1 of /i)).toBeDefined()
 
       // Residence State question options
       const gujaratOption = screen.getByRole('radio', { name: /Gujarat|ગુજરાત|गुजरात/i })
@@ -113,7 +113,7 @@ describe('Phase 7: Guided Profile Flow', () => {
 
       // Click Next advances to question 2
       fireEvent.click(nextBtn)
-      expect(screen.getByText(/Question 2\//i)).toBeDefined()
+      expect(screen.getByText(/Question 2 of /i)).toBeDefined()
     })
 
     it('preserves answers when navigating back and forward', () => {
@@ -127,14 +127,14 @@ describe('Phase 7: Guided Profile Flow', () => {
       fireEvent.click(nextBtn)
 
       // Now on Question 2
-      expect(screen.getByText(/Question 2\//i)).toBeDefined()
+      expect(screen.getByText(/Question 2 of /i)).toBeDefined()
 
       // Click Back (use first back button found)
       const backBtn = screen.getAllByRole('button', { name: /Back|પાછા|वापस/i })[0]
       fireEvent.click(backBtn)
 
       // Back on Question 1, answer is preserved
-      expect(screen.getByText(/Question 1\//i)).toBeDefined()
+      expect(screen.getByText(/Question 1 of /i)).toBeDefined()
       const restoredOption = screen.getByRole('radio', { name: /Gujarat|ગુજરાત|गुजरात/i })
       expect(restoredOption).toHaveAttribute('aria-checked', 'true')
     })
@@ -188,7 +188,7 @@ describe('Phase 7: Guided Profile Flow', () => {
       fireEvent.click(editButtons[0])
 
       // Returns to question 1
-      expect(screen.getByText(/Question 1\//i)).toBeDefined()
+      expect(screen.getByText(/Question 1 of /i)).toBeDefined()
 
       // Click next returns straight back to review
       const nextBtn = screen.getByRole('button', {

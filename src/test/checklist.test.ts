@@ -69,7 +69,7 @@ describe('buildChecklist pure domain function', () => {
 
   it('uses honest URL and lastVerifiedAt from scheme record', () => {
     const checklist = buildChecklist(mysyScheme, MOCK_SUBJECT, {}, 'en')
-    expect(checklist.sourceUrl).toBe('https://mysy.guj.nic.in/')
+    expect(checklist.sourceUrl).toBe('https://mysy.gujarat.gov.in/')
     expect(checklist.lastVerifiedAt).toBe(mysyScheme.lastVerifiedAt)
   })
 })

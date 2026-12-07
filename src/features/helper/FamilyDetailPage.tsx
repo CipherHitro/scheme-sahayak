@@ -82,7 +82,7 @@ export function FamilyDetailPage() {
     <AppShell singleColumn={false}>
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Navigation Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-3 flex-wrap">
+        <nav aria-label={t('helper.navigation', undefined, language)} className="flex items-center justify-between gap-3 flex-wrap">
           <button
             type="button"
             onClick={() => navigate('/helper')}
@@ -92,9 +92,6 @@ export function FamilyDetailPage() {
             <span>{tr.helper.backToHelper}</span>
           </button>
           <div className="inline-flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-              Route: /helper/families/{id}
-            </span>
             <span className="px-2.5 py-1 rounded-[10px] bg-haldi-soft text-haldi-ink text-xs font-bold">
               {tr.helper.sampleDataBadge}
             </span>
@@ -118,24 +115,23 @@ export function FamilyDetailPage() {
 
         {/* Household Metadata Ledger Panel */}
         <section aria-labelledby="household-meta-heading" className="bg-paper border border-line rounded-[14px] p-5 space-y-4">
-          <h2 id="household-meta-heading" className="text-xs font-bold uppercase tracking-wider text-ink-2">
-            Household Profile Overview
+          <h2 id="household-meta-heading" className="text-xs font-bold uppercase tracking-wider text-ink-2">{t('helper.householdOverview', undefined, language)}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div className="p-3 rounded-[10px] bg-salt border border-line/60">
-              <span className="text-xs text-ink-2 block">Head of household</span>
+              <span className="text-xs text-ink-2 block">{t('helper.headOfHousehold', undefined, language)}</span>
               <span className="font-bold text-neel">{headOfHousehold}</span>
             </div>
             <div className="p-3 rounded-[10px] bg-salt border border-line/60">
-              <span className="text-xs text-ink-2 block">District</span>
+              <span className="text-xs text-ink-2 block">{t('helper.districtCaption', undefined, language)}</span>
               <span className="font-bold text-neel">{district}, Gujarat</span>
             </div>
             <div className="p-3 rounded-[10px] bg-salt border border-line/60">
-              <span className="text-xs text-ink-2 block">Household members</span>
+              <span className="text-xs text-ink-2 block">{t('helper.memberCountLabel', undefined, language)}</span>
               <span className="font-bold text-neel">{membersCount} individuals</span>
             </div>
             <div className="p-3 rounded-[10px] bg-salt border border-line/60">
-              <span className="text-xs text-ink-2 block">Last assisted date</span>
+              <span className="text-xs text-ink-2 block">{t('helper.lastAssisted', undefined, language)}</span>
               <span className="font-bold text-neel">
                 {t('helper.lastAssistedLabel', { date: formatDate(lastAssistedAt, language) }, language)}
               </span>
@@ -145,7 +141,7 @@ export function FamilyDetailPage() {
           {/* Informed Consent Confirmation Pill */}
           <div className="flex items-center gap-2 p-3 rounded-[10px] bg-mor-soft/60 border border-mor/30 text-xs font-medium text-neel">
             <ShieldCheck className="size-4 text-mor shrink-0" weight="fill" aria-hidden="true" />
-            <span>Beneficiary verbal consent confirmed on record for this demonstration session.</span>
+            <span>{t('helper.sampleConsent', undefined, language)}</span>
           </div>
         </section>
 
@@ -153,8 +149,7 @@ export function FamilyDetailPage() {
         <section aria-labelledby="scheme-readiness-heading" className="bg-paper border border-line rounded-[14px] p-5 space-y-4">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-ink-2 block">
-                Primary Matched Scheme
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-2 block">{t('helper.primarySchemeCaption', undefined, language)}
               </span>
               <h2 id="scheme-readiness-heading" className="text-lg sm:text-xl font-bold text-neel mt-0.5">
                 {schemeName}
@@ -179,8 +174,7 @@ export function FamilyDetailPage() {
 
           {/* Readiness DotRow */}
           <div className="p-3.5 rounded-[10px] bg-salt border border-line space-y-2">
-            <span className="text-xs font-semibold text-neel block">
-              Document Readiness Overview
+            <span className="text-xs font-semibold text-neel block">{t('helper.documentOverview', undefined, language)}
             </span>
             <DotRow
               type="document"
@@ -229,10 +223,10 @@ export function FamilyDetailPage() {
                         </span>
                       </div>
                       <p className="text-xs text-ink-2 pl-6">
-                        <strong className="text-neel">Where to obtain:</strong> {whereToGetText}
+                        <strong className="text-neel">{t('checklist.whereToGet', undefined, language)}</strong> {whereToGetText}
                       </p>
                       <p className="text-xs text-ink-2 pl-6">
-                        <strong className="text-neel">Issuing office:</strong> {issuingAuthority}
+                        <strong className="text-neel">{t('helper.issuingOffice', undefined, language)}</strong> {issuingAuthority}
                       </p>
                     </div>
                   )

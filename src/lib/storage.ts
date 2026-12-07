@@ -1,6 +1,6 @@
 import type { Language, TextScale, JourneyState } from '../domain/journey.types'
 
-export const CURRENT_STORAGE_VERSION = 1
+export const CURRENT_STORAGE_VERSION = 2
 
 export const STORAGE_KEYS = {
   LANGUAGE: 'scheme_sahayak_lang',

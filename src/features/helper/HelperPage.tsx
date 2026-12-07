@@ -177,7 +177,7 @@ export function HelperPage() {
     <AppShell singleColumn={false}>
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Navigation Breadcrumb / Mode info */}
-        <nav aria-label="Breadcrumb" className="flex items-center justify-between gap-3 flex-wrap">
+        <nav aria-label={t('helper.navigation', undefined, language)} className="flex items-center justify-between gap-3 flex-wrap">
           <button
             type="button"
             onClick={() => {
@@ -190,9 +190,6 @@ export function HelperPage() {
             <span>{tr.helper.backToWelcome}</span>
           </button>
           <div className="inline-flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-              Route: /helper • CSC Helper Mode
-            </span>
             <span className="px-2.5 py-1 rounded-[10px] bg-haldi-soft text-haldi-ink text-xs font-bold">
               {tr.helper.sampleDataBadge}
             </span>
@@ -315,7 +312,7 @@ export function HelperPage() {
               {tr.helper.ledgerTitle}
             </h2>
             <p className="text-xs text-ink-2">
-              Tap any household to view matched schemes and required documents.
+              {t('helper.selectHousehold', undefined, language)}
             </p>
           </div>
           <Button

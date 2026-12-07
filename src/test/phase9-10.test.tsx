@@ -109,7 +109,7 @@ describe('Phase 9: Synthetic Document Demo Flow', () => {
     // Predefined local fields are revealed
     expect(screen.getByText(/Is this extracted information correct\?/i)).toBeInTheDocument()
     expect(screen.getAllByText(/₹1,50,000/i).length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText(/Office of the Mamlatdar/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Mamlatdar office, Ahmedabad/i).length).toBeGreaterThanOrEqual(1)
 
     // Confirm button is available
     expect(screen.getByRole('button', { name: /Yes, use these/i })).toBeInTheDocument()
@@ -251,7 +251,7 @@ describe('Phase 10: Readiness Checklist and Official Hand-off', () => {
     expect(whereToGetButtons[0]).toHaveAttribute('aria-expanded', 'true')
 
     // Instructions visible
-    expect(screen.getAllByText(/Instructions \/ ક્યાંથી મેળવવું:/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('Ask the issuing office or local citizen service centre.')[0]).toBeVisible()
   })
 
   it('provides official portal link with honest label and guidance disclaimer', () => {
@@ -272,7 +272,7 @@ describe('Phase 10: Readiness Checklist and Official Hand-off', () => {
     expect(openPortalBtn).toBeInTheDocument()
 
     // Official link in source block
-    const portalLink = screen.getByRole('link', { name: /https:\/\/mysy\.guj\.nic\.in\//i })
+    const portalLink = screen.getByRole('link', { name: /https:\/\/mysy\.gujarat\.gov\.in\/FrmStudentRegistration\.aspx/i })
     expect(portalLink).toBeInTheDocument()
 
     // Never claims application submitted
