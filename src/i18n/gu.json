@@ -100,7 +100,16 @@
     "unknownAge": "મને મારી ઉંમર ખબર નથી",
     "memberName": "નમૂનાનું નામ અથવા ઉપનામ",
     "memberAge": "ઉંમર (વર્ષમાં)",
-    "saveMember": "સભ્ય સાચવો"
+    "saveMember": "સભ્ય સાચવો",
+    "documentsStepTitle": "હાલ તમારી પાસે કયા દસ્તાવેજો છે?",
+    "documentsStepSubtitle": "તમારી પાસે પહેલેથી હોય તે દરેક દસ્તાવેજ પર નિશાની કરો. આનાથી અમે દરેક યોજના માટે તૈયાર અને બાકી દસ્તાવેજો બતાવીશું.",
+    "documentsStepDisclaimer": "આ માત્ર આયોજન માટે સ્વ-ઘોષણા છે. અરજી વખતે વિભાગ અસલ દસ્તાવેજોની ચકાસણી કરશે.",
+    "documentsSelectedCount": "{total} માંથી {count} પસંદ કરેલ",
+    "documentsSchemeCount": "{count} યોજનાઓમાં જરૂરી",
+    "documentsClearAll": "પસંદગી દૂર કરો",
+    "documentsSearchPlaceholder": "દસ્તાવેજ શોધો...",
+    "documentsReviewHeading": "તમારી પાસે હાજર દસ્તાવેજો",
+    "noDocumentsSelected": "હજુ કોઈ દસ્તાવેજ પસંદ કરેલ નથી."
   },
   "results": {
     "title": "તમારા માટે ઉપલબ્ધ સરકારી યોજનાઓ",
@@ -130,6 +139,9 @@
     "conditionsMet": "{total} માંથી {passed} શરતો પૂર્ણ",
     "dotRowAria": "{total} માંથી {passed} શરતો પૂર્ણ, {unknown} ચકાસવાની બાકી, {failed} મેળ ખાતી નથી",
     "documentsReady": "{total} માંથી {ready} દસ્તાવેજો તૈયાર",
+    "documentsYouHave": "તમારી પાસે છે તે દસ્તાવેજો",
+    "documentsStillNeeded": "હજુ જરૂરી દસ્તાવેજો",
+    "allTrackedDocsReady": "તમામ જરૂરી દસ્તાવેજો તૈયાર છે",
     "requiredDocuments": "જરૂરી દસ્તાવેજો",
     "estimatedBenefit": "અંદાજિત લાભ",
     "statusFilters": "પાત્રતા પ્રમાણે યોજનાઓ ગાળો"
@@ -210,7 +222,10 @@
     "backToDetail": "યોજના વિગત પર પાછા જાઓ",
     "schemeCoverage": "યોજનાનો વિસ્તાર",
     "readinessCount": "તપાસેલા {total} માંથી {ready} દસ્તાવેજ તૈયાર",
-    "trackedReady": "આ યાદીના દસ્તાવેજો તૈયાર છે. બધી જરૂરિયાતોની વિભાગ પાસેથી ખાતરી કરો."
+    "trackedReady": "આ યાદીના દસ્તાવેજો તૈયાર છે. બધી જરૂરિયાતોની વિભાગ પાસેથી ખાતરી કરો.",
+    "markAsHave": "મારી પાસે છે",
+    "markAsMissing": "બાકી તરીકે ચિહ્નિત કરો",
+    "haveAndNeedSummary": "{ready} તૈયાર • {missing} જરૂરી"
   },
   "helper": {
     "title": "સહાયક મોડ: લાભાર્થી પરિવારો",

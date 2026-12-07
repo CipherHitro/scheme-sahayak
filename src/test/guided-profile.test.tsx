@@ -5,6 +5,7 @@ import { JourneyProvider } from '../app/JourneyContext'
 import { ProfilePage } from '../features/profile/ProfilePage'
 import { SCHEMES_DATASET } from '../data/schemes'
 import { getActiveQuestions, getReferencedRuleFields, QUESTION_DEFS } from '../domain/question.defs'
+import { getStoredJourneyState } from '../lib/storage'
 import type { BeneficiaryProfile } from '../domain/profile.types'
 
 function MockConsentPage() {
@@ -162,7 +163,7 @@ describe('Phase 7: Guided Profile Flow', () => {
         safetyCounter < 20
       ) {
         safetyCounter++
-        const radios = screen.getAllByRole('radio')
+        const radios = screen.queryAllByRole('radio')
         if (radios.length > 0) {
           fireEvent.click(radios[0])
         }
@@ -216,7 +217,7 @@ describe('Phase 7: Guided Profile Flow', () => {
         safetyCounter < 20
       ) {
         safetyCounter++
-        const radios = screen.getAllByRole('radio')
+        const radios = screen.queryAllByRole('radio')
         if (radios.length > 0) fireEvent.click(radios[0])
         const actionBtns = screen.getAllByRole('button', {
           name: /Next question|Review answers|આગળનો પ્રશ્ન|જવાબો ચકાસો|अगલા प्रश्न|उत्तरों की समीक्षा करें/i,
@@ -231,6 +232,59 @@ describe('Phase 7: Guided Profile Flow', () => {
 
       fireEvent.click(submitBtn)
       expect(screen.getByTestId('results-screen')).toBeDefined()
+    })
+
+    it('asks which documents the user has before review and persists selections', () => {
+      renderProfileFlow()
+
+      // Advance past household questions until the documents step renders
+      let safetyCounter = 0
+      while (
+        screen.queryByRole('heading', {
+          name: /Which documents do you have right now\?/i,
+        }) === null &&
+        safetyCounter < 20
+      ) {
+        safetyCounter++
+        const radios = screen.queryAllByRole('radio')
+        if (radios.length > 0) fireEvent.click(radios[0])
+        const actionBtns = screen.getAllByRole('button', {
+          name: /Next question|Review answers|આગળનો પ્રશ્ન|જવાબો ચકાસો|अगला प्रश्न|उत्तरों की समीक्षा करें/i,
+        })
+        fireEvent.click(actionBtns[0])
+      }
+
+      expect(
+        screen.getByRole('heading', { name: /Which documents do you have right now\?/i })
+      ).toBeDefined()
+
+      const aadhaarCheckbox = screen.getByRole('checkbox', { name: /Aadhaar Card/i })
+      const incomeCheckbox = screen.getByRole('checkbox', { name: /Income Certificate/i })
+      fireEvent.click(aadhaarCheckbox)
+      fireEvent.click(incomeCheckbox)
+
+      expect(aadhaarCheckbox).toHaveAttribute('aria-checked', 'true')
+      expect(incomeCheckbox).toHaveAttribute('aria-checked', 'true')
+
+      const reviewBtn = screen.getByRole('button', { name: /Review answers/i })
+      fireEvent.click(reviewBtn)
+
+      expect(
+        screen.getByRole('heading', { name: /Documents you have right now/i })
+      ).toBeDefined()
+      expect(screen.getByText('Aadhaar Card')).toBeDefined()
+      expect(screen.getByText('Income Certificate')).toBeDefined()
+
+      const submitBtn = screen.getAllByRole('button', {
+        name: /View matched schemes/i,
+      })[0]
+      fireEvent.click(submitBtn)
+
+      const stored = getStoredJourneyState()
+      expect(stored?.documentConfirmations).toEqual({
+        aadhaar_card: true,
+        income_certificate: true,
+      })
     })
   })
 })

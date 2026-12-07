@@ -26,6 +26,7 @@ import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { SCHEMES_BY_ID as schemesById, SCHEMES_DATASET } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { evaluateScheme, sortEvaluations } from '../../domain/eligibility/evaluator'
+import { buildChecklist } from '../../domain/readiness/checklist'
 import { matchesSchemeQuery } from '../../domain/scheme-search'
 import { isSchemeTargetedToSubject } from '../../domain/eligibility/targeting'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
@@ -44,6 +45,7 @@ export const ResultsPage: FC = () => {
     setActiveSubjectId,
     selectedSchemeId,
     setSelectedSchemeId,
+    documentConfirmations,
     language,
   } = useJourney()
 
@@ -299,6 +301,16 @@ export const ResultsPage: FC = () => {
                       selected={evaluation.schemeId === activeSelectedId}
                       onClick={() => handleSchemeClick(evaluation.schemeId)}
                       animateDots={!hasAnimated}
+                      documentReadiness={
+                        scheme.requiredDocuments.length > 0
+                          ? {
+                              readyCount: scheme.requiredDocuments.filter((req) =>
+                                Boolean(documentConfirmations[req.documentTypeId])
+                              ).length,
+                              totalCount: scheme.requiredDocuments.length,
+                            }
+                          : undefined
+                      }
                       className="flex-1 min-w-0"
                     />
                     {isTtsSupported && (
@@ -490,19 +502,106 @@ export const ResultsPage: FC = () => {
                 </div>
               )}
 
-              {!!selectedScheme.catalog?.documents.length && (
-                <div className="space-y-2 pt-2 border-t border-line">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
-                    <FileText className="size-4" aria-hidden="true" />
-                    {t('catalog.documentsFromSource', undefined, language)}
-                  </h3>
-                  <ul className="list-disc ps-5 text-sm text-ink-2">
-                    {selectedScheme.catalog.documents.slice(0, 3).map((document) => (
-                      <li key={document.en}>{document[language]}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {(() => {
+                const docChecklist = subject
+                  ? buildChecklist(
+                      selectedScheme,
+                      selectedScheme.beneficiaryScope === 'household'
+                        ? (primarySubject ?? subject)
+                        : subject,
+                      documentConfirmations,
+                      language
+                    )
+                  : null
+
+                if (docChecklist && docChecklist.totalCount > 0) {
+                  return (
+                    <div className="space-y-3 pt-2 border-t border-line">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold text-neel">
+                          <FileText className="size-4" aria-hidden="true" />
+                          <span>{t('results.requiredDocuments', undefined, language)}</span>
+                        </h3>
+                        <span
+                          className={cn(
+                            'text-xs font-semibold px-2 py-0.5 rounded-full',
+                            docChecklist.missingCount === 0
+                              ? 'bg-mor-soft text-mor'
+                              : 'bg-salt-2 text-ink-2'
+                          )}
+                        >
+                          {t(
+                            'results.documentsReady',
+                            { ready: docChecklist.readyCount, total: docChecklist.totalCount },
+                            language
+                          )}
+                        </span>
+                      </div>
+
+                      {docChecklist.readyItems.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-mor flex items-center gap-1.5">
+                            <CheckCircle weight="fill" className="size-3.5" aria-hidden="true" />
+                            <span>
+                              {t('results.documentsYouHave', undefined, language)} ({docChecklist.readyCount})
+                            </span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-neel">
+                            {docChecklist.readyItems.map((item) => (
+                              <li
+                                key={item.documentTypeId}
+                                className="flex items-center gap-2 bg-mor-soft/30 px-2.5 py-1.5 rounded-[6px]"
+                              >
+                                <CheckCircle weight="fill" className="size-3.5 text-mor shrink-0" aria-hidden="true" />
+                                <span className="font-medium">{item.name}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {docChecklist.missingItems.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-madder flex items-center gap-1.5">
+                            <MinusCircle weight="fill" className="size-3.5" aria-hidden="true" />
+                            <span>
+                              {t('results.documentsStillNeeded', undefined, language)} ({docChecklist.missingCount})
+                            </span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-neel">
+                            {docChecklist.missingItems.map((item) => (
+                              <li
+                                key={item.documentTypeId}
+                                className="flex items-center gap-2 bg-madder-soft/25 px-2.5 py-1.5 rounded-[6px]"
+                              >
+                                <span className="font-medium">{item.name}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )
+                }
+
+                if (selectedScheme.catalog?.documents.length) {
+                  return (
+                    <div className="space-y-2 pt-2 border-t border-line">
+                      <h3 className="flex items-center gap-2 text-sm font-semibold">
+                        <FileText className="size-4" aria-hidden="true" />
+                        {t('catalog.documentsFromSource', undefined, language)}
+                      </h3>
+                      <ul className="list-disc ps-5 text-sm text-ink-2">
+                        {selectedScheme.catalog.documents.slice(0, 3).map((document) => (
+                          <li key={document.en}>{document[language]}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                }
+
+                return null
+              })()}
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-4 border-t border-line">

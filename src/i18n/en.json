@@ -100,7 +100,16 @@
     "unknownAge": "I don’t know my age",
     "memberName": "Sample name or nickname",
     "memberAge": "Age in years",
-    "saveMember": "Save member"
+    "saveMember": "Save member",
+    "documentsStepTitle": "Which documents do you have right now?",
+    "documentsStepSubtitle": "Check all documents you already have. We use this to show which documents you already hold and which ones you still need for each scheme.",
+    "documentsStepDisclaimer": "Self-declared for planning only. Government departments verify original documents during application.",
+    "documentsSelectedCount": "{count} of {total} selected",
+    "documentsSchemeCount": "Needed in {count} schemes",
+    "documentsClearAll": "Clear selection",
+    "documentsSearchPlaceholder": "Search documents...",
+    "documentsReviewHeading": "Documents you have right now",
+    "noDocumentsSelected": "No documents marked as ready yet."
   },
   "results": {
     "title": "Matching benefits for your household",
@@ -130,6 +139,9 @@
     "conditionsMet": "{passed} of {total} conditions met",
     "dotRowAria": "{passed} of {total} conditions met, {unknown} to confirm, {failed} not matching",
     "documentsReady": "{ready} of {total} documents ready",
+    "documentsYouHave": "Documents you have",
+    "documentsStillNeeded": "Still required",
+    "allTrackedDocsReady": "All tracked documents ready",
     "requiredDocuments": "Required documents",
     "estimatedBenefit": "Estimated benefit",
     "statusFilters": "Filter schemes by eligibility status"
@@ -210,7 +222,10 @@
     "backToDetail": "Back to scheme details",
     "schemeCoverage": "Scheme coverage",
     "readinessCount": "{ready} of {total} tracked documents ready",
-    "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department."
+    "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department.",
+    "markAsHave": "I have this",
+    "markAsMissing": "Mark as missing",
+    "haveAndNeedSummary": "{ready} ready • {missing} needed"
   },
   "helper": {
     "title": "Helper Mode: Beneficiary Households",

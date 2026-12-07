@@ -25,27 +25,37 @@ function audience(name: string): SchemeAudience {
   return value
 }
 
-// These document types can be confirmed in the existing checklist. Full source
+// These document types can be confirmed in the profile and checklist. Full source
 // descriptions stay visible even when a document has no shared checklist ID.
 const checklistTypes: [RegExp, DocumentTypeId][] = [
-  [/^(Parent |Current |Competent-authority |Family )?income certificate/i, 'income_certificate'],
-  [/^Class 12 marksheet$|^Qualifying marksheets$/i, 'marksheet'],
-  [/^Admission committee letter$/i, 'bonafide_certificate'],
-  [/^(Applicable )?caste certificate$/i, 'caste_certificate'],
-  [/^Competent authority disability certificate|^Disability identity card$/i, 'disability_certificate'],
-  [/^Cultivable land record|^7\/12/i, 'land_record_7_12'],
-  [/^(Student |Applicant )?Aadhaar( card| copy)?$/i, 'aadhaar_card'],
-  [/^Ration card( copy)?$/i, 'ration_card'],
-  [/^(Student |Applicant )?bank passbook|^Self-attested first page of the beneficiary savings account$/i, 'bank_passbook'],
-  [/^Government identity proof$/i, 'identity_proof'],
+  [/income certificate|income proof/i, 'income_certificate'],
+  [/marksheet|qualifying marksheets|last academic qualification proof|entrance result/i, 'marksheet'],
+  [/admission committee letter|institution-head certificate|admission offer|admission rank/i, 'bonafide_certificate'],
+  [/caste.*certificate|category certificate|ST or PVTG certificate/i, 'caste_certificate'],
+  [/disability.*certificate|disability identity card/i, 'disability_certificate'],
+  [/land record|7\/12|tenancy certificate|small or marginal farmer certificate|Talati evidence/i, 'land_record_7_12'],
+  [/aadhaar/i, 'aadhaar_card'],
+  [/mobile number|contact and bank-account/i, 'mobile_number'],
+  [/ration card/i, 'ration_card'],
+  [/bank passbook|bank account|bank-account|post-office account|savings account|applicant bank proof/i, 'bank_passbook'],
+  [/government identity proof|student identity/i, 'identity_proof'],
+  [/address proof/i, 'address_proof'],
+  [/quotation/i, 'machinery_quotation'],
+  [/worker identity card|mine-worker/i, 'worker_registration_card'],
+  [/age proof|school-leaving certificate/i, 'age_proof'],
+  [/photograph|passport-size photo/i, 'photograph'],
+  [/\bBPL\b/i, 'bpl_card'],
+  [/death certificate|supporting proof of death|widow-status proof/i, 'death_certificate'],
+  [/fee receipt|tuition-fee|lodging assistance/i, 'fee_receipt'],
 ]
 
 function getChecklist(documents: LocalisedText[]): SchemeDocumentRequirement[] {
   const requirements = new Map<DocumentTypeId, SchemeDocumentRequirement>()
   for (const helpText of documents) {
-    const documentTypeId = checklistTypes.find(([pattern]) => pattern.test(helpText.en))?.[1]
-    if (documentTypeId && !requirements.has(documentTypeId)) {
-      requirements.set(documentTypeId, { documentTypeId, required: true, helpText })
+    for (const [pattern, documentTypeId] of checklistTypes) {
+      if (pattern.test(helpText.en) && !requirements.has(documentTypeId)) {
+        requirements.set(documentTypeId, { documentTypeId, required: true, helpText })
+      }
     }
   }
   return [...requirements.values()]

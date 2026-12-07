@@ -1,7 +1,7 @@
 import type { SchemeRecord } from '../scheme.types'
 import type { EvaluationSubject, Language } from '../profile.types'
-import type { DocumentTypeId } from '../document.types'
-import { DOCUMENT_CATALOG_MAP } from '../../data/documentCatalog'
+import type { DocumentCatalogEntry, DocumentTypeId } from '../document.types'
+import { DOCUMENT_CATALOG, DOCUMENT_CATALOG_MAP } from '../../data/documentCatalog'
 
 export interface ChecklistItem {
   documentTypeId: DocumentTypeId
@@ -106,4 +106,34 @@ export function buildChecklist(
     sourceUrl: scheme.sourceUrl,
     lastVerifiedAt: scheme.lastVerifiedAt ?? null,
   }
+}
+
+export interface SchemeDocumentSummary {
+  entry: DocumentCatalogEntry
+  schemeCount: number
+}
+
+/**
+ * Lists canonical documents referenced by at least one scheme in the catalog,
+ * ordered by how many schemes need each document.
+ */
+export function summarizeCatalogDocuments(schemes: SchemeRecord[]): SchemeDocumentSummary[] {
+  const counts = new Map<DocumentTypeId, number>()
+
+  for (const scheme of schemes) {
+    const seenInScheme = new Set<DocumentTypeId>()
+    for (const req of scheme.requiredDocuments ?? []) {
+      if (!seenInScheme.has(req.documentTypeId)) {
+        seenInScheme.add(req.documentTypeId)
+        counts.set(req.documentTypeId, (counts.get(req.documentTypeId) ?? 0) + 1)
+      }
+    }
+  }
+
+  return DOCUMENT_CATALOG.map((entry) => ({
+    entry,
+    schemeCount: counts.get(entry.id) ?? 0,
+  }))
+    .filter((item) => item.schemeCount > 0)
+    .sort((a, b) => b.schemeCount - a.schemeCount)
 }

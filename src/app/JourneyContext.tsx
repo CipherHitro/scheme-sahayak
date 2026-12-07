@@ -97,6 +97,16 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
     }))
   }, [])
 
+  const setDocumentConfirmations = React.useCallback(
+    (confirmations: Partial<Record<DocumentTypeId, boolean>>) => {
+      setJourney((prev) => ({
+        ...prev,
+        documentConfirmations: { ...confirmations },
+      }))
+    },
+    []
+  )
+
   const resetJourney = React.useCallback(() => {
     clearJourneyStorage()
     setJourney({
@@ -142,6 +152,7 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       setSelectedSchemeId,
       documentConfirmations: journey.documentConfirmations,
       confirmDocument,
+      setDocumentConfirmations,
       resetJourney,
       loadSamplePersona,
     }),
@@ -157,6 +168,7 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
       setActiveSubjectId,
       setSelectedSchemeId,
       confirmDocument,
+      setDocumentConfirmations,
       resetJourney,
       loadSamplePersona,
     ],

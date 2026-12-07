@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+import { FileText } from '@phosphor-icons/react'
 import type { SchemeRecord, SchemeEvaluation } from '../../domain/scheme.types'
 import type { Language } from '../../domain/profile.types'
 import { StatusBadge } from './StatusBadge'
@@ -14,6 +15,7 @@ export interface SchemeRowProps {
   selected?: boolean
   onClick?: () => void
   animateDots?: boolean
+  documentReadiness?: { readyCount: number; totalCount: number }
   className?: string
 }
 
@@ -24,6 +26,7 @@ export const SchemeRow: FC<SchemeRowProps> = ({
   selected = false,
   onClick,
   animateDots = false,
+  documentReadiness,
   className,
 }) => {
   const schemeName = scheme.name[language] ?? scheme.name.en
@@ -74,6 +77,29 @@ export const SchemeRow: FC<SchemeRowProps> = ({
         <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
           {explanation}
         </p>
+
+        {documentReadiness && documentReadiness.totalCount > 0 && (
+          <div
+            className={cn(
+              'inline-flex items-center gap-1.5 text-xs font-medium',
+              documentReadiness.readyCount === documentReadiness.totalCount
+                ? 'text-mor'
+                : 'text-ink-2'
+            )}
+          >
+            <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {t(
+                'results.documentsReady',
+                {
+                  ready: documentReadiness.readyCount,
+                  total: documentReadiness.totalCount,
+                },
+                language
+              )}
+            </span>
+          </div>
+        )}
 
         {scheme.catalog && evaluation.profileMatch !== 'needs_verification' && (
           <p className="text-sm text-ink-2">{t('catalog.reviewPending', undefined, language)}</p>

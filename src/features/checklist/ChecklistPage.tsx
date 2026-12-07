@@ -28,7 +28,7 @@ export function ChecklistPage() {
   const { schemeId } = useParams<{ schemeId: string }>()
   const navigate = useNavigate()
   const journey = useJourney()
-  const { currentProfile, activeSubjectId, documentConfirmations } = journey
+  const { currentProfile, activeSubjectId, documentConfirmations, confirmDocument } = journey
   const language = journey.language
 
   // State to track expanded "Where to get it" accordions
@@ -240,9 +240,18 @@ export function ChecklistPage() {
                       </p>
                     )}
                   </div>
-                  <span className="text-mor font-bold text-xs uppercase shrink-0 pt-0.5">
-                    {t('checklist.readyCount', undefined, language)}
-                  </span>
+                  <div className="flex items-center gap-3 shrink-0 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => confirmDocument(item.documentTypeId, false)}
+                      className="text-xs font-semibold text-ink-2 hover:text-neel underline cursor-pointer no-print"
+                    >
+                      {t('checklist.markAsMissing', undefined, language)}
+                    </button>
+                    <span className="text-mor font-bold text-xs uppercase">
+                      {t('checklist.readyCount', undefined, language)}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -314,9 +323,18 @@ export function ChecklistPage() {
                       </div>
                     </div>
 
-                    {/* Quick action: If document is Income Certificate, offer sample scan */}
-                    {item.documentTypeId === 'income_certificate' && (
-                      <div className="pt-1 no-print">
+                    {/* Quick actions */}
+                    <div className="pt-1 flex flex-wrap items-center gap-2 no-print">
+                      <Button
+                        size="compact"
+                        variant="secondary"
+                        icon={<CheckCircle />}
+                        onClick={() => confirmDocument(item.documentTypeId, true)}
+                      >
+                        {t('checklist.markAsHave', undefined, language)}
+                      </Button>
+
+                      {item.documentTypeId === 'income_certificate' && (
                         <Button
                           size="compact"
                           variant="secondary"
@@ -325,8 +343,8 @@ export function ChecklistPage() {
                         >
                           {t('checklist.scanSampleAction', undefined, language)}
                         </Button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 )
               })}

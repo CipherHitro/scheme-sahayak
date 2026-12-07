@@ -382,33 +382,42 @@ export const SchemeDetailPage: FC = () => {
         <CatalogFacts scheme={scheme} />
 
         {/* REQUIRED DOCUMENTS WITH HAVE/MISSING READINESS (Phase 8B Requirement) */}
-        {evaluation && scheme.requiredDocuments.length > 0 && (
-          <div className="bg-paper border border-line rounded-[14px] overflow-hidden shadow-none">
-            <div className="p-4 sm:p-5 border-b border-line bg-salt/60 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FileText className="size-5 text-neel" />
-                <h2 className="text-base font-bold text-neel">
-                  {t('results.requiredDocuments', undefined, language)}
-                </h2>
+        {evaluation && scheme.requiredDocuments.length > 0 && (() => {
+          const readyCount = scheme.requiredDocuments.filter((req) =>
+            Boolean(documentConfirmations[req.documentTypeId])
+          ).length
+          const totalCount = scheme.requiredDocuments.length
+          return (
+            <div className="bg-paper border border-line rounded-[14px] overflow-hidden shadow-none">
+              <div className="p-4 sm:p-5 border-b border-line bg-salt/60 flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <FileText className="size-5 text-neel" />
+                  <h2 className="text-base font-bold text-neel">
+                    {t('results.requiredDocuments', undefined, language)}
+                  </h2>
+                </div>
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-salt-2 text-ink-2">
+                  {t('results.documentsReady', { ready: readyCount, total: totalCount }, language)}
+                </span>
               </div>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-salt-2 text-ink-2">
-                {scheme.requiredDocuments.length}
-              </span>
-            </div>
 
-            <div className="divide-y divide-line">
-              {scheme.requiredDocuments.map((req) => (
-                <DocumentRow
-                  key={req.documentTypeId}
-                  requirement={req}
-                  isReady={!!documentConfirmations[req.documentTypeId]}
-                  isFromSample={documentConfirmations[req.documentTypeId] === true}
-                  language={language}
-                />
-              ))}
+              <div className="divide-y divide-line">
+                {scheme.requiredDocuments.map((req) => (
+                  <DocumentRow
+                    key={req.documentTypeId}
+                    requirement={req}
+                    isReady={!!documentConfirmations[req.documentTypeId]}
+                    isFromSample={
+                      req.documentTypeId === 'income_certificate' &&
+                      documentConfirmations[req.documentTypeId] === true
+                    }
+                    language={language}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )
+        })()}
 
         {/* OFFICIAL APPLICATION STEPS */}
         {!scheme.catalog && appSteps.length > 0 && (

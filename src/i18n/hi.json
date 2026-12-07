@@ -100,7 +100,16 @@
     "unknownAge": "मुझे अपनी उम्र नहीं पता",
     "memberName": "नमूने का नाम या उपनाम",
     "memberAge": "उम्र (वर्ष में)",
-    "saveMember": "सदस्य सहेजें"
+    "saveMember": "सदस्य सहेजें",
+    "documentsStepTitle": "अभी आपके पास कौन-कौन से दस्तावेज़ हैं?",
+    "documentsStepSubtitle": "आपके पास पहले से मौजूद सभी दस्तावेज़ चुनें। इससे हम हर योजना के लिए आपके तैयार और अभी आवश्यक दस्तावेज़ दिखा सकेंगे।",
+    "documentsStepDisclaimer": "यह केवल तैयारी के लिए स्व-घोषणा है। आवेदन के समय विभाग मूल दस्तावेज़ों की जाँच करेगा।",
+    "documentsSelectedCount": "{total} में से {count} चुने गए",
+    "documentsSchemeCount": "{count} योजनाओं में आवश्यक",
+    "documentsClearAll": "चयन साफ़ करें",
+    "documentsSearchPlaceholder": "दस्तावेज़ खोजें...",
+    "documentsReviewHeading": "आपके पास मौजूद दस्तावेज़",
+    "noDocumentsSelected": "अभी कोई दस्तावेज़ चुना नहीं गया है।"
   },
   "results": {
     "title": "आपके लिए उपलब्ध योजनाएं",
@@ -130,6 +139,9 @@
     "conditionsMet": "{total} में से {passed} शर्तें पूरी",
     "dotRowAria": "{total} में से {passed} शर्तें पूरी, {unknown} पुष्टि हेतु, {failed} मेल नहीं खाती",
     "documentsReady": "{total} में से {ready} दस्तावेज़ तैयार",
+    "documentsYouHave": "आपके पास मौजूद दस्तावेज़",
+    "documentsStillNeeded": "अभी आवश्यक दस्तावेज़",
+    "allTrackedDocsReady": "सभी आवश्यक दस्तावेज़ तैयार हैं",
     "requiredDocuments": "आवश्यक दस्तावेज़",
     "estimatedBenefit": "अनुमानित लाभ",
     "statusFilters": "पात्रता के अनुसार योजनाएँ छाँटें"
@@ -210,7 +222,10 @@
     "backToDetail": "योजना विवरण पर वापस जाएं",
     "schemeCoverage": "योजना का क्षेत्र",
     "readinessCount": "सूची के {total} में से {ready} दस्तावेज़ तैयार",
-    "trackedReady": "इस सूची के दस्तावेज़ तैयार हैं। पूरी ज़रूरतों की पुष्टि विभाग से करें।"
+    "trackedReady": "इस सूची के दस्तावेज़ तैयार हैं। पूरी ज़रूरतों की पुष्टि विभाग से करें।",
+    "markAsHave": "मेरे पास है",
+    "markAsMissing": "अनुपलब्ध चिह्नित करें",
+    "haveAndNeedSummary": "{ready} तैयार • {missing} आवश्यक"
   },
   "helper": {
     "title": "सहायक मोड: लाभार्थी परिवार",
