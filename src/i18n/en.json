@@ -320,7 +320,10 @@
     "retryChooseAgain": "That did not match an option. Please choose again by speaking clearly.",
     "retryNoSpeech": "I did not hear an answer. Please speak your choice again.",
     "readingQuestionStatus": "Reading question aloud…",
-    "skipToSpeak": "Speak now"
+    "skipToSpeak": "Speak now",
+    "serviceErrorNotice": "Browser voice recognition could not connect. Check your internet, use Google Chrome, or choose/type an option below.",
+    "microphoneErrorNotice": "No working microphone was detected. Check your device microphone settings or choose an option below.",
+    "typeAnswerLabel": "Or type your answer"
   },
   "catalog": {
     "browse": "Browse schemes",

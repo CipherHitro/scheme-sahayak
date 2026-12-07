@@ -54,6 +54,7 @@ function VoiceDialog({
     isTtsSupported ? 'speaking_prompt' : isSupported ? 'listening' : 'idle',
   )
   const [unmatchedTranscript, setUnmatchedTranscript] = useState('')
+  const [typedAnswer, setTypedAnswer] = useState('')
 
   const isActiveRef = useRef(true)
   const retryCountRef = useRef(0)
@@ -255,6 +256,26 @@ function VoiceDialog({
           </div>
         )}
 
+        {error === 'no-microphone' && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-[12px] bg-haldi-soft border border-haldi/40 text-xs sm:text-sm font-medium text-haldi-ink flex items-center gap-2"
+          >
+            <WarningCircle className="size-4 shrink-0" aria-hidden="true" />
+            <span>{t.voice.microphoneErrorNotice}</span>
+          </div>
+        )}
+
+        {(error === 'service' || error === 'unknown') && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-[12px] bg-haldi-soft border border-haldi/40 text-xs sm:text-sm font-medium text-haldi-ink flex items-center gap-2"
+          >
+            <WarningCircle className="size-4 shrink-0" aria-hidden="true" />
+            <span>{t.voice.serviceErrorNotice}</span>
+          </div>
+        )}
+
         {/* Asking question / retry prompt aloud */}
         {(phase === 'speaking_prompt' || phase === 'speaking_retry') && (
           <div className="p-5 rounded-[14px] bg-neel-soft/50 border border-neel/30 flex flex-col items-center justify-center text-center space-y-3">
@@ -376,6 +397,32 @@ function VoiceDialog({
               {displayUnmatched || error ? t.voice.tryAgain : t.voice.startSpeaking}
             </Button>
           </div>
+        )}
+
+        {/* Typed / OS dictation fallback for desktop browsers without Web Speech recognition */}
+        {phase === 'idle' && (!isSupported || error === 'service' || error === 'no-microphone' || error === 'permission-denied') && (
+          <form
+            className="flex flex-col sm:flex-row gap-2 pt-1"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const trimmed = typedAnswer.trim()
+              if (!trimmed) return
+              handleRecognitionComplete({ transcript: trimmed, error: null })
+            }}
+          >
+            <label className="flex-1 text-xs font-semibold text-ink-2 space-y-1">
+              <span>{t.voice.typeAnswerLabel}</span>
+              <input
+                type="text"
+                value={typedAnswer}
+                onChange={(event) => setTypedAnswer(event.target.value)}
+                className="block w-full min-h-11 rounded-[10px] border border-line bg-paper px-3 text-sm font-normal text-neel"
+              />
+            </label>
+            <Button type="submit" size="compact" variant="secondary" className="sm:self-end min-h-11">
+              {t.common.continue}
+            </Button>
+          </form>
         )}
 
         {/* Honest Prototype Notice */}

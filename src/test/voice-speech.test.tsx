@@ -11,6 +11,7 @@ import { buildSchemeSpeechText, joinSpeechLines, splitSpeechText, visiblePageTex
 import { SCHEMES_DATASET } from '../data/schemes'
 import { AppShell } from '../components/layout/AppShell'
 import { PageListen } from '../components/layout/PageListen'
+import { selectPreferredVoice } from '../hooks/useSpeechSynthesis'
 import { VoiceInputModal } from '../features/voice/VoiceInputModal'
 import { JourneyProvider } from '../app/JourneyContext'
 import type { QuestionOption } from '../domain/question.defs'
@@ -444,6 +445,84 @@ describe('Phase 13: Voice Enhancement & Web Speech APIs', () => {
       expect(onConfirm).toHaveBeenCalledTimes(1)
       expect(onConfirm).toHaveBeenCalledWith('farmer')
 
+      delete (window as unknown as Record<string, unknown>).SpeechRecognition
+    })
+
+    it('prefers Google/natural voices on Linux desktop while preserving mobile OS voices', () => {
+      const desktopVoices = [
+        { name: 'English (Caribbean)', voiceURI: 'English (Caribbean)', lang: 'en-029', localService: true, default: true },
+        { name: 'English (America)+Adam', voiceURI: 'English (America)+Adam', lang: 'en-US', localService: true, default: false },
+        { name: 'Google US English', voiceURI: 'Google US English', lang: 'en-US', localService: false, default: false },
+        { name: 'Google UK English Female', voiceURI: 'Google UK English Female', lang: 'en-GB', localService: false, default: false },
+        { name: 'Hindi', voiceURI: 'Hindi', lang: 'hi', localService: true, default: false },
+        { name: 'Google हिन्दी', voiceURI: 'Google हिन्दी', lang: 'hi-IN', localService: false, default: false },
+      ] as unknown as SpeechSynthesisVoice[]
+
+      expect(selectPreferredVoice(desktopVoices, 'en', true)?.name).toBe('Google UK English Female')
+      expect(selectPreferredVoice(desktopVoices, 'hi', true)?.name).toBe('Google हिन्दी')
+
+      const mobileVoices = [
+        { name: 'Android English India', voiceURI: 'en-in-local', lang: 'en-IN', localService: true, default: true },
+        { name: 'Android Gujarati India', voiceURI: 'gu-in-local', lang: 'gu-IN', localService: true, default: false },
+      ] as unknown as SpeechSynthesisVoice[]
+
+      expect(selectPreferredVoice(mobileVoices, 'en', false)?.name).toBe('Android English India')
+      expect(selectPreferredVoice(mobileVoices, 'gu', false)?.name).toBe('Android Gujarati India')
+    })
+
+    it('shows clear service error notice and working typed fallback on desktop recognition errors', () => {
+      let recCreated = false
+
+      Object.defineProperty(window, 'SpeechRecognition', {
+        configurable: true,
+        writable: true,
+        value: class MockFailingRecognition {
+          lang = ''
+          continuous = false
+          interimResults = false
+          maxAlternatives = 1
+          onstart: (() => void) | null = null
+          onresult: ((e: unknown) => void) | null = null
+          onerror: ((e: { error: string }) => void) | null = null
+          onend: (() => void) | null = null
+          start = vi.fn(() => {
+            this.onerror?.({ error: 'network' })
+          })
+          stop = vi.fn()
+          abort = vi.fn()
+          constructor() {
+            recCreated = true
+          }
+        },
+      })
+
+      const onConfirm = vi.fn()
+      const options: QuestionOption[] = [
+        { value: 'student', label: { en: 'Student', gu: 'વિદ્યાર્થી', hi: 'विद्यार्थी' } },
+        { value: 'farmer', label: { en: 'Farmer', gu: 'ખેડૂત', hi: 'किसान' } },
+      ]
+
+      render(
+        <JourneyProvider>
+          <VoiceInputModal
+            isOpen={true}
+            onClose={vi.fn()}
+            questionTitle="What is your occupation?"
+            options={options}
+            onConfirmAnswer={onConfirm}
+            language="en"
+          />
+        </JourneyProvider>,
+      )
+
+      expect(recCreated).toBe(true)
+      expect(screen.getByRole('alert')).toHaveTextContent(/could not connect/i)
+
+      const input = screen.getByLabelText(/Or type your answer/i)
+      fireEvent.change(input, { target: { value: 'student' } })
+      fireEvent.submit(input.closest('form')!)
+
+      expect(onConfirm).toHaveBeenCalledWith('student')
       delete (window as unknown as Record<string, unknown>).SpeechRecognition
     })
   })

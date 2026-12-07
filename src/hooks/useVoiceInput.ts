@@ -9,6 +9,8 @@ import {
 export type VoiceErrorType =
   | 'not-supported'
   | 'permission-denied'
+  | 'no-microphone'
+  | 'service'
   | 'no-speech'
   | 'aborted'
   | 'unknown'
@@ -29,6 +31,20 @@ export interface UseVoiceInputReturn {
   resetTranscript: () => void
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function detachAndAbort(recognition: any) {
+  if (!recognition) return
+  recognition.onstart = null
+  recognition.onresult = null
+  recognition.onerror = null
+  recognition.onend = null
+  try {
+    recognition.abort()
+  } catch {
+    // Safe ignore
+  }
+}
+
 export function useVoiceInput(language: Language = 'en'): UseVoiceInputReturn {
   const isSupported = isSpeechRecognitionSupported()
   const [isListening, setIsListening] = useState(false)
@@ -41,18 +57,18 @@ export function useVoiceInput(language: Language = 'en'): UseVoiceInputReturn {
   const sessionRef = useRef(0)
   const finalRef = useRef('')
   const interimRef = useRef('')
-  const stopTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const onCompleteRef = useRef<((result: VoiceResult) => void) | undefined>(undefined)
 
-  const clearStopTimeout = useCallback(() => {
-    if (stopTimeoutRef.current !== undefined) {
-      clearTimeout(stopTimeoutRef.current)
-      stopTimeoutRef.current = undefined
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== undefined) {
+      clearTimeout(timerRef.current)
+      timerRef.current = undefined
     }
   }, [])
 
   const stopListening = useCallback(() => {
-    clearStopTimeout()
+    clearTimer()
     const current = recognitionRef.current
     if (current) {
       try {
@@ -62,8 +78,151 @@ export function useVoiceInput(language: Language = 'en'): UseVoiceInputReturn {
         return
       }
       // Safety timeout if browser never fires onend after stop()
-      stopTimeoutRef.current = setTimeout(() => {
+      timerRef.current = setTimeout(() => {
         if (recognitionRef.current === current) {
+          const captured = finalRef.current || interimRef.current
+          if (!finalRef.current && interimRef.current) {
+            finalRef.current = interimRef.current
+            setTranscript(captured)
+          }
+          setInterimTranscript('')
+          setIsListening(false)
+          detachAndAbort(current)
+          recognitionRef.current = null
+          const cb = onCompleteRef.current
+          onCompleteRef.current = undefined
+          cb?.({ transcript: captured, error: captured ? null : 'no-speech' })
+        }
+      }, 1500)
+    } else {
+      setIsListening(false)
+    }
+  }, [clearTimer])
+
+  const resetTranscript = useCallback(() => {
+    clearTimer()
+    sessionRef.current += 1
+    onCompleteRef.current = undefined
+    detachAndAbort(recognitionRef.current)
+    recognitionRef.current = null
+    finalRef.current = ''
+    interimRef.current = ''
+    setIsListening(false)
+    setTranscript('')
+    setInterimTranscript('')
+    setError(null)
+  }, [clearTimer])
+
+  const startListening = useCallback(
+    (onComplete?: (result: VoiceResult) => void) => {
+      clearTimer()
+      detachAndAbort(recognitionRef.current)
+      recognitionRef.current = null
+
+      const sessionId = sessionRef.current + 1
+      sessionRef.current = sessionId
+      onCompleteRef.current = onComplete
+      finalRef.current = ''
+      interimRef.current = ''
+      setTranscript('')
+      setInterimTranscript('')
+      setError(null)
+
+      if (!isSupported) {
+        setError('not-supported')
+        const cb = onCompleteRef.current
+        onCompleteRef.current = undefined
+        cb?.({ transcript: '', error: 'not-supported' })
+        return
+      }
+
+      const SpeechRec = getSpeechRecognitionConstructor()
+      if (!SpeechRec) {
+        setError('not-supported')
+        const cb = onCompleteRef.current
+        onCompleteRef.current = undefined
+        cb?.({ transcript: '', error: 'not-supported' })
+        return
+      }
+
+      try {
+        const recognition = new SpeechRec()
+        recognition.lang = getSpeechLocale(language)
+        recognition.continuous = false
+        recognition.interimResults = true
+        recognition.maxAlternatives = 1
+
+        // Watchdog if desktop SpeechRecognition stalls before onstart
+        timerRef.current = setTimeout(() => {
+          if (sessionRef.current !== sessionId) return
+          detachAndAbort(recognition)
+          if (recognitionRef.current === recognition) recognitionRef.current = null
+          setError('service')
+          setIsListening(false)
+          const cb = onCompleteRef.current
+          onCompleteRef.current = undefined
+          cb?.({ transcript: '', error: 'service' })
+        }, 8000)
+
+        recognition.onstart = () => {
+          if (sessionRef.current !== sessionId) return
+          clearTimer()
+          setIsListening(true)
+          setError(null)
+        }
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        recognition.onresult = (event: any) => {
+          if (sessionRef.current !== sessionId) return
+          let currentFinal = ''
+          let currentInterim = ''
+
+          for (let i = event.resultIndex; i < event.results.length; ++i) {
+            const item = event.results[i]
+            if (item.isFinal) {
+              currentFinal += item[0].transcript
+            } else {
+              currentInterim += item[0].transcript
+            }
+          }
+
+          if (currentFinal) {
+            finalRef.current = (finalRef.current ? `${finalRef.current} ${currentFinal}` : currentFinal).trim()
+            setTranscript(finalRef.current)
+          }
+          interimRef.current = currentInterim.trim()
+          setInterimTranscript(interimRef.current)
+        }
+
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        recognition.onerror = (event: any) => {
+          if (sessionRef.current !== sessionId) return
+          clearTimer()
+          const err = event.error
+          let mappedError: VoiceErrorType = 'unknown'
+          if (err === 'not-allowed') {
+            mappedError = 'permission-denied'
+          } else if (err === 'audio-capture') {
+            mappedError = 'no-microphone'
+          } else if (err === 'service-not-allowed' || err === 'network' || err === 'language-not-supported') {
+            mappedError = 'service'
+          } else if (err === 'no-speech') {
+            mappedError = 'no-speech'
+          } else if (err === 'aborted') {
+            mappedError = 'aborted'
+          }
+          setError(mappedError)
+          setIsListening(false)
+          detachAndAbort(recognition)
+          recognitionRef.current = null
+          const cb = onCompleteRef.current
+          onCompleteRef.current = undefined
+          cb?.({ transcript: '', error: mappedError })
+        }
+
+        recognition.onend = () => {
+          if (sessionRef.current !== sessionId) return
+          clearTimer()
           const captured = finalRef.current || interimRef.current
           if (!finalRef.current && interimRef.current) {
             finalRef.current = interimRef.current
@@ -74,171 +233,33 @@ export function useVoiceInput(language: Language = 'en'): UseVoiceInputReturn {
           recognitionRef.current = null
           const cb = onCompleteRef.current
           onCompleteRef.current = undefined
-          cb?.({ transcript: captured, error: captured ? null : 'no-speech' })
+          cb?.({ transcript: captured, error: null })
         }
-      }, 1500)
-    } else {
-      setIsListening(false)
-    }
-  }, [clearStopTimeout])
 
-  const resetTranscript = useCallback(() => {
-    clearStopTimeout()
-    sessionRef.current += 1
-    onCompleteRef.current = undefined
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.abort()
+        recognitionRef.current = recognition
+        recognition.start()
       } catch {
-        // Safe ignore
-      }
-      recognitionRef.current = null
-    }
-    finalRef.current = ''
-    interimRef.current = ''
-    setIsListening(false)
-    setTranscript('')
-    setInterimTranscript('')
-    setError(null)
-  }, [clearStopTimeout])
-
-  const startListening = useCallback((onComplete?: (result: VoiceResult) => void) => {
-    clearStopTimeout()
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.abort()
-      } catch {
-        // Safe ignore
-      }
-      recognitionRef.current = null
-    }
-
-    const sessionId = sessionRef.current + 1
-    sessionRef.current = sessionId
-    onCompleteRef.current = onComplete
-    finalRef.current = ''
-    interimRef.current = ''
-    setTranscript('')
-    setInterimTranscript('')
-    setError(null)
-
-    if (!isSupported) {
-      setError('not-supported')
-      const cb = onCompleteRef.current
-      onCompleteRef.current = undefined
-      cb?.({ transcript: '', error: 'not-supported' })
-      return
-    }
-
-    const SpeechRec = getSpeechRecognitionConstructor()
-    if (!SpeechRec) {
-      setError('not-supported')
-      const cb = onCompleteRef.current
-      onCompleteRef.current = undefined
-      cb?.({ transcript: '', error: 'not-supported' })
-      return
-    }
-
-    try {
-      const recognition = new SpeechRec()
-      recognition.lang = getSpeechLocale(language)
-      recognition.continuous = false
-      recognition.interimResults = true
-      recognition.maxAlternatives = 1
-
-      recognition.onstart = () => {
         if (sessionRef.current !== sessionId) return
-        setIsListening(true)
-        setError(null)
-      }
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      recognition.onresult = (event: any) => {
-        if (sessionRef.current !== sessionId) return
-        let currentFinal = ''
-        let currentInterim = ''
-
-        for (let i = event.resultIndex; i < event.results.length; ++i) {
-          const item = event.results[i]
-          if (item.isFinal) {
-            currentFinal += item[0].transcript
-          } else {
-            currentInterim += item[0].transcript
-          }
-        }
-
-        if (currentFinal) {
-          finalRef.current = (finalRef.current ? `${finalRef.current} ${currentFinal}` : currentFinal).trim()
-          setTranscript(finalRef.current)
-        }
-        interimRef.current = currentInterim.trim()
-        setInterimTranscript(interimRef.current)
-      }
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      recognition.onerror = (event: any) => {
-        if (sessionRef.current !== sessionId) return
-        clearStopTimeout()
-        const err = event.error
-        let mappedError: VoiceErrorType = 'unknown'
-        if (err === 'not-allowed' || err === 'service-not-allowed') {
-          mappedError = 'permission-denied'
-        } else if (err === 'no-speech') {
-          mappedError = 'no-speech'
-        } else if (err === 'aborted') {
-          mappedError = 'aborted'
-        }
-        setError(mappedError)
+        clearTimer()
+        setError('unknown')
         setIsListening(false)
-        recognitionRef.current = null
         const cb = onCompleteRef.current
         onCompleteRef.current = undefined
-        cb?.({ transcript: '', error: mappedError })
+        cb?.({ transcript: '', error: 'unknown' })
       }
-
-      recognition.onend = () => {
-        if (sessionRef.current !== sessionId) return
-        clearStopTimeout()
-        const captured = finalRef.current || interimRef.current
-        if (!finalRef.current && interimRef.current) {
-          finalRef.current = interimRef.current
-          setTranscript(captured)
-        }
-        setInterimTranscript('')
-        setIsListening(false)
-        recognitionRef.current = null
-        const cb = onCompleteRef.current
-        onCompleteRef.current = undefined
-        cb?.({ transcript: captured, error: null })
-      }
-
-      recognitionRef.current = recognition
-      recognition.start()
-    } catch {
-      if (sessionRef.current !== sessionId) return
-      setError('unknown')
-      setIsListening(false)
-      const cb = onCompleteRef.current
-      onCompleteRef.current = undefined
-      cb?.({ transcript: '', error: 'unknown' })
-    }
-  }, [clearStopTimeout, isSupported, language])
+    },
+    [clearTimer, isSupported, language],
+  )
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
-      clearStopTimeout()
+      clearTimer()
       sessionRef.current += 1
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.abort()
-        } catch {
-          // Safe ignore
-        }
-        recognitionRef.current = null
-      }
+      detachAndAbort(recognitionRef.current)
+      recognitionRef.current = null
     }
-  }, [clearStopTimeout])
+  }, [clearTimer])
 
   return {
     isSupported,
