@@ -1,0 +1,4555 @@
+{
+  "title": "SchemeSahayak Gujarat government scheme research catalog",
+  "asOf": "2026-12-06",
+  "scope": "Gujarat state programmes and Central schemes relevant to Gujarat residents under the listed conditions. Some items are a programme or component with its own application path.",
+  "useNotes": [
+    "This file contains original research summaries and references, separate from fictional personas. It is an intake data source, not a SchemeRecord import.",
+    "Every entry is pending human sign-off. A populated field can be a partial summary and does not imply official approval or completeness. Review notes report known conflicts and limits.",
+    "A null means the field was not independently established. Leave it unknown rather than treating it as optional or passing. An offline route can have a null application URL.",
+    "The portal snapshot reports dates where available. Verify fresh and renewal windows and current notice before making an Apply now claim.",
+    "For public use paraphrase facts and keep forms at the issuing sites. For Social Justice or Social Defense, check their copyright and hyperlink policies and use the independently established application handoff.",
+    "Use fictional applicant and document inputs. Keep identifiers and document uploads on the responsible authority portal."
+  ],
+  "sourcePolicies": [
+    "https://sje.gujarat.gov.in/dsd/hyperlinking-policy?lang=english",
+    "https://sje.gujarat.gov.in/copyright-policy?lang=English",
+    "https://pmkisan.gov.in/HyperlinkingPolicy.aspx",
+    "https://search.myscheme.gov.in/terms-of-use"
+  ],
+  "summary": {
+    "total": 85,
+    "byPrimaryAudience": {
+      "student": 37,
+      "farmer": 33,
+      "senior": 4,
+      "widow": 3,
+      "women-and-family": 5,
+      "disability": 3
+    },
+    "allCoreSummaryFieldsPopulated": 31,
+    "withRequiredDocumentSummary": 33,
+    "withApplicationSteps": 63,
+    "withGuidanceOrForms": 60,
+    "withDirectOrPortalApplicationUrl": 55
+  },
+  "schemes": [
+    {
+      "id": "mysy",
+      "name": "Mukhyamantri Yuva Swavalamban Yojana",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://mysy.gujarat.gov.in/",
+        "https://mysy.gujarat.gov.in/NoticeFile.ashx?f=Important_instruction_2026-27__3__20261007151353.pdf",
+        "https://mysy.gujarat.gov.in/Noticeboard/MYSY%20FAQ%2025-26.pdf"
+      ],
+      "eligibility": [
+        "First-year admission in a prescribed degree course after Class 12 Science or General stream with at least the 80th percentile.",
+        "Annual family income of up to INR 600000.",
+        "NRI-seat admissions are excluded. A Tuition Fee Waiver seat affects tuition assistance. Check course and seat type, and other scholarship declarations, against the current instructions."
+      ],
+      "benefits": [
+        "For engineering, the FAQ listed by the department describes tuition assistance as the lower of 50 percent of tuition and INR 50000.",
+        "The same FAQ describes a one-time INR 5000 engineering book or equipment grant for qualifying students. It also describes conditional lodging and meal assistance of INR 1200 per month for up to 10 months a year. Verify these components against the applicable rules before quoting a total."
+      ],
+      "requiredDocuments": [
+        "Student Aadhaar copy",
+        "Class 12 marksheet",
+        "Admission committee letter",
+        "Tuition-fee receipts",
+        "Student and parent self-declaration",
+        "Parent income certificate",
+        "Institution-head certificate",
+        "Student bank passbook first page or cancelled cheque for the Aadhaar-linked account",
+        "Hostel and meal receipts or rent agreement if claiming lodging assistance"
+      ],
+      "application": {
+        "url": "https://mysy.gujarat.gov.in/FrmStudentRegistration.aspx",
+        "channel": "Official portal and help centre",
+        "steps": [
+          "Open Login/Register for 2026–2027 and select Student Registration, then Fresh.",
+          "Enter the board, stream, and admission information. Register and sign in on the official portal.",
+          "Complete the application and admission sections and upload the relevant documents.",
+          "Lock the application and print the receipt. Take the receipt, originals and copies to the relevant help centre and obtain its acknowledgement.",
+          "Follow the department's Student Status page for updates."
+        ],
+        "window": {
+          "closesAt": "2026-12-31T18:00:00+05:30",
+          "helpCentreVerificationDeadline": "2027-01-07",
+          "source": "https://mysy.gujarat.gov.in/",
+          "note": "The official notice board showed these dates on 6 December. Check the notice board again before showing a deadline."
+        }
+      },
+      "guidance": [
+        "https://mysy.gujarat.gov.in/NoticeFile.ashx?f=Important_instruction_2026-27__3__20261007151353.pdf",
+        "https://mysy.gujarat.gov.in/Noticeboard/MYSY%20FAQ%2025-26.pdf"
+      ],
+      "forms": [
+        {
+          "type": "supporting templates PDF",
+          "url": "https://mysy.gujarat.gov.in/NoticeFile.ashx?f=Documents_Formates_2026-27_20261006144629.pdf",
+          "note": "The main application is online. This PDF includes institute certificate formats, the income certificate format and the self-declaration."
+        }
+      ],
+      "routes": [
+        {
+          "label": "Fresh first-year engineering degree applicant after Class 12, academic year 2026–27"
+        }
+      ],
+      "reviewNotes": [
+        "Use the AY 2026–27 instructions for the demo route. The fee breakdown is from the FAQ linked on the department site, whose filename refers to 2025–26. Confirm rates against current resolutions. Preserve missing academic and route facts as checks to confirm."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "pm-kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central scheme available in Gujarat",
+      "sources": [
+        "https://www.pmkisan.gov.in/",
+        "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+        "https://pmkisan.gov.in/KnowAboutEKYC.aspx",
+        "https://sansad.in/getFile/annex/269/AU1469_JZnILc.pdf?source=pqars",
+        "https://gaic.gujarat.gov.in/Index",
+        "https://gjfr.agristack.gov.in/"
+      ],
+      "eligibility": [
+        "Cultivable landholding shown in official land records for an eligible farmer family. The scheme defines the family as husband, wife and minor children.",
+        "Check family-level exclusions, including institutional ownership, specified current or former public office, certain public employees and pensioners, income tax paid in the previous assessment year, specified practising registered professionals, and the revised guidelines' NRI rule for new entrants.",
+        "Verify land acquisition date, succession if applicable, and duplicate payments within the family. The active portal flags acquisitions after 1 February 2019 and possible duplicate payments for verification."
+      ],
+      "benefits": [
+        "INR 6000 a year, paid to the eligible family's beneficiary account by direct transfer in three instalments of INR 2000."
+      ],
+      "requiredDocuments": [
+        "Aadhaar and mobile number for official registration",
+        "Gujarat Farmer ID for new registration",
+        "Cultivable land record for state verification",
+        "Aadhaar-seeded bank account details",
+        "eKYC for registered farmers"
+      ],
+      "application": {
+        "url": "https://www.pmkisan.gov.in/RegistrationFormupdated.aspx",
+        "channel": "Official online form",
+        "steps": [
+          "Have the Gujarat Farmer ID ready. Use the Gujarat Farmer Registry or an assisted centre if needed.",
+          "Open New Farmer Registration. Select Gujarat and complete the official identity and mobile verification flow.",
+          "Provide the requested land and banking information and eligibility declaration for state verification.",
+          "Complete eKYC and use Know Your Status on the official website to follow progress."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines%28English%29.pdf",
+        "https://sansad.in/getFile/annex/269/AU1469_JZnILc.pdf?source=pqars"
+      ],
+      "forms": [
+        {
+          "type": "online registration form",
+          "url": "https://www.pmkisan.gov.in/RegistrationFormupdated.aspx",
+          "note": "The public official form is online. The post-authentication fields were not independently tested."
+        }
+      ],
+      "routes": [
+        {
+          "label": "New registration for a Gujarat landholding farmer family"
+        }
+      ],
+      "reviewNotes": [
+        "Demo land ownership is preliminary evidence. Keep exclusions, land record and date questions visible until confirmed. Do not collect personal identifiers in the prototype."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "niradhar-vriddha",
+      "name": "Niradhar Vriddha Pension Yojana",
+      "primaryAudience": "senior",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://sje.gujarat.gov.in/DSD/Schemes/2212?lang=English",
+        "https://sje.gujarat.gov.in/DSD/Schemes/2212",
+        "https://sje.gujarat.gov.in/dsd/assets/downloads/Pamplet-SD.pdf"
+      ],
+      "eligibility": [
+        "For the BPL route, the applicant is 60 or older. A rural applicant must be in the official BPL list at a score of 0 to 20. An urban applicant must be in the applicable official urban BPL list.",
+        "The scheme also has a separate income route. The department lists annual income up to INR 120000 in rural areas or INR 150000 in urban areas, 10 years of permanent Gujarat residence, and age and family-support conditions. Check the department page for the disability route and adult son or grandson exceptions."
+      ],
+      "benefits": [
+        "INR 1000 per month for beneficiaries aged 60 through 79.",
+        "INR 1250 per month for beneficiaries aged 80 or older.",
+        "Paid by direct transfer into a bank or post-office account."
+      ],
+      "requiredDocuments": [
+        "Age proof such as a school-leaving certificate or doctor-issued age certificate",
+        "Certificate of inclusion in the applicable official BPL list",
+        "Aadhaar card",
+        "Bank or post-office account details",
+        "Ration card"
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Mamlatdar, Jan Seva Kendra or village Gram Panchayat",
+        "steps": [
+          "Get the free form from the Mamlatdar office, or ask at the District Collector's office.",
+          "Gather the documents for the specific route and use the relevant Jan Seva Kendra or Mamlatdar office. In villages, ask the Gram Panchayat operator about online submission.",
+          "The Mamlatdar decides the application. The official scheme page describes an appeal to the Provincial Officer within 60 days of rejection."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dsd/assets/downloads/Pamplet-SD.pdf"
+      ],
+      "forms": [
+        {
+          "type": "official form directory",
+          "url": "https://digitalsevasetu.gujarat.gov.in/SchemPortal/ServiceGroup.aspx",
+          "note": "The scheme page points here. A current direct PDF could not be verified. The free paper form from the Mamlatdar is the verified fallback."
+        }
+      ],
+      "routes": [
+        {
+          "label": "Senior aged 60 or older using the official BPL-list route"
+        }
+      ],
+      "reviewNotes": [
+        "A ration card alone does not establish list inclusion. Use Digital Gujarat or the office as the public-facing handoff. Retain the Directorate sources in review notes and check its prior-permission policy before adding a Directorate hyperlink to a public app."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "pmss-state-police",
+      "name": "PM Scholarship for Wards of State or UT Police Personnel Martyred in Terror or Naxal Attacks",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": null,
+      "benefits": null,
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/warb/PMSS_Guidelines_1197_3001-2023-24.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQonPMSSS.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Prime Minister'S Scholarship Scheme For Wards Of States/UTs  Police Personnel Martyred During Terror/Naxal Attacks (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/warb/PMSS_Guidelines_1197_3001-2023-24.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQonPMSSS.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "benefits",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "aicte-swanath",
+      "name": "AICTE Swanath Scholarship",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Orphan, student who lost one or both parents to COVID-19, or ward of an Armed Forces or Central Paramilitary Forces member martyred in action.",
+        "Family income up to INR 800000, qualifying AICTE-approved degree or diploma programme and no overlapping government or AICTE scholarship under the guidelines."
+      ],
+      "benefits": [
+        "INR 50000 per year for the eligible course duration."
+      ],
+      "requiredDocuments": [
+        "Income certificate and Aadhaar. Route-specific evidence can include death certificates, COVID-related cause-of-death evidence or the appropriate Armed Forces or Paramilitary martyr certificate. See section 10 for the complete route-specific list."
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_F.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_F.pdf"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "AICTE - Swanath Scholarship Scheme ( Technical Degree) (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        },
+        {
+          "label": "AICTE - Swanath Scholarship Scheme (Technical Diploma) (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "aicte-pragati",
+      "name": "AICTE Pragati Scholarship for Girls",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Girl student in the first year of a technical degree or diploma, or in the second year through lateral entry, at an AICTE-approved institution.",
+        "Family income up to INR 800000. The guidelines limit awards to two girls per family."
+      ],
+      "benefits": [
+        "INR 50000 per year for the eligible course duration, up to the route-specific maximum."
+      ],
+      "requiredDocuments": [
+        "Current income certificate issued by a competent state or UT authority. Confirm the additional uploads for the selected NSP route."
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_F.pdf"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "AICTE - Pragati Scholarship Scheme For Girl Students ( Technical Degree) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        },
+        {
+          "label": "AICTE - Pragati Scholarship Scheme For Girl Students  ( Technical Diploma) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Document list is partial. Degree and diploma specifications are linked individually."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "aicte-saksham",
+      "name": "AICTE Saksham Scholarship",
+      "primaryAudience": "student",
+      "otherAudiences": [
+        "disability"
+      ],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Student with at least 40 percent disability, admitted to first year or second-year lateral entry of a technical degree or diploma at an AICTE-approved institution.",
+        "Family income up to INR 800000."
+      ],
+      "benefits": [
+        "INR 50000 per year for the eligible route and course duration."
+      ],
+      "requiredDocuments": [
+        "Current income certificate from the state or UT authority. Have disability proof ready and confirm additional uploads in the selected route."
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_F.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_F.pdf"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Diploma) (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        },
+        {
+          "label": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Degree) (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_F.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Document list is partial."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-ugc-postgraduate",
+      "name": "National Scholarship for Postgraduate Studies",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "First postgraduate degree programme, regular full-time study at an eligible institution, and under 30 at admission under the linked guidelines."
+      ],
+      "benefits": [
+        "INR 15000 per month for 10 months a year, for up to two years subject to the guidelines."
+      ],
+      "requiredDocuments": [
+        "The guidelines say the institution checks evidence and may ask for certificates or affidavits. Confirm the institute list for the applicant before using this as a checklist."
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQ_NSPG.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "National Scholarship For Post Graduate Studies (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQ_NSPG.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "The primary guidance describes institution verification and no document upload for the initial online application under the stated process."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "labour-wards-post-matric",
+      "name": "Post-Matric Education Assistance for Wards of Beedi, Cine and Specified Mine Workers",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Student in eligible Class 11–12, vocational, diploma or higher-education programme. A parent must have worked at least six months in a listed Beedi, Cine or mine worker category.",
+        "Check worker-type income and education conditions in the official FAQ."
+      ],
+      "benefits": [
+        "INR 3000 for Class 11–12, INR 6000 for listed vocational, diploma and degree routes, and INR 25000 for listed professional courses under the published schedule."
+      ],
+      "requiredDocuments": [
+        "Worker identity card or mine-worker Form B register information",
+        "Income certificate from the revenue authority"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips%20schemes.pdf",
+        "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf?v=1"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Financial Assistance For Education To The Wards Of Beedi/Cine/Iomc/Lsdm- Post Matric (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips%20schemes.pdf",
+            "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Follow the AY 2026–27 FAQ for combination with other awards. It distinguishes the new arrangement from its older general eligibility wording."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "labour-wards-pre-matric",
+      "name": "Pre-Matric Education Assistance for Wards of Beedi, Cine and Specified Mine Workers",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Student in eligible school classes through Class 10. A parent must have worked at least six months in a listed Beedi, Cine or mine worker category.",
+        "Check worker-type income and education conditions in the official FAQ."
+      ],
+      "benefits": [
+        "INR 1000 to INR 2000 per year depending on the class under the published schedule."
+      ],
+      "requiredDocuments": [
+        "Worker identity card or mine-worker Form B register information",
+        "Income certificate from the revenue authority"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Closed on",
+          "date": "2026-10-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips%20schemes.pdf",
+        "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf?v=1"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Financial Assistance For Education To The Wards Of Beedi/Cine/Iomc/Lsdm- Pre Matric (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips%20schemes.pdf",
+            "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Closed on",
+            "date": "2026-10-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Follow the AY 2026–27 FAQ for combination with other awards. It distinguishes the new arrangement from its older general eligibility wording."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-yasasvi-top-class-school",
+      "name": "PM YASASVI Top Class School Education",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "OBC, EBC or DNT student in a qualifying class of a notified school. The linked instructions specify household income below INR 250000."
+      ],
+      "benefits": [
+        "Support for eligible school-related expenses, subject to the applicable class and ceiling."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Closed on",
+          "date": "2026-11-30",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "PM YASASVI Central Sector  Scheme Of Top Class Education In Schools For OBC, EBC And DNT Students (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Closed on",
+            "date": "2026-11-30",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Confirm the school list and the current academic-year document checklist."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-yasasvi-top-class-college",
+      "name": "PM YASASVI Top Class College Education",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Eligible OBC, EBC or DNT student in a notified institution and course, subject to the allocated slots and annual family income ceiling of INR 250000."
+      ],
+      "benefits": [
+        "Tuition and eligible non-refundable charges, living support, book support, and one-time computer assistance within scheme limits."
+      ],
+      "requiredDocuments": [
+        "Competent-authority income certificate",
+        "Applicable caste or category certificate"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "PM YASASVI Central Sector  Scheme Of Top Class Education In College For OBC, EBC And DNT Students (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "The institution checks eligibility and the course-specific documentation."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "icar-national-talent",
+      "name": "ICAR National Talent Scholarship",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Admission through the applicable ICAR route to an eligible agricultural university outside the student’s state of domicile. Continuous award depends on the academic and conduct requirements."
+      ],
+      "benefits": [
+        "The specification linked by NSP lists INR 2000 per month for undergraduate and INR 3000 for postgraduate routes. Confirm the rate in the relevant current ICAR admission notice."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-UG_3103.pdf",
+        "https://scholarships.gov.in/studentFAQs",
+        "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-PG_3104.pdf"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Icar National Talent Scholarship(Nts-Ug) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-UG_3103.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        },
+        {
+          "label": "Icar National Talent Scholarship(Nts-Pg) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-PG_3104.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "icar-pgs",
+      "name": "ICAR Postgraduate Scholarship",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": null,
+      "benefits": null,
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQsforICAR%20_PGS_Scholarship_3105.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Icar Post Graduate Scholarship(Pgs) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQsforICAR%20_PGS_Scholarship_3105.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "benefits",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "icar-jrf-srf",
+      "name": "ICAR Junior and Senior Research Fellowship",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": null,
+      "benefits": null,
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQsforICAR_JRF(PGS)_SRF(PGS)forPh.Dstudents_3106.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Icar Junior Research Fellowships(Jrf) And Senior Research Fellowships(Srf) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQsforICAR_JRF(PGS)_SRF(PGS)forPh.Dstudents_3106.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "benefits",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-top-class-sc",
+      "name": "Top Class Education Scholarship for SC Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "SC student admitted to a full-time course in a notified institution and allocated a slot. Total annual family income up to INR 800000 under the linked guidance."
+      ],
+      "benefits": [
+        "Covered fees within applicable ceilings, and academic allowance as defined in the guideline."
+      ],
+      "requiredDocuments": [
+        "Applicable caste certificate",
+        "Income certificate",
+        "Bank account information",
+        "Admission rank and proof of admission or other institution evidence as requested"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018_FAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Central Sector Scholarship Of Top Class Education For SC Students (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018_FAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-free-coaching",
+      "name": "Free Coaching for SC, OBC and PM CARES for Children Beneficiaries",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": null,
+      "benefits": null,
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/guid_3108.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/faq_3108.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Free Coaching For Scs OBCs And Beneficiaries Of PM Cares Children Scheme (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/guid_3108.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/faq_3108.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "benefits",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-disability-top-class",
+      "name": "Top Class Education Scholarship for Students with Disabilities",
+      "primaryAudience": "student",
+      "otherAudiences": [
+        "disability"
+      ],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Graduate or postgraduate degree or diploma at a DEPwD-notified institution. Indian students with at least 40 percent disability and parental income up to INR 800000.",
+        "The route requires a valid disability certificate, Aadhaar-based authentication and UDID or enrolment. Check the prohibition on overlapping scholarships."
+      ],
+      "benefits": [
+        "Eligible fees, maintenance, special and book allowances and conditional device support, under guideline ceilings."
+      ],
+      "requiredDocuments": [
+        "Photograph",
+        "Age proof",
+        "Competent authority disability certificate and UDID or enrolment",
+        "Parent income certificate",
+        "Fee receipt if applicable",
+        "Last academic qualification proof"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Scholarship For Top Class Education For Students With Disabilities (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-disability-pre-matric",
+      "name": "Pre-Matric Scholarship for Students with Disabilities",
+      "primaryAudience": "student",
+      "otherAudiences": [
+        "disability"
+      ],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Class 9 or 10. Indian students with at least 40 percent disability and parental income up to INR 250000.",
+        "The route requires a valid disability certificate, Aadhaar-based authentication and UDID or enrolment. Check the prohibition on overlapping scholarships."
+      ],
+      "benefits": [
+        "Maintenance, book and disability allowances at the route-specific rates."
+      ],
+      "requiredDocuments": [
+        "Photograph",
+        "Age proof",
+        "Competent authority disability certificate and UDID or enrolment",
+        "Parent income certificate",
+        "Fee receipt if applicable",
+        "Last academic qualification proof"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Closed on",
+          "date": "2026-10-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Pre Matric Scholarship For Students With Disabilities (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Closed on",
+            "date": "2026-10-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nsp-disability-post-matric",
+      "name": "Post-Matric Scholarship for Students with Disabilities",
+      "primaryAudience": "student",
+      "otherAudiences": [
+        "disability"
+      ],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Eligible higher-secondary, post-matric diploma, degree or postgraduate programme. Indian students with at least 40 percent disability and parental income up to INR 250000.",
+        "The route requires a valid disability certificate, Aadhaar-based authentication and UDID or enrolment. Check the prohibition on overlapping scholarships."
+      ],
+      "benefits": [
+        "Eligible fees, maintenance and disability allowances subject to course-group rates and ceilings."
+      ],
+      "requiredDocuments": [
+        "Photograph",
+        "Age proof",
+        "Competent authority disability certificate and UDID or enrolment",
+        "Parent income certificate",
+        "Fee receipt if applicable",
+        "Last academic qualification proof"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Post Matric Scholarship For Students With Disabilities (Welfare Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "nmmss",
+      "name": "National Means-cum-Merit Scholarship",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Low-income Class 8 students selected in the state exam for a scholarship from Class 9, subject to marks and school rules.",
+        "Parental income up to INR 350000. Renewal has separate progression requirements."
+      ],
+      "benefits": [
+        "INR 12000 per year, subject to selection and renewal."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Closed on",
+          "date": "2026-11-15",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+        "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "National Means Cum Merit Scholarship (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+            "https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Closed on",
+            "date": "2026-11-15",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Get the Gujarat state test notice and the student upload checklist before publishing document instructions."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-usp-csss",
+      "name": "PM-USP Central Sector Scholarship for College and University Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships",
+        "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/FAQs_PM_USP2526.pdf"
+      ],
+      "eligibility": [
+        "Fresh regular first-year degree applicant above the 80th percentile for the relevant Class 12 board and stream.",
+        "Family income up to INR 450000. No other scholarship or fee reimbursement, and the fresh route excludes diploma students and students with a gap after Class 12."
+      ],
+      "benefits": [
+        "INR 12000 annually for the first three undergraduate years. INR 20000 in eligible later years under the course and renewal rules."
+      ],
+      "requiredDocuments": [
+        "Class 12 marksheet",
+        "Family income certificate",
+        "Caste certificate if applicable",
+        "Disability certificate if applicable"
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action.",
+        "Cross-check the portal for the student-specific fresh or renewal window."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "nsp-st-top-class",
+      "name": "National Scholarship for Higher Education of ST Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": [
+        "Eligible ST student in a qualifying course at a notified institute. The current-linked guidelines specify total family income up to INR 600000 a year, with route-specific exceptions."
+      ],
+      "benefits": [
+        "Fees, stipend, books and equipment support within guideline ceilings."
+      ],
+      "requiredDocuments": [
+        "ST or PVTG certificate as applicable",
+        "Competent-authority income certificate for fresh applicants",
+        "See section 3.3 for the full fresh and renewal upload lists."
+      ],
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipfaq.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "National Fellowship And Scholarship For Higher Education Of ST Students - Scholarship (Formally Top Class Education For Schedule Tribe Students)  (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+            "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipfaq.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pmss-railways",
+      "name": "PM Scholarship for Wards and Widows of RPF and RPSF Personnel",
+      "primaryAudience": "student",
+      "otherAudiences": [
+        "widow"
+      ],
+      "jurisdiction": "Central programme, subject to domicile, course, institution or other scheme rules",
+      "sources": [
+        "https://scholarships.gov.in/All-Scholarships"
+      ],
+      "eligibility": null,
+      "benefits": null,
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://scholarships.gov.in/ApplicationForm/",
+        "channel": "National Scholarship Portal",
+        "steps": [
+          "Open the official NSP student application and sign in with the applicable One Time Registration credentials.",
+          "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.",
+          "Check the application status for institute verification and any corrections requested."
+        ],
+        "window": {
+          "academicYear": "2026–27",
+          "statusReportedByPortal": "Open till",
+          "date": "2026-12-31",
+          "source": "https://scholarships.gov.in/All-Scholarships"
+        }
+      },
+      "guidance": [
+        "https://scholarships.gov.in/public/schemeGuidelines/MORB_GL.pdf",
+        "https://scholarships.gov.in/public/FAQ/FAQs_1198.pdf",
+        "https://scholarships.gov.in/studentFAQs"
+      ],
+      "forms": [],
+      "routes": [
+        {
+          "label": "Prime Minister'S Scholarship Scheme For Ministry Of Railways (Merit Based Scheme)",
+          "guidance": [
+            "https://scholarships.gov.in/public/schemeGuidelines/MORB_GL.pdf",
+            "https://scholarships.gov.in/public/FAQ/FAQs_1198.pdf"
+          ],
+          "window": {
+            "academicYear": "2026–27",
+            "statusReportedByPortal": "Open till",
+            "date": "2026-12-31",
+            "source": "https://scholarships.gov.in/All-Scholarships"
+          }
+        }
+      ],
+      "reviewNotes": [
+        "The NSP page can list different dates for fresh and renewal applications. Recheck the relevant route before displaying an Apply now action."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "benefits",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-vidyalaxmi",
+      "name": "PM Vidyalaxmi",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme",
+      "sources": [
+        "https://www.education.gov.in/sites/upload_files/mhrd/files/pnpmvdl.pdf"
+      ],
+      "eligibility": [
+        "Merit-based admission to a listed quality higher education institution. Annual family income up to INR 800000 is a separate condition for the 3 percent interest benefit."
+      ],
+      "benefits": [
+        "Collateral- and guarantor-free education loan under programme conditions. Eligible students may receive 3 percent interest support on loans up to INR 1000000."
+      ],
+      "requiredDocuments": [
+        "Student identity and address proof",
+        "Qualifying marksheets",
+        "Entrance result where applicable",
+        "Admission offer and fee structure",
+        "Competent-authority income proof for the interest benefit"
+      ],
+      "application": {
+        "url": "https://pmvidyalaxmi.co.in/",
+        "channel": "Official portal and participating lender",
+        "steps": [
+          "Check the institution and course against the current list.",
+          "Register on PM Vidyalaxmi, submit the loan application and documents, and follow the lender verification process.",
+          "Check eligibility and instructions for claiming the interest benefit separately."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/PM_Vidyalaxmi_Scheme_Guidelines.pdf",
+        "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "gujarat_sc_pre_ssc",
+      "name": "Parixitlal Majmudar Pre-SSC Scholarship for SC Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English",
+        "https://sje.gujarat.gov.in/dscw/schemes/1555?lang=english"
+      ],
+      "eligibility": [
+        "SC pupil in Standards 1–8 as listed on the department page. It lists no income ceiling for this route."
+      ],
+      "benefits": [
+        "INR 750 annually in Standards 1–5. In Standards 6–8, the page lists INR 750 for boys and INR 1000 for girls."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "School, college or education department route",
+        "steps": [
+          "Have the school principal process the proposal on Digital Gujarat. Ask the school for the current family-ID and evidence requirements."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1555?lang=english",
+        "https://sje.gujarat.gov.in/assets/downloads/gr_1173_g_03092024.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "sarasvati_sadhana",
+      "name": "Sarasvati Sadhana free bicycle for SC girls",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/scheme/555?lang=english",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "SC girl studying in Standard 9. The department lists an annual family income ceiling of INR 600000 in both rural and urban areas."
+      ],
+      "benefits": [
+        "One bicycle under the scheme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "School, college or education department route",
+        "steps": [
+          "Ask the school principal to process the school submission on Digital Gujarat."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/scheme/555?lang=english"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-bck-12",
+      "name": "BCK-12 Instrumental Assistance for SC Medical, Engineering and Diploma Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1531?lang=english",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "Scheduled Caste student in the applicable medical, engineering or diploma course."
+      ],
+      "benefits": [
+        "Instrument assistance at the rate for the course in the scheme table."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "School, college or education department route",
+        "steps": [
+          "Check the course rate and eligibility with the institution and use Digital Gujarat."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1531?lang=english"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-bck-61",
+      "name": "Post-Matric Scholarship for SC Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1521?lang=English",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "Scheduled Caste student pursuing eligible post-matric education under the central scheme as implemented in Gujarat."
+      ],
+      "benefits": [
+        "Eligible fees and academic allowance as defined in the guideline."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "School, college or education department route",
+        "steps": [
+          "Check the current Digital Gujarat scholarship notice and submit through the route it specifies."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1521?lang=English",
+        "https://sje.gujarat.gov.in/dscw/assets/downloads/gr6_dscw_sje_02092022.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-bck-5",
+      "name": "Bhagwan Budhdh Post-SSC Scholarship for SC Girls",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/showpage.aspx?contentid=1519&lang=english",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "SC girls meeting the relevant post-matric scholarship requirements."
+      ],
+      "benefits": [
+        "The Gujarat department lists separate hosteller and day-scholar rates by group."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "School, college or education department route",
+        "steps": [
+          "Ask your institution how it handles the current Digital Gujarat submission."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/showpage.aspx?contentid=1519&lang=english"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-sc-uniform",
+      "name": "Uniform Assistance for SC Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/DSCW/schemes/1544?lang=English",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "Scheduled Caste school students in the classes specified on the department page."
+      ],
+      "benefits": [
+        "Uniform assistance."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "School, college or education department route",
+        "steps": [
+          "Ask the school to confirm the submission channel and supporting documents."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/DSCW/schemes/1544?lang=English"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-bck-29",
+      "name": "BCK-29 Award for SC Students with Top Gujarat Board Ranks",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat or Gujarat-administered",
+      "sources": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1483?lang=English",
+        "https://sje.gujarat.gov.in/dscw/Educational?lang=English"
+      ],
+      "eligibility": [
+        "SC students who attain qualifying district or state ranks in Class 10 or 12."
+      ],
+      "benefits": [
+        "Cash award at the category and rank rate on the department page."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "School, college or education department route",
+        "steps": [
+          "Ask the District Deputy Director of Scheduled Caste Welfare. The department uses the board list to identify students."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dscw/schemes/1483?lang=English"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the route-specific document checklist before publishing. The Social Defense/SJE linking and reproduction policies should be checked before public placement of department links."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "ikhedut-wire-fencing",
+      "name": "Wire fencing assistance to protect crops",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/jyiVmEe2hbXtFere99frwg%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Farm fencing support."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut and district agriculture office",
+        "steps": [
+          "Check the current wire-fencing notice for an opening and eligible applicants.",
+          "Submit through the channel in the notice and confirm the deadline and supporting records with the district agriculture office."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "A historical iKhedut notice asked for the printed application and documents at the district office within ten days. Use the current circular for the actual rule."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-agr50-tractor",
+      "name": "AGR-50 Tractor Purchase Assistance",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/9whX1efZSl8wVsjqjrs8hw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": [
+        "Gujarat landholding farmer who meets the equipment component requirements and has not received support for the same component during the prescribed interval."
+      ],
+      "benefits": [
+        "Purchase assistance for qualifying equipment. Use the applicable component circular to confirm the amount instead of the umbrella description."
+      ],
+      "requiredDocuments": [
+        "7/12 land record",
+        "Aadhaar",
+        "Bank passbook copy",
+        "Caste certificate where the component requires it"
+      ],
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut when the selected component is open",
+        "steps": [
+          "Check the current iKhedut machinery component notice and complete the portal application when available.",
+          "Present any additional evidence requested by the district agriculture office."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://wcd.gujarat.gov.in/uploads/pdf/NewsEventsEeyhar_Ql9pSdduECF5Snu-zT8ng7eyD.pdf#page=165"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "The older handbook references AGR-50 under the mechanization programme. These entries are a programme and a listed tractor component, and must not be counted as separate entitlements. Confirm current window, component code and revised rules."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "parentProgrammeId": "gujarat-cm-mechanization",
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-agr61-agro-service",
+      "name": "AGR-61 Agro Service Providers for Farm Mechanization",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/6v6SCCcVaKzHbzUn5D4oSg%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for eligible farm-mechanization service providers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut, subject to a new component notice",
+        "steps": [
+          "Find the named component in a current iKhedut notice and apply only during the listed window.",
+          "Confirm what verification the district agriculture office requires for this component."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_GhataksWithGroupAndMainScheme.aspx"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "An official May–June 2026 notice identifies this component and its iKhedut channel. That notice is historical."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-kisan-parivahan",
+      "name": "Kisan Parivahan Yojana",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/0O%E2%9C%A4rKA8v29ofg1pWLLd3eA%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Farm transport vehicle assistance."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-postharvest-value-addition",
+      "name": "Farmer Assistance for Post-Harvest Management and Value Addition",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/ZGBPasq5nKT5f3TEB66czQ%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for farm post-harvest facilities and value addition."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut, subject to a new component notice",
+        "steps": [
+          "Find the named component in a current iKhedut notice and apply only during the listed window.",
+          "Confirm what verification the district agriculture office requires for this component."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_GhataksWithGroupAndMainScheme.aspx"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "An official May–June 2026 notice identifies this component and its iKhedut channel. That notice is historical."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-community-water-tank",
+      "name": "Community Water Storage for Drip Irrigation",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/Qo0mbBU171dNP2ROt7cS6g%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Community-based water storage support for drip irrigation."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-talim",
+      "name": "Training for Agriculture Learning and Integrated Mission",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/0oANNpkuj1GNk3F1JWMjGw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Agriculture training."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-sugarcane-st",
+      "name": "Sugarcane Development Assistance for ST Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/39qrRafhk%E2%9C%A4%E2%9C%BFDT2MD43m3eA%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Sugarcane development support for eligible ST farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-sugarcane-sc",
+      "name": "Sugarcane Development Assistance for SC Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/0BuOPAw3hjOJ9afMQ8Nm9A%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Sugarcane development support for eligible SC farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-farm-smartphone",
+      "name": "Smartphone Purchase Assistance for Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/picXjrkWac6JiCP%E2%9C%BFhnZI2Q%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Assistance towards an eligible smartphone purchase."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-sanedo",
+      "name": "Sanedo Agricultural Equipment Purchase Assistance",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/gliVwGX8Ej94zJwViawMjA%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support towards eligible Sanedo agricultural equipment."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-organic-farming",
+      "name": "Gujarat Organic Farming Promotion",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/qOhKPiCdFQSM3zEzbNRkog%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Organic farming promotion under the directorate."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-on-farm-storage",
+      "name": "Chief Minister On-Farm Storage Structure Scheme",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/xb5kXsJXEM4temzJx57Jxw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for eligible storage structures on farms."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-farmer-accident-insurance",
+      "name": "Farmers Family Accidental Insurance Scheme",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/Bu2wc90IXRdJKrcfHJ%E2%9C%A49ew%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Accident-related financial assistance under the Gujarat agriculture scheme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-farmer-skill-training",
+      "name": "Agricultural Skill Development Training",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/FDGZs8CO90JJ%E2%9C%BF6gbcYhjXw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Agricultural training for men and women farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-agr4-inputs",
+      "name": "AGR-4 Input Subsidy for SC Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/eoZIK%E2%9C%A4kWnJDjPMJYN54MWw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Agricultural input subsidy for eligible Scheduled Caste farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-agr3-inputs",
+      "name": "AGR-3 Seed and Fertilizer Subsidy for Tribal Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/v4lc2tu73R%E2%9C%A49lWYKO76SRg%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Seed and fertilizer support for eligible tribal farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-cm-mechanization",
+      "name": "Chief Minister Agricultural Mechanization Scheme",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/qO9v1Yt1qFTmoiKMRXBpiA%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": [
+        "Gujarat landholding farmer who meets the equipment component requirements and has not received support for the same component during the prescribed interval."
+      ],
+      "benefits": [
+        "Purchase assistance for qualifying equipment. Use the applicable component circular to confirm the amount instead of the umbrella description."
+      ],
+      "requiredDocuments": [
+        "7/12 land record",
+        "Aadhaar",
+        "Bank passbook copy",
+        "Caste certificate where the component requires it"
+      ],
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut when the selected component is open",
+        "steps": [
+          "Check the current iKhedut machinery component notice and complete the portal application when available.",
+          "Present any additional evidence requested by the district agriculture office."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://wcd.gujarat.gov.in/uploads/pdf/NewsEventsEeyhar_Ql9pSdduECF5Snu-zT8ng7eyD.pdf#page=165"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "The older handbook references AGR-50 under the mechanization programme. These entries are a programme and a listed tractor component, and must not be counted as separate entitlements. Confirm current window, component code and revised rules."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-vanbandhu-mechanization",
+      "name": "Mukhyamantri Vanbandhu Farm Mechanization",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/kkMGA5Fmxbfb0WjJ7jt%E2%9C%A49g%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Mechanization assistance for eligible ST farmers."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-kisan-drone",
+      "name": "Assistance for Purchase of Kisan Drones",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/YBPsh44jrkDNwdrLk5js0w%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for eligible drone purchases."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/",
+        "channel": "iKhedut, subject to a new component notice",
+        "steps": [
+          "Find the named component in a current iKhedut notice and apply only during the listed window.",
+          "Confirm what verification the district agriculture office requires for this component."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://ikhedut.gujarat.gov.in/iKhedutPublicScheme/Public/frm_Public_GhataksWithGroupAndMainScheme.aspx"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check.",
+        "An official May–June 2026 notice identifies this component and its iKhedut channel. That notice is historical."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-natural-calamity-crop-loss",
+      "name": "Crop Input Subsidy for Natural-Calamity Losses",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://dag.gujarat.gov.in/Home/SchemesDetailsPage/8nk2exvlyFtm6e684ZuD8g%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Input support under the notified crop-loss relief terms."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-nmeo-oil-palm",
+      "name": "National Mission on Edible Oils – Gujarat Oil Palm",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/qEITCG3U50OobCZFAdsNeQ%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for oil-palm cultivation under the Gujarat implementation."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-hrt8-coconut",
+      "name": "HRT-8 Coconut Development Programme",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/y5oEuDw%E2%9C%A4dR4mdA68HKrJfg%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Support for coconut development under the horticulture directorate."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-integrated-horticulture",
+      "name": "Gujarat Integrated Horticulture Development Programme",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/K4W8ZOq3ZEO6%E2%9C%A4ok2BNgxcw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Horticulture assistance under the SCSP, tribal and general components."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [
+        {
+          "label": "SCSP",
+          "guidance": [
+            "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/K4W8ZOq3ZEO6%E2%9C%A4ok2BNgxcw%E2%99%AC%E2%99%AC"
+          ]
+        },
+        {
+          "label": "TASP",
+          "guidance": [
+            "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/VxDfHxqoZD%E2%9C%BFrj49hgDNCyg%E2%99%AC%E2%99%AC"
+          ]
+        },
+        {
+          "label": "General",
+          "guidance": [
+            "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/P%E2%9C%BFwk1phXMF7evIxDtQJ2YQ%E2%99%AC%E2%99%AC"
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-midh",
+      "name": "Mission for Integrated Development of Horticulture – Gujarat",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/AgricultureFarmersWelfareDepartment",
+        "https://doh.gujarat.gov.in/Home/SchemesDetailsPage/42oB%E2%9C%A4Vz5ZAQN1D6LYuYwZw%E2%99%AC%E2%99%AC"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "National Horticulture Mission components administered in Gujarat."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Check the implementing agriculture or horticulture office and current component notice",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The government directory lists this programme. Confirm the exact component, beneficiary criteria, supporting documents, and whether applications are open. The department detail links were not readable in the automated check."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-kmy",
+      "name": "Pradhan Mantri Kisan Maan-Dhan Yojana",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/DepartmentofAgricultureFarmersWelfare",
+        "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf"
+      ],
+      "eligibility": [
+        "Entry age 18–40 and small or marginal farmer with up to two hectares of cultivable land in the applicable official records. The guideline lists social security and other exclusions."
+      ],
+      "benefits": [
+        "Contributory pension of INR 3000 monthly from age 60 for eligible subscribers. The spouse can be eligible for a family pension under the guidelines."
+      ],
+      "requiredDocuments": [
+        "Aadhaar",
+        "Savings account or Jan Dhan account details",
+        "Cultivable land record to establish the landholding"
+      ],
+      "application": {
+        "url": null,
+        "channel": "Common Service Centre or designated State Nodal Officer",
+        "steps": [
+          "Take Aadhaar, banking and land details to a CSC.",
+          "Confirm membership and contribution terms before enrolling through the operator."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf",
+        "https://pmkisan.gov.in/Documents/PMKMYFAQs.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "kisan-credit-card",
+      "name": "Kisan Credit Card",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central banking programme",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/DepartmentofAgricultureFarmersWelfare",
+        "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=62981"
+      ],
+      "eligibility": [
+        "Owner-cultivators, eligible tenants, oral lessees, sharecroppers and eligible farmer SHGs or joint liability groups. Verify the lender-specific policy."
+      ],
+      "benefits": [
+        "Bank credit for crop production and eligible related needs. Rates and credit limits depend on the applicable terms."
+      ],
+      "requiredDocuments": [
+        "Land record, tenancy certificate or comparable cultivation proof accepted by the bank. Ask the bank for its KYC list and official application form."
+      ],
+      "application": {
+        "url": null,
+        "channel": "Participating bank",
+        "steps": [
+          "Ask the participating branch for the current KCC product and lender checklist.",
+          "Submit the application and evidence of the proposed farming activity and land or tenancy."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13524&Mode=0"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The June 2026 RBI directions vary by lender type. A single nationwide online application link was not established."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "agriculture-infrastructure-fund",
+      "name": "Agriculture Infrastructure Fund",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/DepartmentofAgricultureFarmersWelfare",
+        "https://agriinfra.dac.gov.in/"
+      ],
+      "eligibility": [
+        "Eligible agriculture infrastructure projects and eligible borrowers such as farmers, producer organisations and other entities listed in the scheme guidelines."
+      ],
+      "benefits": [
+        "Financing support for eligible infrastructure with 3 percent annual interest subvention up to the scheme limit, subject to guideline conditions."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://agriinfra.dac.gov.in/",
+        "channel": "Official portal and participating lending institution",
+        "steps": [
+          "Review eligible assets and prepare a project proposal.",
+          "Use the AIF portal to apply and follow up with the selected lending institution."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://agriinfra.dac.gov.in/Documents/Circular/91EE46A50D3941908F192725717E431B.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Confirm the current sanction window and lender-specific documents."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "e-nam",
+      "name": "National Agriculture Market (e-NAM) farmer registration",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/DepartmentofAgricultureFarmersWelfare",
+        "https://www.enam.gov.in/web/stakeholders-Involved/farmers"
+      ],
+      "eligibility": [
+        "Farmers wishing to sell through a participating APMC can register as farmers."
+      ],
+      "benefits": [
+        "Free registration and access to electronic mandi sales, price discovery and payment facilities."
+      ],
+      "requiredDocuments": [
+        "Government identity proof",
+        "Bank passbook or cheque leaf",
+        "Contact and bank-account details"
+      ],
+      "application": {
+        "url": "https://www.enam.gov.in/web/Enam_ctrl/enam_registration",
+        "channel": "Online or participating e-NAM mandi",
+        "steps": [
+          "Choose Farmer and select a participating APMC.",
+          "Complete KYC and APMC registration.",
+          "Follow the application status until approved."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://enam.gov.in/resources/registration-guideline",
+        "https://enam.gov.in/web/docs/eNAM%20Portal.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "pmfby",
+      "name": "Pradhan Mantri Fasal Bima Yojana",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme; Gujarat season and crop participation needs confirmation",
+      "sources": [
+        "https://gaic.gujarat.gov.in/Home/DepartmentofAgricultureFarmersWelfare",
+        "https://www.pmfby.gov.in/",
+        "https://pmfby.gov.in/farmerLogin"
+      ],
+      "eligibility": [
+        "Confirm that the applicant and crop/area are covered by a Gujarat notification for the current crop season."
+      ],
+      "benefits": [
+        "Subsidised insurance for eligible notified crops and risks, subject to the applicable seasonal policy."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Confirm Gujarat enrolment with the state agriculture office",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The national farmer login says direct enrolment is unavailable for Gujarat through that login. A current Gujarat seasonal application route was not confirmed."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments",
+        "application.steps",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "ganga-swarupa",
+      "name": "Ganga Swarupa Widow Pension",
+      "primaryAudience": "widow",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=231",
+        "https://wcd.gujarat.gov.in/posts?id=310",
+        "https://wcd.gujarat.gov.in/applicationform"
+      ],
+      "eligibility": [
+        "Widowed woman aged 18 or older. WCD lists annual family income ceilings of INR 120000 in rural areas and INR 150000 in urban areas."
+      ],
+      "benefits": [
+        "INR 1250 per month under the department scheme. The department resolution allows the specified bank account channel as well as the post-office channel."
+      ],
+      "requiredDocuments": [
+        "Income certificate",
+        "Official widow-status proof",
+        "Age proof",
+        "Aadhaar",
+        "Ration card",
+        "Photograph. Check the specific current application form for any supporting proof of death and banking requirements."
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat or the Taluka Mamlatdar",
+        "steps": [
+          "Use the widow pension form and gather the route-specific proof.",
+          "Apply through Digital Gujarat or ask the Mamlatdar or village service operator to assist."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://wcd.gujarat.gov.in/uploads/pdf/NewsEventsEeyhar_Ql9pSdduECF5Snu-zT8ng7eyD.pdf#page=23",
+        "https://wcd.gujarat.gov.in/uploads/pdf/GrsUw3QhSpegWRKERz_qce8kqfcNetzGQUi.pdf"
+      ],
+      "forms": [
+        {
+          "type": "official widow pension PDF",
+          "url": "https://wcd.gujarat.gov.in/uploads/pdf/N5_wu1Il6KT3kJK7gtm_gkGzHN2WUKd-.pdf"
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "ganga-swarupa-remarriage",
+      "name": "Ganga Swarupa Punah Lagna Arthik Sahay",
+      "primaryAudience": "widow",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=234",
+        "https://wcd.gujarat.gov.in/applicationform"
+      ],
+      "eligibility": [
+        "Widow aged 18–50 who received Ganga Swarupa assistance and has remarried under the scheme terms."
+      ],
+      "benefits": [
+        "One-time INR 50000. The department describes INR 25000 by direct transfer and INR 25000 in National Savings Certificates."
+      ],
+      "requiredDocuments": [
+        "Ganga Swarupa assistance approval order",
+        "Remarriage registration certificate",
+        "New spouse address proof",
+        "Joint passport-size photo",
+        "Self-attested first page of the beneficiary savings account"
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat or District Women and Child Officer",
+        "steps": [
+          "Gather the pension approval and remarriage evidence.",
+          "Use the scheme application or ask the District Women and Child Officer how to submit it through Digital Gujarat."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://wcd.gujarat.gov.in/uploads/pdf/NewsEventsEeyhar_Ql9pSdduECF5Snu-zT8ng7eyD.pdf#page=40"
+      ],
+      "forms": [
+        {
+          "type": "official remarriage application PDF",
+          "url": "https://wcd.gujarat.gov.in/uploads/pdf/A3CzUBQpUdBmy34X0pVQMoqfHne2YWs7.pdf"
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "nfbs-sankat-mochan",
+      "name": "National Family Benefit Scheme (Sankat Mochan)",
+      "primaryAudience": "widow",
+      "otherAudiences": [
+        "bereaved-family"
+      ],
+      "jurisdiction": "Central scheme administered in Gujarat",
+      "sources": [
+        "https://sje.gujarat.gov.in/DSD/Schemes/2210"
+      ],
+      "eligibility": [
+        "BPL family after natural or accidental death of the primary earner. Gujarat lists an age condition for the deceased breadwinner and a two-year application period."
+      ],
+      "benefits": [
+        "One-time family assistance. Confirm the current amount with the Mamlatdar because department material and an indexed form show different figures."
+      ],
+      "requiredDocuments": [
+        "Death certificate",
+        "Age proof of deceased primary earner",
+        "Official BPL-list proof",
+        "Bank account details"
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Jan Seva Kendra, Mamlatdar or village Gram Panchayat",
+        "steps": [
+          "Collect the required evidence.",
+          "Ask the local service counter or Mamlatdar for the current form and submit through the approved channel."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dsd/assets/downloads/SD_Booklet.pdf#page=24"
+      ],
+      "forms": [
+        {
+          "type": "official older form reference",
+          "url": "https://sje.gujarat.gov.in/dsd/downloads/form18.pdf",
+          "note": "Confirm the current revision before use."
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [
+        "The Directorate scheme page and separate older form differ in wording and the payable amount reported across its materials. Keep the amount and exact age limit under review. Being widowed alone does not establish eligibility."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "ignoa-vayvandana",
+      "name": "Indira Gandhi National Old Age Pension Scheme",
+      "primaryAudience": "senior",
+      "otherAudiences": [],
+      "jurisdiction": "Central scheme with Gujarat implementation",
+      "sources": [
+        "https://sje.gujarat.gov.in/DSD/Schemes/2208",
+        "https://sje.gujarat.gov.in/dsd/Schemes/2208?lang=English"
+      ],
+      "eligibility": [
+        "Age 60 or older and official inclusion in the applicable BPL list as stated by the Gujarat department."
+      ],
+      "benefits": [
+        "Monthly pension. The department Gujarati and English pages display different amounts, so confirm the current rate before publishing it."
+      ],
+      "requiredDocuments": [
+        "Age proof",
+        "Official BPL-list certificate",
+        "Aadhaar",
+        "Bank or post-office account details"
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Mamlatdar, Jan Seva Kendra or village Gram Panchayat",
+        "steps": [
+          "Get the free form from the Mamlatdar office.",
+          "Attach the age and BPL evidence and submit through the appropriate local office or assisted channel."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/DSD/Schemes/2208"
+      ],
+      "forms": [
+        {
+          "type": "official directory cited by the department",
+          "url": "https://digitalsevasetu.gujarat.gov.in/SchemPortal/ServiceGroup.aspx"
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [
+        "Separate programme from Niradhar. Verify concurrency before suggesting combined benefits."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "ayushman-vay-vandana-70-plus",
+      "name": "Ayushman Vay Vandana Card for Senior Citizens 70+",
+      "primaryAudience": "senior",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme with Gujarat implementation",
+      "sources": [
+        "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+        "https://kheda.nic.in/service/ma-card-mukhyamantri-amrutam-ma-vatsalya-card/"
+      ],
+      "eligibility": [
+        "Age 70 or older according to Aadhaar, irrespective of income. Applicants already covered by certain other government schemes must check the choice of coverage rules."
+      ],
+      "benefits": [
+        "Up to INR 500000 in eligible hospital treatment per year under the applicable family and top-up rules."
+      ],
+      "requiredDocuments": [
+        "Aadhaar for official age check and eKYC"
+      ],
+      "application": {
+        "url": "https://beneficiary.nha.gov.in/",
+        "channel": "NHA beneficiary portal, Ayushman app or assisted service point",
+        "steps": [
+          "Use the NHA beneficiary portal or Ayushman app.",
+          "Complete official Aadhaar-based eKYC for the senior citizen.",
+          "Access the issued Ayushman card and follow the official treatment guidance."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": true
+    },
+    {
+      "id": "gujarat-antyeshti-senior",
+      "name": "Antyeshti Assistance for Heirs of Older Pension Recipients",
+      "primaryAudience": "senior",
+      "otherAudiences": [
+        "bereaved-family"
+      ],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://sje.gujarat.gov.in/dsd/Schemes/1964"
+      ],
+      "eligibility": [
+        "Heir of a deceased senior citizen who received the qualifying old-age assistance."
+      ],
+      "benefits": [
+        "One-time INR 5000 funeral assistance through a bank account."
+      ],
+      "requiredDocuments": [
+        "Pension approval order, pension number or bank evidence of pension credit",
+        "Death certificate",
+        "Ration card copy",
+        "Applicant bank passbook copy",
+        "Applicant Aadhaar",
+        "Consent from other heirs if applicable"
+      ],
+      "application": {
+        "url": null,
+        "channel": "Mamlatdar office",
+        "steps": [
+          "Obtain the form from the Mamlatdar office.",
+          "Submit the form and pension, death and heir evidence to that office."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "mahila_swavalamban",
+      "name": "Mahila Swavlamban Scheme",
+      "primaryAudience": "women-and-family",
+      "otherAudiences": [
+        "widow"
+      ],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=233"
+      ],
+      "eligibility": [
+        "Women meeting the department’s low-income or BPL and livelihood conditions. Confirm the thresholds from an operative order, since the public page’s figures need clarification."
+      ],
+      "benefits": [
+        "Subsidy on a bankable activity, subject to department and lender approval. The department page describes 15 percent up to INR 30000."
+      ],
+      "requiredDocuments": [
+        "Age proof",
+        "Aadhaar",
+        "Quotation",
+        "Experience proof",
+        "Income certificate",
+        "Ration card"
+      ],
+      "application": {
+        "url": null,
+        "channel": "Gujarat Women Economic Development Corporation",
+        "steps": [
+          "Ask the corporation for the current prescribed application.",
+          "Submit evidence and activity details for review and bankable loan processing."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "General programme for eligible women, including widows who meet its independent criteria."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "vahali-dikari",
+      "name": "Vahali Dikari Yojana",
+      "primaryAudience": "women-and-family",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=328",
+        "https://wcd.gujarat.gov.in/applicationform"
+      ],
+      "eligibility": [
+        "Eligible daughter born on or after 2 August 2019 and family meeting the current conditions. Confirm the operative birth-order and household income rules."
+      ],
+      "benefits": [
+        "Milestone-based assistance for a qualifying girl under the department scheme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat or local WCD office",
+        "steps": [
+          "Obtain the application from the official forms page or local WCD office.",
+          "Check the current supporting evidence with that office and follow its application route."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [
+        {
+          "type": "official application form PDF",
+          "url": "https://wcd.gujarat.gov.in/uploads/pdf/UHpJbtCmCUhBUAH-Qn61GTPCxwpoiM80.pdf"
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [
+        "Different department publications show different thresholds. Cite the current governing order before giving a threshold."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pmmvy",
+      "name": "Pradhan Mantri Matru Vandana Yojana",
+      "primaryAudience": "women-and-family",
+      "otherAudiences": [],
+      "jurisdiction": "Centrally sponsored programme",
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2270668&lang=1&reg=48",
+        "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155085&id=155085&lang=2&reg=3"
+      ],
+      "eligibility": [
+        "Pregnant women and lactating mothers in eligible categories. Conditions differ for the first child and for the second child when she is a girl."
+      ],
+      "benefits": [
+        "INR 5000 for eligible first-child maternity stages and INR 6000 for an eligible second child who is a girl, subject to the scheme conditions."
+      ],
+      "requiredDocuments": [
+        "Mother and Child Protection card",
+        "Eligibility category evidence such as BPL proof",
+        "Confirm stage-specific registration or child records with the Anganwadi or portal."
+      ],
+      "application": {
+        "url": "https://pmmvy.wcd.gov.in/",
+        "channel": "PMMVY portal, UMANG or Anganwadi",
+        "steps": [
+          "Check eligibility and the required maternal and child health stages.",
+          "Apply through the official service or ask the Anganwadi worker to assist."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025825619601.pdf"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "mukhyamantri-matrushakti",
+      "name": "Mukhyamantri Matrushakti Yojana",
+      "primaryAudience": "women-and-family",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://wcd.gujarat.gov.in/initiativedetails?id=292"
+      ],
+      "eligibility": [
+        "The department identifies first-time pregnant women and eligible mothers of a first child through the child’s early years. Check the current enrolment conditions."
+      ],
+      "benefits": [
+        "Nutrition support administered through the state programme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://1000d.gujarat.gov.in/",
+        "channel": "1000 Days portal and local Anganwadi",
+        "steps": [
+          "Check the first-pregnancy or first-child route with the local Anganwadi.",
+          "Follow the state 1000 Days portal enrolment instructions."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "sant-surdas",
+      "name": "Sant Surdas Yojana",
+      "primaryAudience": "disability",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://sje.gujarat.gov.in/dsd/scheme/sant-surdash-yojana?lang=English"
+      ],
+      "eligibility": [
+        "Person with at least 60 percent disability under the Gujarat scheme page."
+      ],
+      "benefits": [
+        "INR 1000 per month by direct transfer to a bank or post-office account."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://esamajkalyan.gujarat.gov.in/",
+        "channel": "e-SamajKalyan or Digital Seva Setu at e-Gram",
+        "steps": [
+          "Use the approved assisted or online application channel.",
+          "Ask the operator for the scheme-specific evidence and follow district verification."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-disability-financial-assistance",
+      "name": "Gujarat Financial Assistance for Specified Disabilities",
+      "primaryAudience": "disability",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://sje.gujarat.gov.in/dsd/showpage.aspx?contentid=16467&lang=English",
+        "https://esamajkalyan.gujarat.gov.in/Index.aspx/HelpManual/index.aspx?HodID=v0sfIHfuK5GkzO6uAjiX+g%3D%3D"
+      ],
+      "eligibility": [
+        "Age up to 79 years and a specified disability. The source lists at least 50 percent for intellectual disability, cerebral palsy or autism, and at least 40 percent for muscular dystrophy or chronic neurological conditions."
+      ],
+      "benefits": [
+        "Financial assistance for eligible persons under the state scheme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://esamajkalyan.gujarat.gov.in/",
+        "channel": "e-SamajKalyan online route",
+        "steps": [
+          "Select the exact financial assistance service for persons with intellectual disability in the department list.",
+          "Confirm the documents with the district officer and complete the e-SamajKalyan submission."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The department roster lists the application service. Confirm the current payment amount and supporting documents before enabling matching."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments",
+        "guidanceOrForm"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "sakhi-niwas",
+      "name": "Sakhi Niwas Working Women Hostel",
+      "primaryAudience": "women-and-family",
+      "otherAudiences": [
+        "widow"
+      ],
+      "jurisdiction": "Mission Shakti programme implemented in Gujarat",
+      "sources": [
+        "https://wcd.gujarat.gov.in/applicationform",
+        "https://wcd.gujarat.gov.in/posts?id=514"
+      ],
+      "eligibility": [
+        "Check the current hostel criteria. The official application is for the working-women hostel programme."
+      ],
+      "benefits": [
+        "Hostel accommodation for eligible women subject to availability and local rules."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Hostel or District Women and Child Development office",
+        "steps": [
+          "Use the official application form and ask the district office which facilities accept it."
+        ],
+        "window": null
+      },
+      "guidance": [],
+      "forms": [
+        {
+          "type": "official Sakhi Niwas form PDF",
+          "url": "https://wcd.gujarat.gov.in/uploads/pdf/wrak6MpoEdrHfGVffPsGkY-p8eunKFWu.pdf"
+        }
+      ],
+      "routes": [],
+      "reviewNotes": [
+        "This is broader support for eligible working women, not a widow pension."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-sc-agriculture-land-purchase",
+      "name": "Agricultural Land Purchase Assistance for SC Farmers",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://esamajkalyan.gujarat.gov.in/index.aspx?ServiceID=W3MI1Y5hLCqBY8BQ%2F1SGDQ%3D%3D"
+      ],
+      "eligibility": [
+        "Gujarat Scheduled Caste agricultural labourer meeting the e-SamajKalyan income and land-purchase conditions. The portal lists an income limit of INR 600000, one beneficiary per family, and a 15-year restriction on sale."
+      ],
+      "benefits": [
+        "State financial assistance towards purchase of eligible agricultural land. Confirm the current amount in the portal or GR."
+      ],
+      "requiredDocuments": [
+        "Aadhaar",
+        "Caste certificate",
+        "Talati evidence of farmer or agricultural labour status",
+        "Income certificate",
+        "Sale agreement",
+        "Revenue department sale permission where required",
+        "7/12 and 8-A land records",
+        "Applicant bank proof"
+      ],
+      "application": {
+        "url": "https://esamajkalyan.gujarat.gov.in/index.aspx?ServiceID=W3MI1Y5hLCqBY8BQ%2F1SGDQ%3D%3D",
+        "channel": "e-SamajKalyan scheme-specific service",
+        "steps": [
+          "Open the scheme-specific e-SamajKalyan page and confirm the current service and land transaction rules.",
+          "Prepare the land, caste and income evidence and apply on e-SamajKalyan."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/gapb/assets/downloads/vikas_smit_120122.pdf#page=77"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "igndps",
+      "name": "Indira Gandhi National Disability Pension Scheme",
+      "primaryAudience": "disability",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme administered in Gujarat",
+      "sources": [
+        "https://sje.gujarat.gov.in/dsd/scheme/disability-pensan-yojana?lang=English"
+      ],
+      "eligibility": [
+        "The department lists age 18–79, at least 80 percent disability and applicable official BPL list inclusion. Check the boundary at age 79 before automating."
+      ],
+      "benefits": [
+        "The Gujarat department lists INR 1000 per month, paid by direct transfer."
+      ],
+      "requiredDocuments": [
+        "Disability identity card",
+        "Age proof",
+        "Official BPL-list proof",
+        "Aadhaar",
+        "Bank account details"
+      ],
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "District Social Security Officer or Digital Seva Setu at e-Gram",
+        "steps": [
+          "Get the prescribed form from the district office and gather disability, age and BPL evidence.",
+          "Use a district submission or the assisted e-Gram route described by the department."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://sje.gujarat.gov.in/dsd/scheme/disability-pensan-yojana?lang=English"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-vky157",
+      "name": "VKY-157 Food Bill Assistance in College-Attached Hostels",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://banaskantha.nic.in/service/tribal-development-department/"
+      ],
+      "eligibility": [
+        "Check tribal category and qualifying college-attached hostel status."
+      ],
+      "benefits": [
+        "Support towards eligible hostel food costs."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat, through the applicable education route",
+        "steps": [
+          "Find the matching scheme code and academic-year notice on Digital Gujarat.",
+          "Confirm programme-specific proof with the institute and submit through the prescribed route."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://revenuedepartment.gujarat.gov.in/downloads/5_9_GHRQ_01022026.pdf#page=42"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The district’s official service inventory confirms the scheme and channel. Confirm current benefit rates, deadlines and required evidence at the programme level."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-vky164",
+      "name": "VKY-164 Instrumental Assistance for ST Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://banaskantha.nic.in/service/tribal-development-department/"
+      ],
+      "eligibility": [
+        "Check the first-year medical, engineering or diploma route and tribal eligibility."
+      ],
+      "benefits": [
+        "Support for qualifying education-related instruments or equipment."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat, through the applicable education route",
+        "steps": [
+          "Find the matching scheme code and academic-year notice on Digital Gujarat.",
+          "Confirm programme-specific proof with the institute and submit through the prescribed route."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://revenuedepartment.gujarat.gov.in/downloads/5_9_GHRQ_01022026.pdf#page=42"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The district’s official service inventory confirms the scheme and channel. Confirm current benefit rates, deadlines and required evidence at the programme level."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-vky158",
+      "name": "VKY-158 Swami Vivekanand Stipend for ITI Courses",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://banaskantha.nic.in/service/tribal-development-department/"
+      ],
+      "eligibility": [
+        "Check the tribal eligibility and ITI or vocational route with the department."
+      ],
+      "benefits": [
+        "Stipend for qualifying training or technical study."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat, through the applicable education route",
+        "steps": [
+          "Find the matching scheme code and academic-year notice on Digital Gujarat.",
+          "Confirm programme-specific proof with the institute and submit through the prescribed route."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://revenuedepartment.gujarat.gov.in/downloads/5_9_GHRQ_01022026.pdf#page=42"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The district’s official service inventory confirms the scheme and channel. Confirm current benefit rates, deadlines and required evidence at the programme level."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-vky156",
+      "name": "VKY-156 Post-Matric Scholarship for ST Girls",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://banaskantha.nic.in/service/tribal-development-department/"
+      ],
+      "eligibility": [
+        "ST girl in the relevant post-matric route. The district list identifies a family income category above INR 250000."
+      ],
+      "benefits": [
+        "Scholarship assistance under the applicable post-matric route."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat, through the applicable education route",
+        "steps": [
+          "Find the matching scheme code and academic-year notice on Digital Gujarat.",
+          "Confirm programme-specific proof with the institute and submit through the prescribed route."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://revenuedepartment.gujarat.gov.in/downloads/5_9_GHRQ_01022026.pdf#page=42"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The district’s official service inventory confirms the scheme and channel. Confirm current benefit rates, deadlines and required evidence at the programme level."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "gujarat-st-post-matric",
+      "name": "Umbrella Post-Matric Scholarship for ST Students",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat-administered",
+      "sources": [
+        "https://banaskantha.nic.in/service/tribal-development-department/"
+      ],
+      "eligibility": [
+        "ST student in qualifying post-matric education. Check the ordinary and freeship-card or medical-loan route separately."
+      ],
+      "benefits": [
+        "Post-matric scholarship under the Tribal Development Department programme."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": "https://www.digitalgujarat.gov.in/",
+        "channel": "Digital Gujarat, through the applicable education route",
+        "steps": [
+          "Find the matching scheme code and academic-year notice on Digital Gujarat.",
+          "Confirm programme-specific proof with the institute and submit through the prescribed route."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://revenuedepartment.gujarat.gov.in/downloads/5_9_GHRQ_01022026.pdf#page=42"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The district’s official service inventory confirms the scheme and channel. Confirm current benefit rates, deadlines and required evidence at the programme level."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "requiredDocuments"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "namo-lakshmi",
+      "name": "Namo Lakshmi Yojana",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://samagrashiksha.ssagujarat.org/ContentPageImages/Annual%20Report%202024-25%20English.pdf#page=113",
+        "https://spipa.gujarat.gov.in/downloads/Chintan_Shibir_Report_V5_06012025.pdf#page=120"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Gujarat school scholarship for girls."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Participating school or education office",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [
+        "https://samagrashiksha.ssagujarat.org/ContentPageImages/Annual%20Report%202024-25%20English.pdf#page=113"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Official Gujarat reports confirm the programme. Obtain the current operative order and school application instructions before publishing precise eligibility or payments."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "namo-saraswati",
+      "name": "Namo Saraswati Vigyan Sadhana Yojana",
+      "primaryAudience": "student",
+      "otherAudiences": [],
+      "jurisdiction": "Gujarat state scheme",
+      "sources": [
+        "https://samagrashiksha.ssagujarat.org/ContentPageImages/Annual%20Report%202024-25%20English.pdf#page=113",
+        "https://spipa.gujarat.gov.in/downloads/Chintan_Shibir_Report_V5_06012025.pdf#page=120"
+      ],
+      "eligibility": null,
+      "benefits": [
+        "Gujarat school assistance for the eligible science education route."
+      ],
+      "requiredDocuments": null,
+      "application": {
+        "url": null,
+        "channel": "Participating school or education office",
+        "steps": null,
+        "window": null
+      },
+      "guidance": [
+        "https://samagrashiksha.ssagujarat.org/ContentPageImages/Annual%20Report%202024-25%20English.pdf#page=113"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "Official Gujarat reports confirm the programme. Obtain the current operative order and school application instructions before publishing precise eligibility or payments."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [
+        "eligibility",
+        "requiredDocuments",
+        "application.steps"
+      ],
+      "summaryFieldsPresent": false,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    },
+    {
+      "id": "pm-kusum-gujarat",
+      "name": "PM-KUSUM Component B – Gujarat Standalone Solar Pumps",
+      "primaryAudience": "farmer",
+      "otherAudiences": [],
+      "jurisdiction": "Central programme implemented in Gujarat",
+      "sources": [
+        "https://pmkusum.mnre.gov.in/assets/pdf/Agencies%20component%20B/Gujarat_13.10.2022.pdf",
+        "https://mnre.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum-kzM2IjMtQWa"
+      ],
+      "eligibility": [
+        "Farmer applying for a qualifying standalone solar agricultural pump under a Gujarat opening. Check the current component and vendor requirements."
+      ],
+      "benefits": [
+        "Assistance towards installing an eligible standalone solar agricultural pump. Confirm the actual unit rate and contribution in the current state notice."
+      ],
+      "requiredDocuments": [
+        "7/12, 8-A and 6 Hakpatrak land records",
+        "Small or marginal farmer certificate where applicable",
+        "Joint ownership NOC where applicable",
+        "GGRC inspection or application proof for the applicable micro-irrigation route"
+      ],
+      "application": {
+        "url": null,
+        "channel": "GUVNL programme portal and an empanelled vendor",
+        "steps": [
+          "Check the current GUVNL opening, operational guideline and vendor list.",
+          "For the route in the official state flowchart, select an empanelled vendor and provide the evidence for vendor-assisted submission."
+        ],
+        "window": null
+      },
+      "guidance": [
+        "https://pmkusum.mnre.gov.in/assets/pdf/Agencies%20component%20B/Gujarat_13.10.2022.pdf",
+        "https://apipmk.mnre.gov.in/api/Master_Document_Landing/SliderImage?docid=177&docspid=41"
+      ],
+      "forms": [],
+      "routes": [],
+      "reviewNotes": [
+        "The ministry-hosted Gujarat flowchart is dated 2022. The flowchart points to the GUVNL landing page. Its reachability and the current opening could not be independently confirmed."
+      ],
+      "verification": {
+        "status": "needs_review",
+        "reviewer": null,
+        "lastVerifiedAt": null
+      },
+      "missingFields": [],
+      "summaryFieldsPresent": true,
+      "applicationWindowConfirmed": false,
+      "featuredForReview": false
+    }
+  ]
+}

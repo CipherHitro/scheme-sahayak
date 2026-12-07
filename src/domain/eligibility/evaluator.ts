@@ -370,6 +370,11 @@ export function evaluateScheme(
     schemeId: scheme.id,
     subjectId: subject.subjectId,
     state,
+    profileMatch: scheme.catalog
+      ? mandatoryChecks.some((check) => check.result === 'fail')
+        ? 'not_matching'
+        : passedCount > 0 ? 'possible' : 'needs_verification'
+      : undefined,
     checks,
     passedCount,
     unknownCount,
@@ -432,7 +437,7 @@ export function sortEvaluations(
 
   return [...evaluations].sort((a, b) => {
     // 1. State priority
-    const stateDiff = STATE_PRIORITY[a.state] - STATE_PRIORITY[b.state]
+    const stateDiff = STATE_PRIORITY[a.profileMatch ?? a.state] - STATE_PRIORITY[b.profileMatch ?? b.state]
     if (stateDiff !== 0) return stateDiff
 
     // 2. Passed count descending
@@ -446,6 +451,6 @@ export function sortEvaluations(
     // 4. Alphabetical by scheme name
     const nameA = getSchemeName(a.schemeId)
     const nameB = getSchemeName(b.schemeId)
-    return nameA.localeCompare(nameB)
+    return nameA.localeCompare(nameB, language)
   })
 }

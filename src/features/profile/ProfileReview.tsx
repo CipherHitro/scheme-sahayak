@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import {
   PencilSimple,
-  ArrowRight,
   UserPlus,
   Users,
   GraduationCap,
@@ -9,6 +8,7 @@ import {
   Trash,
 } from '@phosphor-icons/react'
 import { Button } from '../../components/ui/Button'
+import { PageListen } from '../../components/layout/PageListen'
 import type { QuestionDef } from '../../domain/question.defs'
 import { formatAnswerValue } from '../../domain/question.defs'
 import type { BeneficiaryProfile, FamilyMember } from '../../domain/profile.types'
@@ -23,7 +23,6 @@ export interface ProfileReviewProps {
   onAddFamilyMember: (member: FamilyMember) => void
   onRemoveFamilyMember: (memberId: string) => void
   onLoadSample: (key: 'student' | 'farmer' | 'senior') => void
-  onSubmit: () => void
 }
 
 export function ProfileReview({
@@ -34,7 +33,6 @@ export function ProfileReview({
   onAddFamilyMember,
   onRemoveFamilyMember,
   onLoadSample,
-  onSubmit,
 }: ProfileReviewProps) {
   const { t, language } = useTranslation()
   const [showMemberModal, setShowMemberModal] = useState(false)
@@ -42,10 +40,10 @@ export function ProfileReview({
   // Family member form state
   const [memName, setMemName] = useState('')
   const [memRelation, setMemRelation] = useState<'spouse' | 'child' | 'parent' | 'sibling' | 'other'>('spouse')
-  const [memAge, setMemAge] = useState(30)
-  const [memGender, setMemGender] = useState<'female' | 'male' | 'other'>('female')
-  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'retired_or_senior' | 'other'>('homemaker')
-  const [memMarital, setMemMarital] = useState<'single' | 'married' | 'widowed' | 'divorced_or_separated'>('married')
+  const [memAge, setMemAge] = useState<number | null>(null)
+  const [memGender, setMemGender] = useState<'female' | 'male' | 'other' | 'unknown'>('unknown')
+  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'street_vendor' | 'retired_or_senior' | 'other' | 'unknown'>('unknown')
+  const [memMarital, setMemMarital] = useState<'single' | 'married' | 'widowed' | 'divorced_or_separated' | 'unknown'>('unknown')
 
   const handleSaveMember = (e: React.FormEvent) => {
     e.preventDefault()
@@ -55,13 +53,13 @@ export function ProfileReview({
       id: `member-${Date.now()}`,
       displayName: memName.trim(),
       relationship: memRelation,
-      age: Number(memAge) || 25,
+      age: memAge,
       gender: memGender,
       maritalStatus: memMarital,
       occupation: memOccupation,
-      educationLevel: 'below_class_8',
-      institutionType: 'not_applicable',
-      disability: 'no',
+      educationLevel: 'unknown',
+      institutionType: 'unknown',
+      disability: 'unknown',
     }
 
     onAddFamilyMember(newMember)
@@ -72,9 +70,12 @@ export function ProfileReview({
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
-          {t.profile.reviewTitle}
-        </h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
+            {t.profile.reviewTitle}
+          </h1>
+          <PageListen variant="ghost" pageKey="review" />
+        </div>
         <p className="text-sm text-ink-2 leading-relaxed">
           {t.profile.reviewSubtitle}
         </p>
@@ -171,12 +172,13 @@ export function ProfileReview({
             className="pt-3 border-t border-line space-y-3 bg-salt-2 p-3.5 rounded-[10px]"
           >
             <div className="text-xs font-semibold text-neel">
-              Add household member details
+              {t.profile.addFamilyMemberBtn}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <input
                 type="text"
-                placeholder="Full Name (e.g. Meenaben Shah)"
+                placeholder={t.profile.memberName}
+                aria-label={t.profile.memberName}
                 value={memName}
                 onChange={(e) => setMemName(e.target.value)}
                 required
@@ -187,19 +189,18 @@ export function ProfileReview({
                 onChange={(e) => setMemRelation(e.target.value as typeof memRelation)}
                 className="p-2 border border-line rounded bg-paper text-neel"
               >
-                <option value="spouse">Spouse</option>
-                <option value="child">Child / Daughter-in-law / Son</option>
-                <option value="parent">Parent</option>
-                <option value="sibling">Sibling</option>
-                <option value="other">Other relation</option>
+                {(['spouse', 'child', 'parent', 'sibling', 'other'] as const).map((relation) => (
+                  <option key={relation} value={relation}>{t.common.relationship[relation]}</option>
+                ))}
               </select>
               <input
                 type="number"
-                placeholder="Age"
+                placeholder={t.profile.memberAge}
+                aria-label={t.profile.memberAge}
                 min={1}
                 max={120}
-                value={memAge}
-                onChange={(e) => setMemAge(Number(e.target.value))}
+                value={memAge ?? ''}
+                onChange={(e) => setMemAge(e.target.value === '' ? null : Number(e.target.value))}
                 className="p-2 border border-line rounded bg-paper text-neel"
               />
               <select
@@ -207,31 +208,30 @@ export function ProfileReview({
                 onChange={(e) => setMemGender(e.target.value as typeof memGender)}
                 className="p-2 border border-line rounded bg-paper text-neel"
               >
-                <option value="female">Female</option>
-                <option value="male">Male</option>
-                <option value="other">Other</option>
+                <option value="unknown">{formatAnswerValue('gender', 'unknown', language)}</option>
+                {(['female', 'male', 'other'] as const).map((value) => (
+                  <option key={value} value={value}>{formatAnswerValue('gender', value, language)}</option>
+                ))}
               </select>
               <select
                 value={memMarital}
                 onChange={(e) => setMemMarital(e.target.value as typeof memMarital)}
                 className="p-2 border border-line rounded bg-paper text-neel"
               >
-                <option value="single">Single</option>
-                <option value="married">Married</option>
-                <option value="widowed">Widowed</option>
-                <option value="divorced_or_separated">Divorced / Separated</option>
+                <option value="unknown">{formatAnswerValue('maritalStatus', 'unknown', language)}</option>
+                {(['single', 'married', 'widowed', 'divorced_or_separated'] as const).map((value) => (
+                  <option key={value} value={value}>{formatAnswerValue('maritalStatus', value, language)}</option>
+                ))}
               </select>
               <select
                 value={memOccupation}
                 onChange={(e) => setMemOccupation(e.target.value as typeof memOccupation)}
                 className="p-2 border border-line rounded bg-paper text-neel"
               >
-                <option value="homemaker">Homemaker</option>
-                <option value="student">Student</option>
-                <option value="farmer">Farmer</option>
-                <option value="salaried">Salaried</option>
-                <option value="retired_or_senior">Retired / Senior</option>
-                <option value="other">Other</option>
+                <option value="unknown">{formatAnswerValue('occupation', 'unknown', language)}</option>
+                {(['homemaker', 'student', 'farmer', 'salaried', 'street_vendor', 'retired_or_senior', 'other'] as const).map((value) => (
+                  <option key={value} value={value}>{formatAnswerValue('occupation', value, language)}</option>
+                ))}
               </select>
             </div>
             <div className="flex justify-end gap-2 pt-1">
@@ -244,7 +244,7 @@ export function ProfileReview({
                 {t.common.close}
               </Button>
               <Button size="compact" variant="primary" type="submit">
-                Save member
+                {t.profile.saveMember}
               </Button>
             </div>
           </form>
@@ -284,18 +284,6 @@ export function ProfileReview({
         </div>
       </div>
 
-      {/* Submission Button */}
-      <div className="pt-4 border-t border-line">
-        <Button
-          fullWidth
-          size="large"
-          variant="primary"
-          icon={<ArrowRight />}
-          onClick={onSubmit}
-        >
-          {t.profile.viewResultsBtn}
-        </Button>
-      </div>
     </div>
   )
 }

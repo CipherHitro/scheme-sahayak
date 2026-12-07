@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 import type { BeneficiaryProfile, Language } from '../../domain/profile.types'
+import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
 
 export interface SubjectSwitcherProps {
@@ -22,39 +23,24 @@ export const SubjectSwitcher: FC<SubjectSwitcherProps> = ({
     return null
   }
 
-  const forLabel =
-    language === 'gu' ? 'કોના માટે:' : language === 'hi' ? 'किसके लिए:' : 'For:'
-
-  const primarySelfLabel =
-    language === 'gu'
-      ? `${profile.displayName} (મુખ્ય અરજદાર)`
-      : language === 'hi'
-      ? `${profile.displayName} (मुख्य आवेदक)`
-      : `${profile.displayName} (Self)`
-
+  const label = (relationship: string) => t(`common.relationship.${relationship}`, undefined, language)
   const subjects = [
-    {
-      id: profile.id,
-      name: profile.displayName,
-      relationship: 'self',
-      ariaLabel: primarySelfLabel,
-    },
-    ...profile.familyMembers.map((m) => ({
-      id: m.id,
-      name: m.displayName,
-      relationship: m.relationship,
-      ariaLabel: `${m.displayName} (${m.relationship})`,
+    { id: profile.id, name: profile.displayName, relationship: label('self') },
+    ...profile.familyMembers.map((member) => ({
+      id: member.id,
+      name: member.displayName,
+      relationship: label(member.relationship),
     })),
   ]
 
   return (
     <div
       role="group"
-      aria-label="Household subject lens"
+      aria-label={t('catalog.forProfile', undefined, language)}
       className={cn('flex items-center gap-2 overflow-x-auto py-1 no-scrollbar', className)}
     >
       <span className="text-xs sm:text-sm font-bold text-ink-2 shrink-0 select-none">
-        {forLabel}
+        {t('catalog.forProfile', undefined, language)}
       </span>
 
       <div className="flex items-center gap-2 shrink-0">
@@ -66,7 +52,7 @@ export const SubjectSwitcher: FC<SubjectSwitcherProps> = ({
               type="button"
               onClick={() => onSelectSubject(sub.id)}
               aria-pressed={isSelected}
-              aria-label={sub.ariaLabel}
+              aria-label={`${sub.name} (${sub.relationship})`}
               className={cn(
                 'min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer select-none shrink-0',
                 isSelected

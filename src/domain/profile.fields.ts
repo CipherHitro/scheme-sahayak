@@ -1,4 +1,4 @@
-import type { RuleField } from './profile.types'
+import { OCCUPATIONS, type RuleField } from './profile.types'
 
 export interface ProfileFieldDefinition {
   scope: 'person' | 'household'
@@ -29,17 +29,7 @@ export const PROFILE_FIELDS: Record<RuleField, ProfileFieldDefinition> = {
   occupation: {
     scope: 'person',
     kind: 'enum',
-    allowedValues: [
-      'student',
-      'farmer',
-      'self_employed',
-      'salaried',
-      'unemployed',
-      'homemaker',
-      'retired_or_senior',
-      'other',
-      'unknown',
-    ],
+    allowedValues: OCCUPATIONS,
     unknown: 'unknown',
   },
   educationLevel: {

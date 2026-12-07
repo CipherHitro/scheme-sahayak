@@ -1,0 +1,1782 @@
+{
+  "Mukhyamantri Yuva Swavalamban Yojana": {
+    "gu": "મુખ્યમંત્રી યુવા સ્વાવલંબન યોજના",
+    "hi": "मुख्यमंत्री युवा स्वावलंबन योजना"
+  },
+  "Gujarat state scheme": {
+    "gu": "ગુજરાત રાજ્ય યોજના",
+    "hi": "गुजरात राज्य योजना"
+  },
+  "Official portal and help centre": {
+    "gu": "સત્તાવાર પોર્ટલ અને સહાય કેન્દ્ર",
+    "hi": "आधिकारिक पोर्टल और सहायता केंद्र"
+  },
+  "First-year admission in a prescribed degree course after Class 12 Science or General stream with at least the 80th percentile.": {
+    "gu": "ધોરણ 12 વિજ્ઞાન અથવા સામાન્ય પ્રવાહમાં ઓછામાં ઓછો 80મો પર્સન્ટાઇલ મેળવી, નિર્ધારિત ડિગ્રી અભ્યાસક્રમના પ્રથમ વર્ષમાં પ્રવેશ મેળવેલો હોવો જોઈએ.",
+    "hi": "कक्षा 12 में विज्ञान या सामान्य संकाय में कम से कम 80वाँ पर्सेंटाइल और निर्धारित डिग्री पाठ्यक्रम के पहले वर्ष में दाखिला होना चाहिए।"
+  },
+  "Annual family income of up to INR 600000.": {
+    "gu": "પરિવારની વાર્ષિક આવક ₹6,00,000 સુધી હોવી જોઈએ.",
+    "hi": "परिवार की सालाना आय ₹6,00,000 तक होनी चाहिए।"
+  },
+  "NRI-seat admissions are excluded. A Tuition Fee Waiver seat affects tuition assistance. Check course and seat type, and other scholarship declarations, against the current instructions.": {
+    "gu": "એનઆરઆઈ બેઠકો પર પ્રવેશ બાકાત છે. ટ્યુશન ફી મુક્તિ બેઠક ટ્યુશન સહાયને અસર કરે છે. વર્તમાન સૂચનાઓ સામે અભ્યાસક્રમ અને બેઠક પ્રકાર, અને અન્ય શિષ્યવૃત્તિ ઘોષણાઓની તપાસ કરો.",
+    "hi": "एनआरआई सीटों पर प्रवेश को बाहर रखा गया है। एक ट्यूशन फीस छूट सीट शिक्षण सहायता को प्रभावित करती है। वर्तमान निर्देशों के खिलाफ पाठ्यक्रम और सीट प्रकार, और अन्य छात्रवृत्ति घोषणाओं की जांच करें।"
+  },
+  "For engineering, the FAQ listed by the department describes tuition assistance as the lower of 50 percent of tuition and INR 50000.": {
+    "gu": "વિભાગના પ્રશ્નોત્તર મુજબ એન્જિનિયરિંગ માટે ટ્યુશન ફીના 50 ટકા અથવા ₹50,000, બંનેમાંથી ઓછી રકમ મળે છે.",
+    "hi": "विभाग के अक्सर पूछे जाने वाले सवालों के अनुसार इंजीनियरिंग के लिए ट्यूशन फीस का 50 प्रतिशत या ₹50,000, दोनों में जो कम हो, मिलता है।"
+  },
+  "The same FAQ describes a one-time INR 5000 engineering book or equipment grant for qualifying students. It also describes conditional lodging and meal assistance of INR 1200 per month for up to 10 months a year. Verify these components against the applicable rules before quoting a total.": {
+    "gu": "એ જ પ્રશ્નોત્તર મુજબ પાત્ર એન્જિનિયરિંગ વિદ્યાર્થીઓને પુસ્તકો કે સાધનો માટે એક વખત ₹5,000 મળે છે. શરતો પૂરી થાય તો રહેવા અને ભોજન માટે વર્ષમાં વધુમાં વધુ 10 મહિના સુધી દર મહિને ₹1,200ની સહાય પણ મળી શકે છે. કુલ રકમ માટે લાગુ નિયમો તપાસો.",
+    "hi": "उसी प्रश्नोत्तर के अनुसार पात्र इंजीनियरिंग विद्यार्थियों को किताबों या उपकरण के लिए एक बार ₹5,000 मिलते हैं। शर्तें पूरी होने पर रहने और खाने के लिए साल में अधिकतम 10 महीने तक हर महीने ₹1,200 भी मिल सकते हैं। कुल राशि के लिए लागू नियम देखें।"
+  },
+  "Student Aadhaar copy": {
+    "gu": "વિદ્યાર્થીના આધાર કાર્ડની નકલ",
+    "hi": "विद्यार्थी के आधार कार्ड की प्रति"
+  },
+  "Class 12 marksheet": {
+    "gu": "ધોરણ 12નું ગુણપત્રક",
+    "hi": "कक्षा 12 की अंकतालिका"
+  },
+  "Admission committee letter": {
+    "gu": "પ્રવેશ સમિતિનો પત્ર",
+    "hi": "प्रवेश समिति का पत्र"
+  },
+  "Tuition-fee receipts": {
+    "gu": "ટ્યુશન ફીની રસીદ",
+    "hi": "ट्यूशन फीस की रसीद"
+  },
+  "Student and parent self-declaration": {
+    "gu": "વિદ્યાર્થી અને માતા કે પિતાનું સ્વઘોષણાપત્ર",
+    "hi": "विद्यार्थी और माता-पिता का स्वघोषणा पत्र"
+  },
+  "Parent income certificate": {
+    "gu": "માતા કે પિતાનું આવક પ્રમાણપત્ર",
+    "hi": "माता-पिता का आय प्रमाण पत्र"
+  },
+  "Institution-head certificate": {
+    "gu": "સંસ્થાના વડા પ્રમાણપત્ર",
+    "hi": "संस्थान प्रमुख प्रमाण पत्र"
+  },
+  "Student bank passbook first page or cancelled cheque for the Aadhaar-linked account": {
+    "gu": "વિદ્યાર્થી બેંક પાસબુકનું પ્રથમ પૃષ્ઠ અથવા આધાર સાથે જોડાયેલા ખાતા માટે રદ થયેલ ચેક",
+    "hi": "छात्र बैंक पासबुक का पहला पृष्ठ या आधार से जुड़े खाते के लिए रद्द चेक"
+  },
+  "Hostel and meal receipts or rent agreement if claiming lodging assistance": {
+    "gu": "હોસ્ટેલ અને ભોજનની રસીદ અથવા ભાડા કરાર જો તમે રોકાણ સહાયનો દાવો કરો છો",
+    "hi": "हॉस्टल और भोजन की रसीद या किराये के समझौते यदि आप आवास सहायता का दावा करते हैं"
+  },
+  "Open Login/Register for 2026–2027 and select Student Registration, then Fresh.": {
+    "gu": "2026 – 2027 માટે લોગિન / રજિસ્ટર ખોલો અને વિદ્યાર્થી નોંધણી પસંદ કરો, પછી Fresh.",
+    "hi": "2026 – 2027 के लिए लॉगिन/रजिस्टर खोलें और छात्र पंजीकरण का चयन करें, फिर Fresh।"
+  },
+  "Enter the board, stream, and admission information. Register and sign in on the official portal.": {
+    "gu": "બોર્ડ, સ્ટ્રીમ અને પ્રવેશ માહિતી દાખલ કરો. સત્તાવાર પોર્ટલ પર નોંધણી કરો અને સાઇન ઇન કરો.",
+    "hi": "बोर्ड, स्ट्रीम और प्रवेश जानकारी दर्ज करें। आधिकारिक पोर्टल पर पंजीकरण करें और साइन इन करें।"
+  },
+  "Complete the application and admission sections and upload the relevant documents.": {
+    "gu": "અરજી અને પ્રવેશ વિભાગ પૂર્ણ કરો અને સંબંધિત દસ્તાવેજો અપલોડ કરો.",
+    "hi": "आवेदन और प्रवेश अनुभाग को पूरा करें तथा संबंधित दस्तावेज अपलोड करें।"
+  },
+  "Lock the application and print the receipt. Take the receipt, originals and copies to the relevant help centre and obtain its acknowledgement.": {
+    "gu": "અરજીને લૉક કરો અને રસીદ છાપો. રસીદ, મૂળ અને નકલો સંબંધિત સહાય કેન્દ્રમાં લઈ જાઓ અને તેની પુષ્ટિ મેળવો.",
+    "hi": "आवेदन को लॉक करके रसीद प्रिंट करें। रसीद, मूल और प्रतियां संबंधित सहायता केंद्र में ले जाएं और इसकी पुष्टि प्राप्त करें।"
+  },
+  "Follow the department's Student Status page for updates.": {
+    "gu": "અપડેટ્સ માટે વિભાગના વિદ્યાર્થી સ્થિતિ પૃષ્ઠને અનુસરો.",
+    "hi": "अद्यतन के लिए विभाग के छात्र स्थिति पृष्ठ का अनुसरण करें।"
+  },
+  "Pradhan Mantri Kisan Samman Nidhi": {
+    "gu": "પ્રધાનમંત્રી કિસાન સન્માન નિધિ (PM-KISAN)",
+    "hi": "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)"
+  },
+  "Central scheme available in Gujarat": {
+    "gu": "ગુજરાતમાં કેન્દ્રીય યોજના ઉપલબ્ધ",
+    "hi": "गुजरात में उपलब्ध केंद्रीय योजना"
+  },
+  "Official online form": {
+    "gu": "સત્તાવાર ઓનલાઈન ફોર્મ",
+    "hi": "आधिकारिक ऑनलाइन फॉर्म"
+  },
+  "Cultivable landholding shown in official land records for an eligible farmer family. The scheme defines the family as husband, wife and minor children.": {
+    "gu": "લાયક ખેડૂત પરિવાર માટે સત્તાવાર જમીન રેકોર્ડમાં દર્શાવવામાં આવેલી ખેતીયોગ્ય જમીનની માલિકી. આ યોજના કુટુંબને પતિ, પત્ની અને નાના બાળકો તરીકે વ્યાખ્યાયિત કરે છે.",
+    "hi": "एक पात्र किसान परिवार के लिए आधिकारिक भूमि रिकॉर्ड में दिखाए गए खेती योग्य भूमि। इस योजना में परिवार को पति, पत्नी और नाबालिग बच्चे के रूप में परिभाषित किया गया है।"
+  },
+  "Check family-level exclusions, including institutional ownership, specified current or former public office, certain public employees and pensioners, income tax paid in the previous assessment year, specified practising registered professionals, and the revised guidelines' NRI rule for new entrants.": {
+    "gu": "સંસ્થાકીય માલિકી, ચોક્કસ વર્તમાન અથવા ભૂતપૂર્વ જાહેર કાર્યાલય, કેટલાક જાહેર કર્મચારીઓ અને પેન્શનરો, અગાઉના મૂલ્યાંકન વર્ષમાં ચૂકવેલ આવક વેરો, નિયુક્ત પ્રેક્ટિસિંગ રજિસ્ટર્ડ પ્રોફેશનલ્સ અને નવા પ્રવેશનારાઓ માટે સુધારેલા માર્ગદર્શિકાઓના એનઆરઆઈ નિયમ સહિત પારિવારિક સ્તરે બાકાત રાખવાની તપાસ કરો.",
+    "hi": "पारिवारिक स्तर के बहिष्करणों की जांच करें, जिसमें संस्थागत स्वामित्व, विशिष्ट वर्तमान या पूर्व सार्वजनिक पद, कुछ सरकारी कर्मचारियों और पेंशनभोगियों, पिछले मूल्यांकन वर्ष में भुगतान किए गए आयकर, विशेष रूप से प्रैक्टिस करने वाले पंजीकृत पेशेवर और नए प्रवेशकर्ताओं के लिए संशोधित दिशानिर्देशों का एनआरआई नियम शामिल है।"
+  },
+  "Verify land acquisition date, succession if applicable, and duplicate payments within the family. The active portal flags acquisitions after 1 February 2019 and possible duplicate payments for verification.": {
+    "gu": "જમીન સંપાદન તારીખ, અનુગામી જો લાગુ હોય તો અને પરિવારમાં ડુપ્લિકેટ ચૂકવણીની ચકાસણી કરો. સક્રિય પોર્ટલ 1 ફેબ્રુઆરી 2019 પછીના હસ્તાંતરણો અને ચકાસણી માટે શક્ય ડુપ્લિકેટ ચુકવણીઓ દર્શાવે છે.",
+    "hi": "भूमि अधिग्रहण की तिथि, यदि लागू हो तो उत्तराधिकार और परिवार के भीतर दोहरी भुगतान सत्यापित करें। सक्रिय पोर्टल 1 फरवरी 2019 के बाद प्राप्तियों और सत्यापन के लिए संभावित दोहरी भुगतान को दर्शाता है।"
+  },
+  "INR 6000 a year, paid to the eligible family's beneficiary account by direct transfer in three instalments of INR 2000.": {
+    "gu": "₹6,000 એક વર્ષ, ₹2,000 ના ત્રણ હપ્તામાં સીધી ટ્રાન્સફર દ્વારા પાત્ર પરિવારના લાભાર્થી એકાઉન્ટ પર ચૂકવવામાં આવે છે.",
+    "hi": "₹6,000 प्रति वर्ष, ₹2,000 की तीन किस्तों में प्रत्यक्ष हस्तांतरण द्वारा पात्र परिवार के लाभार्थी खाते में भुगतान किया गया।"
+  },
+  "Aadhaar and mobile number for official registration": {
+    "gu": "સત્તાવાર નોંધણી માટે આધાર અને મોબાઇલ નંબર",
+    "hi": "आधिकारिक पंजीकरण के लिए आधार और मोबाइल नंबर"
+  },
+  "Gujarat Farmer ID for new registration": {
+    "gu": "નવી નોંધણી માટે ગુજરાત ખેડૂત ઓળખપત્ર",
+    "hi": "नए पंजीकरण के लिए गुजरात किसान आईडी"
+  },
+  "Cultivable land record for state verification": {
+    "gu": "રાજ્યની ચકાસણી માટે ખેતીયોગ્ય જમીન રેકોર્ડ",
+    "hi": "राज्य सत्यापन के लिए खेती योग्य भूमि रिकॉर्ड"
+  },
+  "Aadhaar-seeded bank account details": {
+    "gu": "આધાર આધારિત બેંક ખાતાની વિગતો",
+    "hi": "आधार से जुड़े बैंक खातों की जानकारी"
+  },
+  "eKYC for registered farmers": {
+    "gu": "નોંધાયેલા ખેડૂતો માટે eKYC",
+    "hi": "पंजीकृत किसानों के लिए eKYC"
+  },
+  "Have the Gujarat Farmer ID ready. Use the Gujarat Farmer Registry or an assisted centre if needed.": {
+    "gu": "ગુજરાત ખેડૂત ઓળખપત્ર તૈયાર રાખો. જો જરૂરી હોય તો ગુજરાત ખેડૂત રજિસ્ટ્રી અથવા સહાયક કેન્દ્રનો ઉપયોગ કરો.",
+    "hi": "गुजरात किसान आईडी तैयार रखें। यदि आवश्यक हो तो गुजरात किसान रजिस्ट्री या सहायता केंद्र का उपयोग करें।"
+  },
+  "Open New Farmer Registration. Select Gujarat and complete the official identity and mobile verification flow.": {
+    "gu": "નવી ખેડૂત નોંધણી ખોલો. ગુજરાત પસંદ કરો અને સત્તાવાર ઓળખ અને મોબાઇલ ચકાસણી પ્રવાહ પૂર્ણ કરો.",
+    "hi": "नए किसान पंजीकरण खोलें. गुजरात का चयन करें और आधिकारिक पहचान और मोबाइल सत्यापन प्रवाह को पूरा करें।"
+  },
+  "Provide the requested land and banking information and eligibility declaration for state verification.": {
+    "gu": "રાજ્યની ચકાસણી માટે જરૂરી જમીન અને બેંકિંગ માહિતી તેમજ પાત્રતા નિવેદન પ્રદાન કરો.",
+    "hi": "राज्य सत्यापन के लिए अनुरोधित भूमि और बैंकिंग जानकारी तथा पात्रता घोषणा प्रदान करें।"
+  },
+  "Complete eKYC and use Know Your Status on the official website to follow progress.": {
+    "gu": "ઇકેવાયસી પૂર્ણ કરો અને પ્રગતિને અનુસરવા માટે સત્તાવાર વેબસાઇટ પર તમારી સ્થિતિ જાણોનો ઉપયોગ કરો.",
+    "hi": "प्रगति का पालन करने के लिए आधिकारिक वेबसाइट पर eKYC भरें और अपनी स्थिति जानें।"
+  },
+  "Niradhar Vriddha Pension Yojana": {
+    "gu": "નિરાધાર વૃદ્ધ પેન્શન યોજના",
+    "hi": "निराधार वृद्ध पेंशन योजना"
+  },
+  "Mamlatdar, Jan Seva Kendra or village Gram Panchayat": {
+    "gu": "મમલાતદાર, જન સેવા કેન્દ્ર અથવા ગામ ગ્રામ પંચાયત",
+    "hi": "ममतादार, जन सेवा केन्द्र या गांव ग्राम पंचायत"
+  },
+  "For the BPL route, the applicant is 60 or older. A rural applicant must be in the official BPL list at a score of 0 to 20. An urban applicant must be in the applicable official urban BPL list.": {
+    "gu": "બીપીએલ રૂટ માટે, અરજદાર 60 વર્ષ કે તેથી વધુ ઉંમરના છે. ગ્રામીણ અરજદારને 0 થી 20 ની સ્કોર સાથે સત્તાવાર બીપીએલ સૂચિમાં હોવું આવશ્યક છે. શહેરી અરજદારને લાગુ સત્તાવાર શહેરી બીપીએલ સૂચિમાં હોવું આવશ્યક છે.",
+    "hi": "बीपीएल मार्ग के लिए, आवेदक 60 वर्ष या उससे अधिक आयु का है। एक ग्रामीण आवेदक को 0 से 20 तक के स्कोर पर आधिकारिक बीपीएल सूची में होना चाहिए।"
+  },
+  "The scheme also has a separate income route. The department lists annual income up to INR 120000 in rural areas or INR 150000 in urban areas, 10 years of permanent Gujarat residence, and age and family-support conditions. Check the department page for the disability route and adult son or grandson exceptions.": {
+    "gu": "આ યોજનામાં એક અલગ આવક માર્ગ પણ છે. વિભાગે ગ્રામીણ વિસ્તારોમાં ₹1,20,000 અથવા શહેરી વિસ્તારોમાં ₹1,50,000 સુધીની વાર્ષિક આવક, 10 વર્ષ માટે ગુજરાત સ્થાયી નિવાસસ્થાન અને ઉંમર અને કુટુંબ સપોર્ટ શરતોની યાદી આપે છે. અપંગતા માર્ગ અને પુખ્ત પુત્ર અથવા પૌત્રના અપવાદો માટે વિભાગ પૃષ્ઠ તપાસો.",
+    "hi": "इस योजना में एक अलग आय मार्ग भी है। विभाग ने ग्रामीण क्षेत्रों में ₹1,20,000 या शहरी क्षेत्रों में ₹1,50,000 तक की वार्षिक आय, 10 साल के स्थायी गुजरात निवास और आयु और परिवार सहायता शर्तों को सूचीबद्ध किया है। विकलांगता मार्ग और वयस्क बेटे या पोते के अपवाद के लिए विभाग पृष्ठ देखें।"
+  },
+  "INR 1000 per month for beneficiaries aged 60 through 79.": {
+    "gu": "60થી 79 વર્ષની વયના લાભાર્થીઓ માટે દર મહિને ₹1,000.",
+    "hi": "60 से 79 वर्ष की आयु के लाभार्थियों के लिए प्रति माह 1000 रुपये।"
+  },
+  "INR 1250 per month for beneficiaries aged 80 or older.": {
+    "gu": "80 વર્ષ કે તેથી વધુ ઉંમરના લાભાર્થીઓ માટે માસિક ₹1,250",
+    "hi": "80 वर्ष या उससे अधिक आयु के लाभार्थियों के लिए प्रति माह ₹1,250।"
+  },
+  "Paid by direct transfer into a bank or post-office account.": {
+    "gu": "બેંક અથવા પોસ્ટ ઑફિસના ખાતામાં સીધી ટ્રાન્સફર દ્વારા ચૂકવણી.",
+    "hi": "बैंक या डाकघर के खाते में प्रत्यक्ष हस्तांतरण द्वारा भुगतान किया जाता है।"
+  },
+  "Age proof such as a school-leaving certificate or doctor-issued age certificate": {
+    "gu": "ઉંમરનો પુરાવો જેમ કે શાળામાંથી બહાર નીકળવાનો પ્રમાણપત્ર અથવા ડૉક્ટર દ્વારા જારી કરાયેલ વય પ્રમાણપત્ર",
+    "hi": "आयु प्रमाण जैसे कि स्कूल छोड़ने का प्रमाण पत्र या डॉक्टर द्वारा जारी आयु प्रमाणपत्र"
+  },
+  "Certificate of inclusion in the applicable official BPL list": {
+    "gu": "લાગુ સત્તાવાર BPL યાદીમાં સમાવેશનું પ્રમાણપત્ર",
+    "hi": "लागू आधिकारिक बीपीएल सूची में शामिल होने का प्रमाण पत्र"
+  },
+  "Aadhaar card": {
+    "gu": "આધાર કાર્ડ",
+    "hi": "आधार कार्ड"
+  },
+  "Bank or post-office account details": {
+    "gu": "બેંક અથવા પોસ્ટ ઓફિસ એકાઉન્ટની વિગતો",
+    "hi": "बैंक या डाकघर खाता विवरण"
+  },
+  "Ration card": {
+    "gu": "રાશન કાર્ડ",
+    "hi": "राशन कार्ड"
+  },
+  "Get the free form from the Mamlatdar office, or ask at the District Collector's office.": {
+    "gu": "મામલાતદારની ઓફિસમાંથી મફત ફોર્મ મેળવો, અથવા જિલ્લા કલેક્ટરની ઓફિસમાં પૂછો.",
+    "hi": "मुमलतदार कार्यालय से मुफ्त फॉर्म प्राप्त करें, या जिला कलेक्टर के कार्यालय में पूछें।"
+  },
+  "Gather the documents for the specific route and use the relevant Jan Seva Kendra or Mamlatdar office. In villages, ask the Gram Panchayat operator about online submission.": {
+    "gu": "ચોક્કસ રૂટ માટે દસ્તાવેજો એકત્રિત કરો અને સંબંધિત જન સેવા કેન્દ્ર અથવા મમલાતદાર ઓફિસનો ઉપયોગ કરો. ગામોમાં, ગ્રામ પંચાયત ઓપરેટરને ઓનલાઇન સબમિશન વિશે પૂછો.",
+    "hi": "विशिष्ट मार्ग के लिए दस्तावेज इकट्ठा करें और संबंधित जनसेवा केंद्र या ममलतदार कार्यालय का उपयोग करें। गांवों में ग्राम पंचायत ऑपरेटर से ऑनलाइन सबमिशन के बारे में पूछें।"
+  },
+  "The Mamlatdar decides the application. The official scheme page describes an appeal to the Provincial Officer within 60 days of rejection.": {
+    "gu": "સત્તાવાર યોજના પૃષ્ઠમાં પ્રાંતીય અધિકારીને અપીલ નકાર્યાના 60 દિવસની અંદર વર્ણવવામાં આવે છે.",
+    "hi": "आधिकारिक योजना पृष्ठ में अस्वीकार के 60 दिनों के भीतर प्रांतीय अधिकारी को अपील का वर्णन किया गया है।"
+  },
+  "PM Scholarship for Wards of State or UT Police Personnel Martyred in Terror or Naxal Attacks": {
+    "gu": "આતંકવાદી અથવા નક્સલ હુમલામાં શહીદ થયેલા રાજ્ય કે યુટી પોલીસ કર્મચારીઓને પ્રધાનમંત્રી શિષ્યવૃત્તિ",
+    "hi": "आतंकवाद या नक्सल हमलों में शहीद हुए राज्य वार्ड या UT पुलिस कर्मियों के लिए पीएम छात्रवृत्ति"
+  },
+  "Central programme, subject to domicile, course, institution or other scheme rules": {
+    "gu": "કેન્દ્રિય કાર્યક્રમ, નિવાસસ્થાન, અભ્યાસક્રમ, સંસ્થા અથવા અન્ય યોજનાના નિયમોને આધિન",
+    "hi": "केंद्रीय कार्यक्रम, निवास स्थान, पाठ्यक्रम, संस्थान या अन्य योजना नियमों के अधीन"
+  },
+  "National Scholarship Portal": {
+    "gu": "રાષ્ટ્રીય શિષ્યવૃત્તિ પોર્ટલ",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल"
+  },
+  "Open the official NSP student application and sign in with the applicable One Time Registration credentials.": {
+    "gu": "સત્તાવાર એનએસપી વિદ્યાર્થી અરજી ખોલો અને લાગુ વન ટાઇમ રજિસ્ટ્રેશન ઓળખપત્રો સાથે સાઇન ઇન કરો.",
+    "hi": "आधिकारिक एनएसपी छात्र आवेदन पत्र खोलें और लागू एक बार पंजीकरण क्रेडेंशियल्स के साथ साइन इन करें।"
+  },
+  "Choose the appropriate scheme and fresh or renewal route, fill the details and submit the requested evidence.": {
+    "gu": "યોગ્ય યોજના અને તાજા અથવા નવીકરણ માર્ગ પસંદ કરો, વિગતો ભરો અને વિનંતી કરેલ પુરાવા રજૂ કરો.",
+    "hi": "उपयुक्त योजना और ताजा या नवीनीकरण मार्ग चुनें, विवरण भरें और अनुरोधित साक्ष्य प्रस्तुत करें।"
+  },
+  "Check the application status for institute verification and any corrections requested.": {
+    "gu": "સંસ્થા ચકાસણી માટે અરજીની સ્થિતિ અને વિનંતી કરેલા કોઈપણ સુધારાઓ તપાસો.",
+    "hi": "संस्थान सत्यापन के लिए आवेदन की स्थिति और किसी भी अनुरोधित सुधारों की जांच करें।"
+  },
+  "AICTE Swanath Scholarship": {
+    "gu": "એઆઈસીટીઇ સ્કોલરશીપ",
+    "hi": "एआईसीटीई स्वानाथ छात्रवृत्ति"
+  },
+  "Orphan, student who lost one or both parents to COVID-19, or ward of an Armed Forces or Central Paramilitary Forces member martyred in action.": {
+    "gu": "અનાથ, કોવિડ-19ને કારણે એક અથવા બંને માતાપિતા ગુમાવનાર વિદ્યાર્થી, અથવા સશસ્ત્ર દળો અથવા કેન્દ્રીય અર્ધસૈનિક દળોના સભ્યની કાર્યવાહીમાં શહીદ થયા.",
+    "hi": "COVID-19 के कारण एक या दोनों माता-पिता को खोने वाले छात्र, अनाथ, या सशस्त्र बलों या केंद्रीय अर्धसैनिक बलों के सदस्य की वार्ड जो कार्रवाई में शहीद हुए।"
+  },
+  "Family income up to INR 800000, qualifying AICTE-approved degree or diploma programme and no overlapping government or AICTE scholarship under the guidelines.": {
+    "gu": "AICTE દ્વારા માન્યતા પ્રાપ્ત ડિગ્રી અથવા ડિપ્લોમા કાર્યક્રમ માટે લાયક 800000 રૂપિયા સુધીની પારિવારિક આવક અને માર્ગદર્શિકા હેઠળ સરકારી અથવા AICTE શિષ્યવૃત્તિ નહીં.",
+    "hi": "आईएनआर 800000 तक की पारिवारिक आय, एआईसीटीई द्वारा अनुमोदित डिग्री या डिप्लोमा कार्यक्रम और दिशानिर्देशों के तहत कोई ओवरलैप सरकारी या एआईसीटीई छात्रवृत्ति नहीं।"
+  },
+  "INR 50000 per year for the eligible course duration.": {
+    "gu": "લાયક અભ્યાસક્રમની મુદત માટે દર વર્ષે ₹50,000.",
+    "hi": "पात्र पाठ्यक्रम की अवधि के लिए प्रति वर्ष ₹50,000।"
+  },
+  "Income certificate and Aadhaar. Route-specific evidence can include death certificates, COVID-related cause-of-death evidence or the appropriate Armed Forces or Paramilitary martyr certificate. See section 10 for the complete route-specific list.": {
+    "gu": "આવક પ્રમાણપત્ર અને આધાર. માર્ગ-વિશિષ્ટ પુરાવામાં મૃત્યુ પ્રમાણપત્રો, કોવિડ સંબંધિત મૃત્યુના કારણનો પુરાવો અથવા યોગ્ય સશસ્ત્ર દળો અથવા અર્ધસૈનિક શહીદનું પ્રમાણપત્ર શામેલ હોઈ શકે છે. સંપૂર્ણ માર્ગ-વિશિષ્ટ સૂચિ માટે વિભાગ 10 જુઓ.",
+    "hi": "आय प्रमाण पत्र और आधार। मार्ग-विशिष्ट साक्ष्य में मृत्यु प्रमाणपत्र, कोविड से संबंधित मौत के कारण का सबूत या उपयुक्त सशस्त्र बलों या अर्धसैनिक शहीद प्रमाण पत्र शामिल हो सकता है। पूर्ण मार्ग-विशिष्ट सूची के लिए धारा 10 देखें।"
+  },
+  "AICTE Pragati Scholarship for Girls": {
+    "gu": "છોકરીઓ માટે એઆઈસીટીઇ પ્રાગાતી શિષ્યવૃત્તિ",
+    "hi": "लड़कियों के लिए AICTE Pragati छात्रवृत्ति"
+  },
+  "Girl student in the first year of a technical degree or diploma, or in the second year through lateral entry, at an AICTE-approved institution.": {
+    "gu": "AICTE દ્વારા માન્યતાપ્રાપ્ત સંસ્થામાં ટેક્નિકલ ડિગ્રી અથવા ડિપ્લોમાના પ્રથમ વર્ષમાં, અથવા બાજુ પ્રવેશ મારફતે બીજા વર્ષે છોકરી વિદ્યાર્થી.",
+    "hi": "एआईसीटीई द्वारा अनुमोदित संस्थान में तकनीकी डिग्री या डिप्लोमा के पहले वर्ष या साइडल एंट्री से दूसरे वर्ष की छात्रा।"
+  },
+  "Family income up to INR 800000. The guidelines limit awards to two girls per family.": {
+    "gu": "પારિવારિક આવક 800000 રૂપિયા સુધીની. માર્ગદર્શિકામાં પરિવાર દીઠ બે છોકરીઓ માટે પુરસ્કારોની મર્યાદા છે.",
+    "hi": "पारिवारिक आय 800000 रुपये तक। दिशानिर्देशों में प्रति परिवार दो लड़कियों के लिए पुरस्कारों की सीमा है।"
+  },
+  "INR 50000 per year for the eligible course duration, up to the route-specific maximum.": {
+    "gu": "લાયક અભ્યાસક્રમની અવધિ માટે દર વર્ષે ₹50,000, રૂટ-વિશિષ્ટ મહત્તમ સુધી.",
+    "hi": "पात्र पाठ्यक्रम की अवधि के लिए प्रति वर्ष ₹50,000, रूट-विशिष्ट अधिकतम तक।"
+  },
+  "Current income certificate issued by a competent state or UT authority. Confirm the additional uploads for the selected NSP route.": {
+    "gu": "સક્ષમ રાજ્ય અથવા કેન્દ્રશાસિત પ્રદેશ સત્તા દ્વારા જારી કરાયેલ વર્તમાન આવક પ્રમાણપત્ર. પસંદ કરેલ એનએસપી રૂટ માટે વધારાના અપલોડની પુષ્ટિ કરો.",
+    "hi": "एक सक्षम राज्य या UT प्राधिकरण द्वारा जारी वर्तमान आय प्रमाण पत्र। चयनित NSP मार्ग के लिए अतिरिक्त अपलोड की पुष्टि करें।"
+  },
+  "AICTE Saksham Scholarship": {
+    "gu": "એઆઈસીટીઇ સકશમ શિષ્યવૃત્તિ",
+    "hi": "एआईसीटीई सकशम छात्रवृत्ति"
+  },
+  "Student with at least 40 percent disability, admitted to first year or second-year lateral entry of a technical degree or diploma at an AICTE-approved institution.": {
+    "gu": "ઓછામાં ઓછા 40 ટકા અપંગતા ધરાવતા વિદ્યાર્થી, જે AICTE દ્વારા મંજૂર સંસ્થામાં તકનીકી ડિગ્રી અથવા ડિપ્લોમાના પ્રથમ વર્ષ અથવા બીજા વર્ષમાં બાજુની પ્રવેશ માટે સ્વીકારવામાં આવે છે.",
+    "hi": "कम से कम 40 प्रतिशत विकलांगता वाले छात्र, जो एआईसीटीई द्वारा अनुमोदित संस्थान में तकनीकी डिग्री या डिप्लोमा के प्रथम वर्ष या दूसरे वर्ष के लिए स्वीकार किए गए हैं।"
+  },
+  "Family income up to INR 800000.": {
+    "gu": "800000 ઈંચ સુધીની પારિવારિક આવક",
+    "hi": "परिवार की आय ₹8,00,000 तक"
+  },
+  "INR 50000 per year for the eligible route and course duration.": {
+    "gu": "અનુકૂળ માર્ગ અને અભ્યાસક્રમની લંબાઈ માટે દર વર્ષે ₹50,000.",
+    "hi": "पात्र मार्ग और पाठ्यक्रम की अवधि के लिए प्रति वर्ष ₹50,000।"
+  },
+  "Current income certificate from the state or UT authority. Have disability proof ready and confirm additional uploads in the selected route.": {
+    "gu": "રાજ્ય અથવા યુટી સત્તા તરફથી વર્તમાન આવક પ્રમાણપત્ર. અપંગતાનો પુરાવો તૈયાર રાખો અને પસંદ કરેલ રૂટમાં વધારાના અપલોડની પુષ્ટિ કરો.",
+    "hi": "राज्य या UT प्राधिकरण से वर्तमान आय प्रमाण पत्र। विकलांगता का प्रमाण तैयार रखें और चयनित मार्ग में अतिरिक्त अपलोड की पुष्टि करें।"
+  },
+  "National Scholarship for Postgraduate Studies": {
+    "gu": "ગ્રેજ્યુએટ અભ્યાસ માટે રાષ્ટ્રીય શિષ્યવૃત્તિ",
+    "hi": "स्नातकोत्तर अध्ययन के लिए राष्ट्रीय छात्रवृत्ति"
+  },
+  "First postgraduate degree programme, regular full-time study at an eligible institution, and under 30 at admission under the linked guidelines.": {
+    "gu": "પ્રથમ પોસ્ટ ગ્રેજ્યુએટ ડિગ્રી પ્રોગ્રામ, યોગ્ય સંસ્થામાં નિયમિત પૂર્ણ-સમયનો અભ્યાસ અને જોડાયેલ માર્ગદર્શિકાઓ હેઠળ પ્રવેશ પર 30 વર્ષથી ઓછી ઉંમરના.",
+    "hi": "प्रथम स्नातकोत्तर डिग्री कार्यक्रम, एक पात्र संस्थान में नियमित पूर्णकालिक अध्ययन और लिंक किए गए दिशानिर्देशों के तहत प्रवेश पर 30 वर्ष से कम आयु।"
+  },
+  "INR 15000 per month for 10 months a year, for up to two years subject to the guidelines.": {
+    "gu": "દર મહિને 15000 ₹10 મહિના એક વર્ષમાં, બે વર્ષ સુધી માર્ગદર્શિકાઓને આધિન.",
+    "hi": "दिशानिर्देशों के अधीन वर्ष में 10 महीनों तक प्रति माह ₹15,000, दो साल तक।"
+  },
+  "The guidelines say the institution checks evidence and may ask for certificates or affidavits. Confirm the institute list for the applicant before using this as a checklist.": {
+    "gu": "માર્ગદર્શિકા મુજબ સંસ્થા પુરાવા તપાસે છે અને પ્રમાણપત્રો કે સોગંદનામા માગી શકે છે. યાદીનો ઉપયોગ કરતાં પહેલાં અરજદારે કયા દસ્તાવેજો આપવા તે સંસ્થા પાસે ખાતરી કરો.",
+    "hi": "दिशा-निर्देशों में कहा गया है कि संस्थान साक्ष्य की जांच करता है और प्रमाण पत्र या शपथपत्र मांग सकता है।"
+  },
+  "Post-Matric Education Assistance for Wards of Beedi, Cine and Specified Mine Workers": {
+    "gu": "બીડી, સિને અને વિશિષ્ટ ખાણકામ કામદારો માટે પોસ્ટ-મેટ્રિક શિક્ષણ સહાય",
+    "hi": "बीडी, सिने और विशिष्ट खनन श्रमिकों के वार्डों के लिए पोस्ट-मैट्रिक शिक्षा सहायता"
+  },
+  "Student in eligible Class 11–12, vocational, diploma or higher-education programme. A parent must have worked at least six months in a listed Beedi, Cine or mine worker category.": {
+    "gu": "ક્લાસ 11 – 12, વ્યવસાયિક, ડિપ્લોમા અથવા ઉચ્ચ શિક્ષણ કાર્યક્રમમાં પાત્ર વિદ્યાર્થી. માતાપિતાએ ઓછામાં ઓછા છ મહિના માટે સૂચિબદ્ધ બીડી, સિને અથવા ખાણકામ કામદારોની શ્રેણીમાં કામ કર્યું હોવું આવશ્યક છે.",
+    "hi": "पात्र कक्षा 11 – 12, व्यावसायिक, डिप्लोमा या उच्च शिक्षा के कार्यक्रम में छात्र। माता-पिता को एक सूचीबद्ध बीईडी, सिने या खदान कार्यकर्ता श्रेणी में कम से कम छह महीने काम करना चाहिए।"
+  },
+  "Check worker-type income and education conditions in the official FAQ.": {
+    "gu": "સત્તાવાર FAQ માં કામદાર પ્રકાર આવક અને શિક્ષણ શરતો તપાસો.",
+    "hi": "आधिकारिक FAQ में श्रमिक प्रकार की आय और शिक्षा की स्थिति देखें।"
+  },
+  "INR 3000 for Class 11–12, INR 6000 for listed vocational, diploma and degree routes, and INR 25000 for listed professional courses under the published schedule.": {
+    "gu": "વર્ગ 11 – 12 માટે ₹3,000, સૂચિબદ્ધ વ્યાવસાયિક, ડિપ્લોમા અને ડિગ્રી માર્ગો માટે ₹6,000 અને પ્રકાશિત શેડ્યૂલ હેઠળ સૂચિબદ્ધ વ્યવસાયિક અભ્યાસક્રમો માટે ₹25,000.",
+    "hi": "कक्षा 11 – 12 के लिए ₹3,000, सूचीबद्ध व्यावसायिक, डिप्लोमा और डिग्री मार्गों के लिए ₹6,000 तथा प्रकाशित अनुसूची में सूचीबद्ध पेशेवर पाठ्यक्रमों के लिए ₹25,000।"
+  },
+  "Worker identity card or mine-worker Form B register information": {
+    "gu": "કામદારની ઓળખ કાર્ડ અથવા ખાણકામ કરનાર ફોર્મ બી નોંધણી માહિતી",
+    "hi": "श्रमिक पहचान पत्र या खनन कार्यकर्ताओं के पंजीकरण की जानकारी फॉर्म बी"
+  },
+  "Income certificate from the revenue authority": {
+    "gu": "આવકવેરા સત્તા તરફથી આવક પ્રમાણપત્ર",
+    "hi": "राजस्व प्राधिकरण से आय प्रमाण पत्र"
+  },
+  "Pre-Matric Education Assistance for Wards of Beedi, Cine and Specified Mine Workers": {
+    "gu": "બીડી, સિને અને વિશિષ્ટ ખાણકામ કામદારો માટે પૂર્વ-મેટ્રિક શિક્ષણ સહાય",
+    "hi": "बीडी, सिने और विशिष्ट खदान श्रमिकों के वार्डों के लिए प्री-मैट्रिक शिक्षा सहायता"
+  },
+  "Student in eligible school classes through Class 10. A parent must have worked at least six months in a listed Beedi, Cine or mine worker category.": {
+    "gu": "ક્લાસ 10 સુધીના લાયક શાળા વર્ગોમાં વિદ્યાર્થી. માતાપિતાએ ઓછામાં ઓછા છ મહિના માટે સૂચિબદ્ધ બીડી, સિને અથવા ખાણકામ કામદારોની શ્રેણીમાં કામ કર્યું હોવું આવશ્યક છે.",
+    "hi": "कक्षा 10 तक के पात्र विद्यालय वर्गों में छात्र को माता-पिता की सूचीबद्ध बीईडी, सिने या खदान श्रमिक श्रेणी में कम से कम छह महीने काम करना चाहिए।"
+  },
+  "INR 1000 to INR 2000 per year depending on the class under the published schedule.": {
+    "gu": "પ્રકાશિત શેડ્યૂલ અંતર્ગત વર્ગ પર આધાર રાખીને દર વર્ષે 1000 થી ₹2,000 સુધી.",
+    "hi": "प्रकाशित अनुसूची के अंतर्गत वर्ग के आधार पर प्रति वर्ष 1000 से ₹2,000 तक।"
+  },
+  "PM YASASVI Top Class School Education": {
+    "gu": "વડાપ્રધાન યાસાવિ ટોપ ક્લાસ સ્કૂલ એજ્યુકેશન",
+    "hi": "प्रधानमंत्री यशस्वी उच्च श्रेणी की शिक्षा"
+  },
+  "OBC, EBC or DNT student in a qualifying class of a notified school. The linked instructions specify household income below INR 250000.": {
+    "gu": "ઓબીસી, ઇબીસી અથવા ડીએનટી વિદ્યાર્થી નોટિફાઇડ સ્કૂલના ક્વોલિફિકેશન વર્ગમાં. લિંક કરેલી સૂચનાઓમાં ઘરની આવક ₹2,50,000 કરતા ઓછી છે.",
+    "hi": "एक अधिसूचित विद्यालय के पात्रता वर्ग में ओबीसी, ईबीसी या डीएनटी छात्र। लिंक्ड निर्देशों में आईएनआर 250000 से कम घरेलू आय को निर्दिष्ट किया गया है।"
+  },
+  "Support for eligible school-related expenses, subject to the applicable class and ceiling.": {
+    "gu": "ક્લાસ અને મહત્તમ મર્યાદાને ધ્યાનમાં રાખીને શાળા સાથે સંકળાયેલા પાત્ર ખર્ચ માટે સહાય.",
+    "hi": "पात्र विद्यालय संबंधी व्यय के लिए सहायता, लागू वर्ग और सीमा के अधीन।"
+  },
+  "PM YASASVI Top Class College Education": {
+    "gu": "પીએમ યાસાવિ ટોપ ક્લાસ કોલેજ એજ્યુકેશન",
+    "hi": "प्रधानमंत्री यशस्वी उच्च स्तरीय कॉलेज शिक्षा"
+  },
+  "Eligible OBC, EBC or DNT student in a notified institution and course, subject to the allocated slots and annual family income ceiling of INR 250000.": {
+    "gu": "નોટિફાઇડ સંસ્થા અને અભ્યાસક્રમમાં ઓબીસી, ઇબીસી અથવા ડીએનટીના લાયક વિદ્યાર્થી, ફાળવેલ સ્લોટ્સ અને વાર્ષિક પારિવારિક આવકની ટોચમર્યાદા ₹2,50,000 ની શરતે.",
+    "hi": "एक अधिसूचित संस्थान और पाठ्यक्रम में पात्र ओबीसी, ईबीसी या डीएनटी छात्र, आवंटित स्लॉट और वार्षिक पारिवारिक आय की सीमा ₹2,50,000 के अधीन।"
+  },
+  "Tuition and eligible non-refundable charges, living support, book support, and one-time computer assistance within scheme limits.": {
+    "gu": "યોજનાની મર્યાદામાં ટ્યુશન અને લાયક બિન-રિફંડપાત્ર ફી, વસવાટ કરો છો સહાય, બુક સપોર્ટ અને એક વખતના કોમ્પ્યુટર સહાય.",
+    "hi": "योजना की सीमाओं के भीतर छात्रवृत्ति और पात्र गैर-वापसी योग्य शुल्क, जीवन समर्थन, पुस्तक सहायता और एक बार का कंप्यूटर सहायता।"
+  },
+  "Competent-authority income certificate": {
+    "gu": "સક્ષમ સત્તાના આવક પ્રમાણપત્ર",
+    "hi": "सक्षम प्राधिकारी का आय प्रमाण पत्र"
+  },
+  "Applicable caste or category certificate": {
+    "gu": "લાગુ જાતિ અથવા કેટેગરી પ્રમાણપત્ર",
+    "hi": "लागू जाति या श्रेणी प्रमाण पत्र"
+  },
+  "ICAR National Talent Scholarship": {
+    "gu": "આઇસીએઆર રાષ્ટ્રીય પ્રતિભા શિષ્યવૃત્તિ",
+    "hi": "आईसीएआर राष्ट्रीय प्रतिभा छात्रवृत्ति"
+  },
+  "Admission through the applicable ICAR route to an eligible agricultural university outside the student’s state of domicile. Continuous award depends on the academic and conduct requirements.": {
+    "gu": "વિદ્યાર્થીની નિવાસસ્થાનના રાજ્યની બહાર પાત્ર કૃષિ યુનિવર્સિટીમાં લાગુ આઇસીએઆર રૂટ દ્વારા પ્રવેશ. ચાલુ એવોર્ડ શૈક્ષણિક અને વર્તણૂક આવશ્યકતાઓ પર આધારિત છે.",
+    "hi": "छात्र के निवास स्थान से बाहर एक पात्र कृषि विश्वविद्यालय में लागू आईसीएआर मार्ग के माध्यम से प्रवेश। निरंतर पुरस्कार अकादमिक और आचरण आवश्यकताओं पर निर्भर करता है।"
+  },
+  "The specification linked by NSP lists INR 2000 per month for undergraduate and INR 3000 for postgraduate routes. Confirm the rate in the relevant current ICAR admission notice.": {
+    "gu": "એનએસપી દ્વારા જોડાયેલ સ્પષ્ટીકરણમાં અંડરગ્રેજ્યુએટ રૂટ્સ માટે દર મહિને 2000 અને અનુસ્નાતક માર્ગો માટે 3000 રૂપિયાની સૂચિ છે.",
+    "hi": "एनएसपी द्वारा लिंक किए गए विनिर्देश में स्नातक के लिए प्रति माह 2000 रुपये और स्नातकोत्तर मार्गों के लिए 3000 रुपये सूचीबद्ध हैं। संबंधित वर्तमान आईसीएआर प्रवेश सूचना में दर की पुष्टि करें।"
+  },
+  "ICAR Postgraduate Scholarship": {
+    "gu": "આઇસીએઆર પોસ્ટ ગ્રેજ્યુએટ શિષ્યવૃત્તિ",
+    "hi": "आईसीएआर स्नातकोत्तर छात्रवृत्ति"
+  },
+  "ICAR Junior and Senior Research Fellowship": {
+    "gu": "આઇસીએઆર જુનિયર અને વરિષ્ઠ સંશોધન શિષ્યવૃત્તિ",
+    "hi": "ICAR जूनियर और सीनियर रिसर्च फेलोशिप"
+  },
+  "Top Class Education Scholarship for SC Students": {
+    "gu": "એસસી વિદ્યાર્થીઓ માટે ટોપ ક્લાસ એજ્યુકેશન શિષ્યવૃત્તિ",
+    "hi": "एससी छात्रों के लिए शीर्ष श्रेणी शिक्षा छात्रवृत्ति"
+  },
+  "SC student admitted to a full-time course in a notified institution and allocated a slot. Total annual family income up to INR 800000 under the linked guidance.": {
+    "gu": "એસસી વિદ્યાર્થીએ નોટિફાઇડ સંસ્થામાં સંપૂર્ણ સમયના અભ્યાસક્રમમાં પ્રવેશ મેળવ્યો અને સ્લોટ ફાળવ્યો. લિંક કરેલી માર્ગદર્શિકા હેઠળ કુલ વાર્ષિક પારિવારિક આવક 800000 રૂપિયા સુધીની છે.",
+    "hi": "एससी छात्र ने अधिसूचित संस्थान में पूर्णकालिक पाठ्यक्रम में प्रवेश लिया और एक स्लॉट आवंटित किया। लिंक किए गए मार्गदर्शन के तहत कुल वार्षिक पारिवारिक आय 800000 रुपये तक है।"
+  },
+  "Covered fees within applicable ceilings, and academic allowance as defined in the guideline.": {
+    "gu": "લાગુ થતી મર્યાદાની અંદર આવરી લેવામાં આવતી ફી અને માર્ગદર્શિકામાં વ્યાખ્યાયિત શૈક્ષણિક ભથ્થું.",
+    "hi": "लागू सीमाओं के भीतर कवर किए गए शुल्क और दिशानिर्देश में परिभाषित शैक्षणिक भत्ता।"
+  },
+  "Applicable caste certificate": {
+    "gu": "લાગુ જાતિ પ્રમાણપત્ર",
+    "hi": "लागू जाति प्रमाण पत्र"
+  },
+  "Income certificate": {
+    "gu": "આવક પ્રમાણપત્ર",
+    "hi": "आय प्रमाण पत्र"
+  },
+  "Bank account information": {
+    "gu": "બેંક ખાતાની માહિતી",
+    "hi": "बैंक खाते की जानकारी"
+  },
+  "Admission rank and proof of admission or other institution evidence as requested": {
+    "gu": "પ્રવેશ ક્રમ અને પ્રવેશના પુરાવા અથવા અન્ય સંસ્થા પુરાવા વિનંતી મુજબ",
+    "hi": "प्रवेश रैंक और प्रवेश का प्रमाण या अन्य संस्थान प्रमाण अनुरोध के अनुसार"
+  },
+  "Free Coaching for SC, OBC and PM CARES for Children Beneficiaries": {
+    "gu": "બાળકો માટે એસસી, ઓબીસી અને પીએમ કેર માટે મફત કોચિંગ",
+    "hi": "बाल लाभार्थियों के लिए एससी, ओबीसी और पीएम केयर्स का निःशुल्क कोचिंग"
+  },
+  "Top Class Education Scholarship for Students with Disabilities": {
+    "gu": "અપંગ વિદ્યાર્થીઓ માટે ટોચના વર્ગ શિક્ષણ શિષ્યવૃત્તિ",
+    "hi": "विकलांग छात्रों के लिए शीर्ष श्रेणी शिक्षा छात्रवृत्ति"
+  },
+  "Graduate or postgraduate degree or diploma at a DEPwD-notified institution. Indian students with at least 40 percent disability and parental income up to INR 800000.": {
+    "gu": "DEPwD દ્વારા સૂચિત સંસ્થામાંથી ગ્રેજ્યુએટ અથવા પોસ્ટગ્રેજ્યુએટ ડિગ્રી અથવા ડિપ્લોમા. ઓછામાં ઓછા 40 ટકા અપંગતા ધરાવતા ભારતીય વિદ્યાર્થીઓ અને માતાપિતાની આવક ₹8,00,000 સુધી",
+    "hi": "डीईपीडब्ल्यूडी द्वारा अधिसूचित किसी संस्थान में स्नातक या स्नातकोत्तर की डिग्री या डिप्लोमा। भारतीय छात्र जिनके पास कम से कम 40 प्रतिशत विकलांगता है और माता-पिता की आय 800000 रुपये तक है।"
+  },
+  "The route requires a valid disability certificate, Aadhaar-based authentication and UDID or enrolment. Check the prohibition on overlapping scholarships.": {
+    "gu": "આ માર્ગ માટે માન્ય અપંગતા પ્રમાણપત્ર, આધાર આધારિત પ્રમાણીકરણ અને યુડીઆઈડી અથવા નોંધણીની જરૂર છે.",
+    "hi": "इस मार्ग के लिए एक वैध विकलांगता प्रमाण पत्र, आधार आधारित प्रमाणीकरण और यूडीआईडी या नामांकन की आवश्यकता होती है। ओवरलैपिंग छात्रवृत्ति पर प्रतिबंध की जांच करें।"
+  },
+  "Eligible fees, maintenance, special and book allowances and conditional device support, under guideline ceilings.": {
+    "gu": "લાયક ફી, જાળવણી, વિશેષ અને બુક કવચ અને શરતી ઉપકરણ આધાર, માર્ગદર્શિકા મર્યાદાઓ હેઠળ.",
+    "hi": "दिशानिर्देशों की सीमाओं के तहत पात्र शुल्क, रखरखाव, विशेष और बुक भत्ते और सशर्त उपकरण सहायता।"
+  },
+  "Photograph": {
+    "gu": "ફોટોગ્રાફ",
+    "hi": "तस्वीर"
+  },
+  "Age proof": {
+    "gu": "ઉંમર સાબિતી",
+    "hi": "आयु प्रमाण"
+  },
+  "Competent authority disability certificate and UDID or enrolment": {
+    "gu": "સક્ષમ સત્તાના અપંગતા પ્રમાણપત્ર અને UDID અથવા નોંધણી",
+    "hi": "सक्षम प्राधिकारी विकलांगता प्रमाण पत्र और UDID या नामांकन"
+  },
+  "Fee receipt if applicable": {
+    "gu": "ફીની રસીદ જો લાગુ હોય",
+    "hi": "शुल्क प्राप्ति यदि लागू हो"
+  },
+  "Last academic qualification proof": {
+    "gu": "છેલ્લી શૈક્ષણિક લાયકાત સાબિતી",
+    "hi": "अंतिम शैक्षणिक योग्यता प्रमाण"
+  },
+  "Pre-Matric Scholarship for Students with Disabilities": {
+    "gu": "અપંગ વિદ્યાર્થીઓ માટે પૂર્વ-મેટ્રિક શિષ્યવૃત્તિ",
+    "hi": "विकलांग छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति"
+  },
+  "Class 9 or 10. Indian students with at least 40 percent disability and parental income up to INR 250000.": {
+    "gu": "ધોરણ 9 અથવા 10માં અભ્યાસ કરતા ભારતીય વિદ્યાર્થીઓ માટે. ઓછામાં ઓછી 40 ટકા દિવ્યાંગતા અને માતા-પિતાની આવક ₹2,50,000 સુધી હોવી જોઈએ.",
+    "hi": "कक्षा 9 या 10 भारतीय छात्र जिनके पास कम से कम 40 प्रतिशत विकलांगता है और माता-पिता की आय 250000 रुपये तक है।"
+  },
+  "Maintenance, book and disability allowances at the route-specific rates.": {
+    "gu": "રૂટ-વિશિષ્ટ દરો પર જાળવણી, બુકિંગ અને અપંગતા ભથ્થું.",
+    "hi": "रूट-विशिष्ट दरों पर रखरखाव, बुक और विकलांगता भत्ते।"
+  },
+  "Post-Matric Scholarship for Students with Disabilities": {
+    "gu": "અપંગ વિદ્યાર્થીઓ માટે પોસ્ટ-મેટ્રિક શિષ્યવૃત્તિ",
+    "hi": "विकलांग छात्रों के लिए पोस्ट मैट्रिक छात्रवृत्ति"
+  },
+  "Eligible higher-secondary, post-matric diploma, degree or postgraduate programme. Indian students with at least 40 percent disability and parental income up to INR 250000.": {
+    "gu": "લાયક ઉચ્ચ માધ્યમિક, પોસ્ટ-મેટ્રિક ડિપ્લોમા, ડિગ્રી અથવા ગ્રેજ્યુએટ પ્રોગ્રામ. ઓછામાં ઓછા 40 ટકા અપંગતા ધરાવતા ભારતીય વિદ્યાર્થીઓ અને માતાપિતાની આવક ₹2,50,000 સુધી",
+    "hi": "पात्र उच्च माध्यमिक, पोस्ट-मैट्रिक डिप्लोमा, डिग्री या स्नातकोत्तर कार्यक्रम। कम से कम 40 प्रतिशत विकलांगता वाले भारतीय छात्र और माता-पिता की आय 250000 रुपये तक"
+  },
+  "Eligible fees, maintenance and disability allowances subject to course-group rates and ceilings.": {
+    "gu": "લાયક ફી, જાળવણી અને અપંગતા ભથ્થાં કોર્સ-જૂથના દર અને મર્યાદાઓને આધિન છે.",
+    "hi": "पात्र शुल्क, रखरखाव और विकलांगता भत्ते पाठ्यक्रम समूह दरों और सीमाओं के अधीन।"
+  },
+  "National Means-cum-Merit Scholarship": {
+    "gu": "રાષ્ટ્રીય માધ્યમ-કમ-મેરિટ શિષ્યવૃત્તિ",
+    "hi": "राष्ट्रीय अर्थ-कम-मेरिट छात्रवृत्ति"
+  },
+  "Low-income Class 8 students selected in the state exam for a scholarship from Class 9, subject to marks and school rules.": {
+    "gu": "રાજ્યની પરીક્ષામાં નીચા આવકવાળું ધોરણ 8 ના વિદ્યાર્થીઓને 9 માંથી શિષ્યવૃત્તિ માટે પસંદ કરવામાં આવ્યા હતા, જે માર્ક્સ અને શાળાના નિયમોને આધિન છે.",
+    "hi": "कम आय वाले कक्षा 8 के छात्र राज्य परीक्षा में 9वीं कक्षा से छात्रवृत्ति के लिए चुने गए, जो अंक और स्कूल नियमों के अधीन हैं।"
+  },
+  "Parental income up to INR 350000. Renewal has separate progression requirements.": {
+    "gu": "માતાપિતાની આવક ₹3,50,000 સુધી. નવીકરણ માટે અલગ-અલગ પ્રગતિ આવશ્યકતાઓ છે.",
+    "hi": "माता-पिता की आय ₹3,50,000 तक। नवीनीकरण के लिए अलग-अलग प्रगति आवश्यकताएं हैं।"
+  },
+  "INR 12000 per year, subject to selection and renewal.": {
+    "gu": "₹12,000 પ્રતિ વર્ષ, પસંદગી અને નવીકરણને આધિન.",
+    "hi": "₹12,000 प्रति वर्ष, चयन और नवीनीकरण के अधीन।"
+  },
+  "PM-USP Central Sector Scholarship for College and University Students": {
+    "gu": "કોલેજ અને યુનિવર્સિટીના વિદ્યાર્થીઓ માટે પીએમ-યુએસપી સેન્ટ્રલ સેક્ટર શિષ્યવૃત્તિ",
+    "hi": "प्रधानमंत्री-यूएसपी केंद्रीय क्षेत्र की छात्रवृत्ति कॉलेज और विश्वविद्यालय के छात्रों के लिए"
+  },
+  "Fresh regular first-year degree applicant above the 80th percentile for the relevant Class 12 board and stream.": {
+    "gu": "ડિગ્રીના પ્રથમ વર્ષમાં નિયમિત અભ્યાસ માટે નવી અરજી હોય અને સંબંધિત ધોરણ 12 બોર્ડ તથા પ્રવાહમાં 80મા પર્સન્ટાઇલથી વધુ હોય.",
+    "hi": "नियमित डिग्री के पहले वर्ष के नए आवेदक का संबंधित कक्षा 12 बोर्ड और संकाय में पर्सेंटाइल 80 से ऊपर होना चाहिए।"
+  },
+  "Family income up to INR 450000. No other scholarship or fee reimbursement, and the fresh route excludes diploma students and students with a gap after Class 12.": {
+    "gu": "પરિવારની આવક ₹4,50,000 સુધી હોવી જોઈએ. બીજી શિષ્યવૃત્તિ કે ફી પરત મળતી ન હોવી જોઈએ. નવી અરજી માટે ડિપ્લોમા અને ધોરણ 12 પછી અભ્યાસમાં વિરામ ધરાવતા વિદ્યાર્થીઓ બાકાત છે.",
+    "hi": "परिवार की आय ₹4,50,000 तक होनी चाहिए। दूसरी छात्रवृत्ति या फीस की वापसी का लाभ नहीं मिल रहा होना चाहिए। नए आवेदन में डिप्लोमा विद्यार्थी और कक्षा 12 के बाद पढ़ाई में अंतर वाले विद्यार्थी शामिल नहीं हैं।"
+  },
+  "INR 12000 annually for the first three undergraduate years. INR 20000 in eligible later years under the course and renewal rules.": {
+    "gu": "સ્નાતક અભ્યાસના પ્રથમ ત્રણ વર્ષમાં દર વર્ષે ₹12,000. અભ્યાસક્રમ અને નવીનીકરણના નિયમો મુજબ પછીનાં પાત્ર વર્ષોમાં ₹20,000.",
+    "hi": "स्नातक के पहले तीन वर्षों में हर साल ₹12,000। पाठ्यक्रम और नवीनीकरण के नियमों के अनुसार बाद के पात्र वर्षों में ₹20,000।"
+  },
+  "Family income certificate": {
+    "gu": "પારિવારિક આવક પ્રમાણપત્ર",
+    "hi": "पारिवारिक आय प्रमाण पत्र"
+  },
+  "Caste certificate if applicable": {
+    "gu": "જો લાગુ હોય તો જાતિ પ્રમાણપત્ર",
+    "hi": "जाति प्रमाण पत्र यदि लागू हो"
+  },
+  "Disability certificate if applicable": {
+    "gu": "જો લાગુ હોય તો અપંગતા પ્રમાણપત્ર",
+    "hi": "यदि लागू हो तो विकलांगता प्रमाण पत्र"
+  },
+  "National Scholarship for Higher Education of ST Students": {
+    "gu": "એસટી વિદ્યાર્થીઓના ઉચ્ચ શિક્ષણ માટે રાષ્ટ્રીય શિષ્યવૃત્તિ",
+    "hi": "एसटी छात्रों की उच्च शिक्षा के लिए राष्ट्रीय छात्रवृत्ति"
+  },
+  "Eligible ST student in a qualifying course at a notified institute. The current-linked guidelines specify total family income up to INR 600000 a year, with route-specific exceptions.": {
+    "gu": "નોટિફાઇડ ઇન્સ્ટિટ્યૂટમાં ક્વોલિફાયિંગ કોર્સમાં લાયક ST વિદ્યાર્થી. વર્તમાન લિંક કરેલી માર્ગદર્શિકાઓ રૂટ-વિશિષ્ટ અપવાદો સાથે વાર્ષિક કુલ પારિવારિક આવક ₹6,00,000 સુધીની સ્પષ્ટ કરે છે.",
+    "hi": "अधिसूचित संस्थान में एक योग्य पाठ्यक्रम में पात्र एसटी छात्र। वर्तमान लिंक किए गए दिशानिर्देश रूट-विशिष्ट अपवादों के साथ प्रति वर्ष कुल पारिवारिक आय 600000 रुपये तक निर्दिष्ट करते हैं।"
+  },
+  "Fees, stipend, books and equipment support within guideline ceilings.": {
+    "gu": "ફી, શિષ્યવૃત્તિ, પુસ્તકો અને સાધનસામગ્રીનો ટેકો માર્ગદર્શિકા મર્યાદાની અંદર છે.",
+    "hi": "शुल्क, छात्रवृत्ति, किताबें और उपकरण सहायता दिशानिर्देशों की सीमाओं के भीतर है।"
+  },
+  "ST or PVTG certificate as applicable": {
+    "gu": "અનુરૂપ ST અથવા PVTG પ્રમાણપત્ર",
+    "hi": "एसटी या पीवीटीजी प्रमाण पत्र, यदि लागू हो"
+  },
+  "Competent-authority income certificate for fresh applicants": {
+    "gu": "તાજા અરજદારો માટે સક્ષમ સત્તાનું આવક પ્રમાણપત્ર",
+    "hi": "ताजा आवेदकों के लिए सक्षम प्राधिकारी का आय प्रमाण पत्र"
+  },
+  "See section 3.3 for the full fresh and renewal upload lists.": {
+    "gu": "તાજા અને નવીકરણ અપલોડની સંપૂર્ણ યાદી માટે વિભાગ 3.3 જુઓ.",
+    "hi": "ताजा और नवीनीकृत अपलोड सूची के लिए धारा 3.3 देखें।"
+  },
+  "PM Scholarship for Wards and Widows of RPF and RPSF Personnel": {
+    "gu": "આરપીએફ અને આરપીએસએફના કર્મચારીઓ માટે વડાપ્રધાન શિષ્યવૃત્તિ",
+    "hi": "आरपीएफ और आरपीएसएफ कर्मियों के वार्ड और विधवाओं के लिए प्रधानमंत्री छात्रवृत्ति"
+  },
+  "PM Vidyalaxmi": {
+    "gu": "પ્રધાનમંત્રી વિદ્યાલક્ષ્મી",
+    "hi": "प्रधानमंत्री विद्यालक्ष्मी"
+  },
+  "Central programme": {
+    "gu": "કેન્દ્રીય કાર્યક્રમ",
+    "hi": "केंद्रीय कार्यक्रम"
+  },
+  "Official portal and participating lender": {
+    "gu": "સત્તાવાર પોર્ટલ અને સહભાગી ધિરાણકર્તા",
+    "hi": "आधिकारिक पोर्टल और भाग लेने वाला ऋणदाता"
+  },
+  "Merit-based admission to a listed quality higher education institution. Annual family income up to INR 800000 is a separate condition for the 3 percent interest benefit.": {
+    "gu": "યાદીમાં આપેલી માન્ય ઉચ્ચ શિક્ષણ સંસ્થામાં ગુણના આધારે પ્રવેશ મળેલો હોવો જોઈએ. 3 ટકા વ્યાજ સહાય માટે પરિવારની વાર્ષિક આવક ₹8,00,000 સુધી હોવાની અલગ શરત છે.",
+    "hi": "एक सूचीबद्ध गुणवत्तापूर्ण उच्च शिक्षा संस्थान में योग्यता-आधारित प्रवेश। वार्षिक पारिवारिक आय 800000 रुपये तक 3 प्रतिशत ब्याज लाभ के लिए एक अलग शर्त है।"
+  },
+  "Collateral- and guarantor-free education loan under programme conditions. Eligible students may receive 3 percent interest support on loans up to INR 1000000.": {
+    "gu": "કોલેટરલ અને ગેરંટી મુક્ત શિક્ષણ લોન કાર્યક્રમ શરતો હેઠળ. પાત્ર વિદ્યાર્થીઓને ₹10,00,000 સુધીના લોન્સ પર 3 ટકા વ્યાજ સહાય મળી શકે છે.",
+    "hi": "कार्यक्रम की शर्तों के तहत गारंटी और गारंटर मुक्त शिक्षा ऋण। पात्र छात्रों को ₹10,00,000 तक के ऋण पर 3 प्रतिशत ब्याज सहायता प्राप्त हो सकती है।"
+  },
+  "Student identity and address proof": {
+    "gu": "વિદ્યાર્થીની ઓળખ અને સરનામાંનો પુરાવો",
+    "hi": "छात्र पहचान और पते का प्रमाण"
+  },
+  "Qualifying marksheets": {
+    "gu": "ક્વોલિફાઇંગ માર્કશીટ્સ",
+    "hi": "पात्रता मार्कशीट"
+  },
+  "Entrance result where applicable": {
+    "gu": "પ્રવેશ પરિણામ, જ્યાં લાગુ હોય",
+    "hi": "यदि लागू हो तो प्रवेश परिणाम"
+  },
+  "Admission offer and fee structure": {
+    "gu": "પ્રવેશની ઓફર અને ફીનું માળખું",
+    "hi": "प्रवेश की पेशकश और शुल्क संरचना"
+  },
+  "Competent-authority income proof for the interest benefit": {
+    "gu": "વ્યાજ લાભ માટે સક્ષમ સત્તાના આવકનો પુરાવો",
+    "hi": "ब्याज लाभ के लिए सक्षम प्राधिकरण का आय प्रमाण"
+  },
+  "Check the institution and course against the current list.": {
+    "gu": "વર્તમાન યાદીની સરખામણીમાં સંસ્થા અને કોર્સ તપાસો.",
+    "hi": "वर्तमान सूची के साथ संस्थान और पाठ्यक्रम की जाँच करें।"
+  },
+  "Register on PM Vidyalaxmi, submit the loan application and documents, and follow the lender verification process.": {
+    "gu": "પ્રધાનમંત્રી વિદ્યાલક્ષ્મી પર નોંધણી કરાવો, લોન અરજી અને દસ્તાવેજો સબમિટ કરો અને ધિરાણકર્તાની ચકાસણી પ્રક્રિયાને અનુસરો.",
+    "hi": "प्रधानमंत्री विद्यालक्ष्मी पर पंजीकरण करें, ऋण आवेदन और दस्तावेज जमा करें और उधारकर्ता सत्यापन प्रक्रिया का पालन करें।"
+  },
+  "Check eligibility and instructions for claiming the interest benefit separately.": {
+    "gu": "વ્યાજ લાભ મેળવવા માટે પાત્રતા અને સૂચનાઓ અલગથી તપાસો.",
+    "hi": "ब्याज लाभ का दावा करने के लिए पात्रता और निर्देश अलग से जांचें।"
+  },
+  "Parixitlal Majmudar Pre-SSC Scholarship for SC Students": {
+    "gu": "એસસીના વિદ્યાર્થીઓ માટે પરિસિતલાલ માયમદુર પ્રી-એસએસસી શિષ્યવૃત્તિ",
+    "hi": "एससी के छात्रों के लिए परिक्षितिलाल माजमुदर प्री-एसएससी छात्रवृत्ति"
+  },
+  "Gujarat or Gujarat-administered": {
+    "gu": "ગુજરાત અથવા ગુજરાત દ્વારા સંચાલિત",
+    "hi": "गुजरात या गुजरात द्वारा प्रशासित"
+  },
+  "School, college or education department route": {
+    "gu": "શાળા, કોલેજ અથવા શિક્ષણ વિભાગની માર્ગ",
+    "hi": "स्कूल, कॉलेज या शिक्षा विभाग का मार्ग"
+  },
+  "SC pupil in Standards 1–8 as listed on the department page. It lists no income ceiling for this route.": {
+    "gu": "એસસી વિદ્યાર્થી ધોરણ 1 – 8 માં વિભાગના પૃષ્ઠ પર સૂચિબદ્ધ છે. આ રૂટ માટે કોઈ આવકની ટોચમર્યાદા નથી.",
+    "hi": "एससी छात्र मानक 1 – 8 में विभाग के पृष्ठ पर सूचीबद्ध है। इसमें इस मार्ग के लिए कोई आय सीमा नहीं दी गई है।"
+  },
+  "INR 750 annually in Standards 1–5. In Standards 6–8, the page lists INR 750 for boys and INR 1000 for girls.": {
+    "gu": "ધોરણ 1 – 5 માં દર વર્ષે ₹750 છે. ધોરણ 6 – 8 માં, પૃષ્ઠમાં છોકરાઓ માટે ₹750 અને છોકરીઓ માટે ₹1,000 સૂચિબદ્ધ છે.",
+    "hi": "मानकों 1 – 5 में प्रति वर्ष ₹750। मानकों 6 – 8 में, पृष्ठ में लड़कों के लिए ₹750 और लड़कियों के लिए ₹1,000 सूचीबद्ध हैं।"
+  },
+  "Have the school principal process the proposal on Digital Gujarat. Ask the school for the current family-ID and evidence requirements.": {
+    "gu": "શાળાના પ્રમુખને ડિજિટલ ગુજરાત પરનો દરખાસ્તની પ્રક્રિયા કરવા દો. વર્તમાન કુટુંબ ઓળખ અને પુરાવા જરૂરિયાતો માટે શાળાને પૂછો.",
+    "hi": "स्कूल के प्रिंसिपल को डिजिटल गुजरात पर प्रस्ताव की प्रक्रिया करने दें। स्कूल से वर्तमान परिवार आईडी और प्रमाण आवश्यकताओं के लिए पूछें।"
+  },
+  "Sarasvati Sadhana free bicycle for SC girls": {
+    "gu": "સરસ્વતી સાધના SC છોકરીઓ માટે મફત બાઇક",
+    "hi": "सरस्वती साधना SC लड़कियों के लिए निःशुल्क साइकिल"
+  },
+  "SC girl studying in Standard 9. The department lists an annual family income ceiling of INR 600000 in both rural and urban areas.": {
+    "gu": "સ્ટાન્ડર્ડ 9 માં અભ્યાસ કરતી એસસી છોકરી. વિભાગે ગ્રામીણ અને શહેરી બંને વિસ્તારોમાં વાર્ષિક કુટુંબ આવકની ટોચમર્યાદા 600000 રૂપિયાની સૂચિબદ્ધ કરી છે.",
+    "hi": "मानक 9 में अध्ययन करने वाली एससी लड़की। विभाग ग्रामीण और शहरी दोनों क्षेत्रों में वार्षिक पारिवारिक आय की सीमा 600000 रुपये सूचीबद्ध करता है।"
+  },
+  "One bicycle under the scheme.": {
+    "gu": "યોજના હેઠળ એક બાઇક.",
+    "hi": "योजना के तहत एक साइकिल।"
+  },
+  "Ask the school principal to process the school submission on Digital Gujarat.": {
+    "gu": "શાળાના પ્રમુખને ડિજિટલ ગુજરાત પર શાળાની રજૂઆતની પ્રક્રિયા કરવા કહો.",
+    "hi": "स्कूल के प्रिंसिपल से डिजिटल गुजरात पर स्कूल की सबमिशन को प्रोसेस करने के लिए कहें।"
+  },
+  "BCK-12 Instrumental Assistance for SC Medical, Engineering and Diploma Students": {
+    "gu": "એસસી મેડિકલ, એન્જિનિયરિંગ અને ડિપ્લોમા વિદ્યાર્થીઓ માટે બીસીકે-12 ઇન્સ્ટ્રુમેન્ટલ સહાયતા",
+    "hi": "बीसीके-12 एससी मेडिकल, इंजीनियरिंग और डिप्लोमा छात्रों के लिए उपकरण सहायता"
+  },
+  "Scheduled Caste student in the applicable medical, engineering or diploma course.": {
+    "gu": "લાગુ મેડિકલ, એન્જિનિયરિંગ અથવા ડિપ્લોમા કોર્સમાં સુનિશ્ચિત જાતિના વિદ્યાર્થી.",
+    "hi": "लागू चिकित्सा, इंजीनियरिंग या डिप्लोमा पाठ्यक्रम में अनुसूचित जाति का छात्र।"
+  },
+  "Instrument assistance at the rate for the course in the scheme table.": {
+    "gu": "યોજના ટેબલમાં અભ્યાસક્રમ માટે દર પર સાધન સહાય.",
+    "hi": "योजना तालिका में पाठ्यक्रम के लिए दर पर साधन सहायता।"
+  },
+  "Check the course rate and eligibility with the institution and use Digital Gujarat.": {
+    "gu": "અભ્યાસક્રમની દર અને પાત્રતા સંસ્થા સાથે તપાસો અને ડિજિટલ ગુજરાતનો ઉપયોગ કરો.",
+    "hi": "पाठ्यक्रम की दर और पात्रता को संस्थान से जांचें और डिजिटल गुजरात का उपयोग करें।"
+  },
+  "Post-Matric Scholarship for SC Students": {
+    "gu": "એસસી વિદ્યાર્થીઓ માટે પોસ્ટમેટ્રિક શિષ્યવૃત્તિ",
+    "hi": "एससी छात्रों के लिए पोस्ट मैट्रिक छात्रवृत्ति"
+  },
+  "Scheduled Caste student pursuing eligible post-matric education under the central scheme as implemented in Gujarat.": {
+    "gu": "ગુજરાતમાં અમલમાં મુકાયેલી કેન્દ્રીય યોજના અંતર્ગત લાયક પોસ્ટ-મેટ્રિક શિક્ષણ મેળવનારા અનુસૂચિત જાતિના વિદ્યાર્થીઓ.",
+    "hi": "गुजरात में लागू केंद्रीय योजना के तहत पात्र पोस्ट-मैट्रिक शिक्षा प्राप्त करने वाले अनुसूचित जाति के छात्र।"
+  },
+  "Eligible fees and academic allowance as defined in the guideline.": {
+    "gu": "માર્ગદર્શિકામાં વ્યાખ્યાયિત લાયક ફી અને શૈક્ષણિક ભથ્થું.",
+    "hi": "दिशानिर्देश में परिभाषित पात्र शुल्क और शैक्षणिक भत्ता।"
+  },
+  "Check the current Digital Gujarat scholarship notice and submit through the route it specifies.": {
+    "gu": "વર્તમાન ડિજિટલ ગુજરાત શિષ્યવૃત્તિ નોટિસ તપાસો અને તે નિર્દિષ્ટ માર્ગ દ્વારા સબમિટ કરો.",
+    "hi": "वर्तमान डिजिटल गुजरात छात्रवृत्ति अधिसूचना की जाँच करें और उसके द्वारा निर्दिष्ट मार्ग के माध्यम से प्रस्तुत करें।"
+  },
+  "Bhagwan Budhdh Post-SSC Scholarship for SC Girls": {
+    "gu": "એસસી કન્યાઓ માટે ભગવાન બુદ્ધ પોસ્ટ-એસએસસી શિષ્યવૃત્તિ",
+    "hi": "एससी लड़कियों के लिए भगवान बुद्ध पोस्ट-एसएससी छात्रवृत्ति"
+  },
+  "SC girls meeting the relevant post-matric scholarship requirements.": {
+    "gu": "એસસી છોકરીઓ સંબંધિત પોસ્ટ-મેટ્રિક શિષ્યવૃત્તિ જરૂરિયાતોને પૂર્ણ કરે છે.",
+    "hi": "एससी लड़कियां संबंधित पोस्ट मैट्रिक छात्रवृत्ति आवश्यकताओं को पूरा करती हैं।"
+  },
+  "The Gujarat department lists separate hosteller and day-scholar rates by group.": {
+    "gu": "ગુજરાત વિભાગે જૂથો દ્વારા અલગ-અલગ છાત્રાલય અને દિવસના શિષ્ય દરની યાદી આપી છે.",
+    "hi": "गुजरात विभाग समूहों के अनुसार अलग-अलग छात्रावास और दिन-शिक्षक दरों की सूची देता है।"
+  },
+  "Ask your institution how it handles the current Digital Gujarat submission.": {
+    "gu": "તમારી સંસ્થાને પૂછો કે તે વર્તમાન ડિજિટલ ગુજરાત સબમિશનને કેવી રીતે સંભાળે છે.",
+    "hi": "अपने संस्थान से पूछें कि वह वर्तमान डिजिटल गुजरात प्रस्तुतियों को कैसे संभालता है।"
+  },
+  "Uniform Assistance for SC Students": {
+    "gu": "એસસી વિદ્યાર્થીઓ માટે સમાન સહાય",
+    "hi": "एससी छात्रों के लिए समान सहायता"
+  },
+  "Scheduled Caste school students in the classes specified on the department page.": {
+    "gu": "વિભાગના પાનાં પર નિર્દિષ્ટ વર્ગોમાં અનુસૂચિત જાતિ શાળા વિદ્યાર્થીઓ.",
+    "hi": "विभाग के पृष्ठ पर निर्दिष्ट कक्षाओं में अनुसूचित जाति विद्यालय के छात्र।"
+  },
+  "Uniform assistance.": {
+    "gu": "સમાન સહાય.",
+    "hi": "समान सहायता।"
+  },
+  "Ask the school to confirm the submission channel and supporting documents.": {
+    "gu": "શાળાને સબમિશન ચેનલ અને સમર્થન દસ્તાવેજોની પુષ્ટિ કરવા માટે કહો.",
+    "hi": "विद्यालय से निवेदन करें कि वह सबमिशन चैनल और सहायक दस्तावेजों की पुष्टि करे।"
+  },
+  "BCK-29 Award for SC Students with Top Gujarat Board Ranks": {
+    "gu": "ટોચના ગુજરાત બોર્ડ રેન્ક ધરાવતા એસસી વિદ્યાર્થીઓ માટે બીસીકે-29 એવોર્ડ",
+    "hi": "गुजरात बोर्ड के शीर्ष रैंकों वाले एससी छात्रों के लिए बीसीके-29 पुरस्कार"
+  },
+  "SC students who attain qualifying district or state ranks in Class 10 or 12.": {
+    "gu": "એસસીના વિદ્યાર્થીઓ કે જેઓ ધોરણ 10 અથવા 12 માં જિલ્લા અથવા રાજ્ય રેન્ક મેળવે છે.",
+    "hi": "एससी के छात्र जो कक्षा 10 या 12 में योग्य जिला या राज्य रैंक प्राप्त करते हैं।"
+  },
+  "Cash award at the category and rank rate on the department page.": {
+    "gu": "વિભાગના પૃષ્ઠ પર શ્રેણી અને રેન્ક દર પર રોકડ પુરસ્કાર.",
+    "hi": "विभाग के पृष्ठ पर श्रेणी और रैंक दर पर नकद पुरस्कार।"
+  },
+  "Ask the District Deputy Director of Scheduled Caste Welfare. The department uses the board list to identify students.": {
+    "gu": "અનુસૂચિત જાતિ કલ્યાણના જિલ્લા નાયબ ડિરેક્ટરને પૂછો. વિભાગ વિદ્યાર્થીઓની ઓળખ માટે બોર્ડની યાદીનો ઉપયોગ કરે છે.",
+    "hi": "अनुसूचित जाति कल्याण के जिला उप निदेशक से पूछें। विभाग छात्रों की पहचान करने के लिए बोर्ड सूची का उपयोग करता है।"
+  },
+  "Wire fencing assistance to protect crops": {
+    "gu": "પાકની સુરક્ષા માટે વાયર ફેન્સીંગ સહાય",
+    "hi": "फसलों की रक्षा के लिए तार बाड़ सहायता"
+  },
+  "Gujarat-administered": {
+    "gu": "ગુજરાત દ્વારા સંચાલિત",
+    "hi": "गुजरात द्वारा प्रशासित"
+  },
+  "iKhedut and district agriculture office": {
+    "gu": "ખેડૂત અને જિલ્લા કૃષિ કાર્યાલય",
+    "hi": "iKhedut और जिला कृषि कार्यालय"
+  },
+  "Farm fencing support.": {
+    "gu": "ફાર્મ ફેન્સીંગ સપોર્ટ.",
+    "hi": "खेत बाड़ समर्थन।"
+  },
+  "Check the current wire-fencing notice for an opening and eligible applicants.": {
+    "gu": "ખોલવા અને પાત્ર અરજદારો માટે વર્તમાન વાયર ફેન્સીંગ નોટિસ તપાસો.",
+    "hi": "एक उद्घाटन और पात्र आवेदकों के लिए वर्तमान तार बाड़ अधिसूचना की जाँच करें।"
+  },
+  "Submit through the channel in the notice and confirm the deadline and supporting records with the district agriculture office.": {
+    "gu": "ચેનલ મારફતે સૂચનામાં સબમિટ કરો અને સમયસીમા અને સહાયક રેકોર્ડ્સને જિલ્લા કૃષિ કાર્યાલય સાથે પુષ્ટિ કરો.",
+    "hi": "अधिसूचना में चैनल के माध्यम से सबमिट करें और दिनांक और सहायक रिकॉर्ड की पुष्टि जिला कृषि कार्यालय से करें।"
+  },
+  "AGR-50 Tractor Purchase Assistance": {
+    "gu": "એજીઆર-50 ટ્રેક્ટર ખરીદી સહાય",
+    "hi": "एजीआर-50 ट्रैक्टर खरीद सहायता"
+  },
+  "iKhedut when the selected component is open": {
+    "gu": "iKhedut જ્યારે પસંદ કરેલ ઘટક ખુલ્લું હોય",
+    "hi": "iKhedut जब चयनित घटक खुला है"
+  },
+  "Gujarat landholding farmer who meets the equipment component requirements and has not received support for the same component during the prescribed interval.": {
+    "gu": "ગુજરાતમાં જમીન ધરાવતા ખેડૂત જે સાધનોના ઘટકોની જરૂરિયાતોને પૂર્ણ કરે છે અને નિયુક્ત અંતરાલ દરમિયાન તે જ ઘટક માટે ટેકો મળ્યો નથી.",
+    "hi": "गुजरात भूमि धारक किसान जो उपकरण घटक आवश्यकताओं को पूरा करता है और निर्धारित अंतराल के दौरान उसी घटक के लिए सहायता प्राप्त नहीं किया है।"
+  },
+  "Purchase assistance for qualifying equipment. Use the applicable component circular to confirm the amount instead of the umbrella description.": {
+    "gu": "ક્વોલિફાઇંગ સાધનો માટે ખરીદી સહાય. છત્ર વર્ણન બદલે લાગુ ઘટક પરિપત્રની રકમ પુષ્ટિ કરવા માટે ઉપયોગ કરો.",
+    "hi": "पात्र उपकरणों के लिए खरीद सहायता। छाता विवरण के बजाय राशि की पुष्टि करने के लिए लागू घटक परिपत्र का उपयोग करें।"
+  },
+  "7/12 land record": {
+    "gu": "7/12 જમીન રેકોર્ડ",
+    "hi": "7/12 भूमि रिकॉर्ड"
+  },
+  "Aadhaar": {
+    "gu": "આધાર",
+    "hi": "आधार"
+  },
+  "Bank passbook copy": {
+    "gu": "બેંક પાસબુકની નકલ",
+    "hi": "बैंक पासबुक की प्रति"
+  },
+  "Caste certificate where the component requires it": {
+    "gu": "જાતિ પ્રમાણપત્ર જ્યાં ઘટક તેને જરૂરી હોય",
+    "hi": "जाति प्रमाण पत्र जहां घटक इसकी आवश्यकता है"
+  },
+  "Check the current iKhedut machinery component notice and complete the portal application when available.": {
+    "gu": "વર્તમાન iKhedut મશીનરી ઘટક સૂચના તપાસો અને ઉપલબ્ધ હોય ત્યારે પોર્ટલ એપ્લિકેશન પૂર્ણ કરો.",
+    "hi": "वर्तमान iKhedut मशीनरी घटक अधिसूचना की जांच करें और उपलब्ध होने पर पोर्टल आवेदन पूरा करें।"
+  },
+  "Present any additional evidence requested by the district agriculture office.": {
+    "gu": "જિલ્લા કૃષિ કાર્યાલય દ્વારા વિનંતી કરેલ કોઈપણ વધારાના પુરાવા રજૂ કરો.",
+    "hi": "जिला कृषि कार्यालय द्वारा अनुरोध किए गए किसी भी अतिरिक्त साक्ष्य को प्रस्तुत करें।"
+  },
+  "AGR-61 Agro Service Providers for Farm Mechanization": {
+    "gu": "એજીઆર-61 ખેતી મિકેનિઝેશન માટે કૃષિ સેવા પ્રદાતાઓ",
+    "hi": "कृषि मशीनरी के लिए एजीआर-61 कृषि सेवा प्रदाता"
+  },
+  "iKhedut, subject to a new component notice": {
+    "gu": "iKhedut, નવા ઘટક સૂચનાને આધિન",
+    "hi": "iKhedut, नए घटक सूचना के अधीन"
+  },
+  "Support for eligible farm-mechanization service providers.": {
+    "gu": "લાયક કૃષિ મિકેનિઝેશન સેવા પ્રદાતાઓ માટે સપોર્ટ.",
+    "hi": "पात्र कृषि तंत्र सेवा प्रदाताओं के लिए सहायता।"
+  },
+  "Find the named component in a current iKhedut notice and apply only during the listed window.": {
+    "gu": "વર્તમાન iKhedut નોટિસમાં નામ આપવામાં આવ્યું ઘટક શોધો અને ફક્ત સૂચિબદ્ધ વિંડો દરમિયાન લાગુ કરો.",
+    "hi": "वर्तमान iKhedut सूचना में नामित घटक खोजें और केवल सूचीबद्ध विंडो के दौरान लागू करें।"
+  },
+  "Confirm what verification the district agriculture office requires for this component.": {
+    "gu": "આ ઘટક માટે જિલ્લા કૃષિ કાર્યાલય દ્વારા કયા ચકાસણીની જરૂર છે તેની પુષ્ટિ કરો.",
+    "hi": "इस घटक के लिए जिला कृषि कार्यालय द्वारा आवश्यक सत्यापन की पुष्टि करें।"
+  },
+  "Kisan Parivahan Yojana": {
+    "gu": "કિસાન પરિવહન યોજના",
+    "hi": "किसान परिवहान योजना"
+  },
+  "Check the implementing agriculture or horticulture office and current component notice": {
+    "gu": "અમલીકરણ કરનાર કૃષિ અથવા બાગાયત કાર્યાલય અને વર્તમાન ઘટક સૂચના તપાસો",
+    "hi": "लागू करने वाले कृषि या बागवानी कार्यालय और वर्तमान घटक सूचना की जांच करें"
+  },
+  "Farm transport vehicle assistance.": {
+    "gu": "ખેતી પરિવહન વાહનો સહાય.",
+    "hi": "कृषि परिवहन वाहन सहायता।"
+  },
+  "Farmer Assistance for Post-Harvest Management and Value Addition": {
+    "gu": "ખેડૂતોને પાક પછીની વ્યવસ્થાપન અને મૂલ્ય ઉમેરા માટે સહાય",
+    "hi": "फसल के बाद प्रबंधन और मूल्यवर्धन के लिए किसान सहायता"
+  },
+  "Support for farm post-harvest facilities and value addition.": {
+    "gu": "ખેતરોમાં પાક પછીની સુવિધાઓ અને મૂલ્ય ઉમેરવા માટેનો ટેકો.",
+    "hi": "फसल के बाद खेतों की सुविधाओं और मूल्य अभिवृद्धि का समर्थन।"
+  },
+  "Community Water Storage for Drip Irrigation": {
+    "gu": "ડ્રિપ સિંચાઈ માટે સામુદાયિક પાણી સંગ્રહ",
+    "hi": "ड्रिप सिंचाई के लिए सामुदायिक जल भंडारण"
+  },
+  "Community-based water storage support for drip irrigation.": {
+    "gu": "ટપક સિંચાઈ માટે સમુદાય આધારિત પાણી સંગ્રહનો ટેકો.",
+    "hi": "बूंद सिंचाई के लिए सामुदायिक आधार पर जल भंडारण सहायता।"
+  },
+  "Training for Agriculture Learning and Integrated Mission": {
+    "gu": "કૃષિ શિક્ષણ અને સંકલિત મિશન માટે તાલીમ",
+    "hi": "कृषि शिक्षा और एकीकृत मिशन के लिए प्रशिक्षण"
+  },
+  "Agriculture training.": {
+    "gu": "કૃષિ તાલીમ.",
+    "hi": "कृषि प्रशिक्षण।"
+  },
+  "Sugarcane Development Assistance for ST Farmers": {
+    "gu": "એસટી ખેડૂતો માટે ખાંડકાના વિકાસમાં સહાય",
+    "hi": "एसटी किसानों के लिए गन्ना विकास सहायता"
+  },
+  "Sugarcane development support for eligible ST farmers.": {
+    "gu": "લાયક એસટી ખેડૂતો માટે ખાંડના ગંઠાના વિકાસમાં સહાય.",
+    "hi": "पात्र एसटी किसानों के लिए चीनी गन्ने विकास सहायता।"
+  },
+  "Sugarcane Development Assistance for SC Farmers": {
+    "gu": "એસસી ખેડૂતો માટે ખાંડકાના વિકાસમાં સહાય",
+    "hi": "एससी किसानों के लिए गन्ना विकास सहायता"
+  },
+  "Sugarcane development support for eligible SC farmers.": {
+    "gu": "પાત્ર એસસી ખેડૂતો માટે ખાંડના ગંઠાના વિકાસમાં સહાય.",
+    "hi": "पात्र एससी किसानों के लिए चीनी गन्ने विकास सहायता।"
+  },
+  "Smartphone Purchase Assistance for Farmers": {
+    "gu": "ખેડૂતો માટે સ્માર્ટફોન ખરીદી સહાય",
+    "hi": "किसानों के लिए स्मार्टफोन खरीद सहायता"
+  },
+  "Assistance towards an eligible smartphone purchase.": {
+    "gu": "લાયક સ્માર્ટફોન ખરીદી માટે સહાય.",
+    "hi": "पात्र स्मार्टफोन खरीद के लिए सहायता।"
+  },
+  "Sanedo Agricultural Equipment Purchase Assistance": {
+    "gu": "સાનેડો કૃષિ સાધનોની ખરીદીમાં સહાય",
+    "hi": "सानेडो कृषि उपकरण खरीद सहायता"
+  },
+  "Support towards eligible Sanedo agricultural equipment.": {
+    "gu": "સાનેડો કૃષિ સાધનો માટે સમર્થન.",
+    "hi": "सानेडो कृषि उपकरण के लिए पात्र सहायता।"
+  },
+  "Gujarat Organic Farming Promotion": {
+    "gu": "ગુજરાતમાં ઓર્ગેનિક ખેતીને પ્રોત્સાહન",
+    "hi": "गुजरात में जैविक खेती को बढ़ावा देना"
+  },
+  "Organic farming promotion under the directorate.": {
+    "gu": "ડિરેક્ટોરેટ હેઠળ જૈવિક ખેતીને પ્રોત્સાહન આપવું.",
+    "hi": "निदेशालय के अधीन जैविक खेती को बढ़ावा देना।"
+  },
+  "Chief Minister On-Farm Storage Structure Scheme": {
+    "gu": "મુખ્યમંત્રી ખેતરમાં સંગ્રહ માળખું યોજના",
+    "hi": "मुख्यमंत्री कृषि भंडारण संरचना योजना"
+  },
+  "Support for eligible storage structures on farms.": {
+    "gu": "ખેતરોમાં યોગ્ય સંગ્રહ માળખાને ટેકો આપવો.",
+    "hi": "खेतों में पात्र भंडारण संरचनाओं के लिए सहायता।"
+  },
+  "Farmers Family Accidental Insurance Scheme": {
+    "gu": "ખેડૂતોની પારિવારિક અકસ્માત વીમા યોજના",
+    "hi": "किसान परिवार दुर्घटना बीमा योजना"
+  },
+  "Accident-related financial assistance under the Gujarat agriculture scheme.": {
+    "gu": "ગુજરાત કૃષિ યોજના અંતર્ગત અકસ્માત સંબંધિત નાણાકીય સહાય.",
+    "hi": "गुजरात कृषि योजना के अंतर्गत दुर्घटना से संबंधित वित्तीय सहायता।"
+  },
+  "Agricultural Skill Development Training": {
+    "gu": "કૃષિ કૌશલ્ય વિકાસ તાલીમ",
+    "hi": "कृषि कौशल विकास प्रशिक्षण"
+  },
+  "Agricultural training for men and women farmers.": {
+    "gu": "ખેડૂત પુરુષો અને મહિલાઓ માટે કૃષિ તાલીમ.",
+    "hi": "पुरुष और महिला किसानों के लिए कृषि प्रशिक्षण।"
+  },
+  "AGR-4 Input Subsidy for SC Farmers": {
+    "gu": "એસસી ખેડૂતો માટે એજીઆર-4 ઇનપુટ સબસિડી",
+    "hi": "एससी किसानों के लिए एजीआर-4 इनपुट सब्सिडी"
+  },
+  "Agricultural input subsidy for eligible Scheduled Caste farmers.": {
+    "gu": "લાયક અનુસૂચિત જાતિના ખેડૂતો માટે કૃષિ ઇનપુટ સબસિડી.",
+    "hi": "अनुसूचित जाति के पात्र किसानों के लिए कृषि इनपुट सब्सिडी।"
+  },
+  "AGR-3 Seed and Fertilizer Subsidy for Tribal Farmers": {
+    "gu": "આદિવાસી ખેડૂતો માટે એજીઆર-3 બીજ અને ખાતર સબસિડી",
+    "hi": "आदिवासी किसानों के लिए एजीआर-3 बीज और उर्वरक सब्सिडी"
+  },
+  "Seed and fertilizer support for eligible tribal farmers.": {
+    "gu": "લાયક આદિવાસી ખેડૂતો માટે બીજ અને ખાતર સહાય.",
+    "hi": "पात्र आदिवासी किसानों के लिए बीज और उर्वरक सहायता।"
+  },
+  "Chief Minister Agricultural Mechanization Scheme": {
+    "gu": "મુખ્યમંત્રી કૃષિ મિકેનિઝેશન યોજના",
+    "hi": "मुख्यमंत्री कृषि यंत्रिकीकरण योजना"
+  },
+  "Mukhyamantri Vanbandhu Farm Mechanization": {
+    "gu": "મુખ્યમંત્રી વાનબંધુ ફાર્મ મિકેનિઝેશન",
+    "hi": "मुख्यामंत्री वानबंधु फार्म मेकानिज्मेशन"
+  },
+  "Mechanization assistance for eligible ST farmers.": {
+    "gu": "લાયક એસટી ખેડૂતો માટે મિકેનિઝેશન સહાય.",
+    "hi": "पात्र एसटी किसानों के लिए तंत्रीकरण सहायता।"
+  },
+  "Assistance for Purchase of Kisan Drones": {
+    "gu": "કિસાન ડ્રોન ખરીદવામાં સહાય",
+    "hi": "किसान ड्रोन की खरीद में सहायता"
+  },
+  "Support for eligible drone purchases.": {
+    "gu": "લાયક ડ્રોન ખરીદી માટે સપોર્ટ.",
+    "hi": "पात्र ड्रोन खरीद के लिए सहायता।"
+  },
+  "Crop Input Subsidy for Natural-Calamity Losses": {
+    "gu": "કુદરતી આફતોમાં થયેલા નુકસાન માટે પાકની આવક પર સબસિડી",
+    "hi": "प्राकृतिक आपदा से हुए नुकसान के लिए फसल उपज अनुदान"
+  },
+  "Input support under the notified crop-loss relief terms.": {
+    "gu": "સૂચિત પાક નુકશાન રાહતની શરતો હેઠળ ઇનપુટ સપોર્ટ.",
+    "hi": "अधिसूचित फसल हानि राहत शर्तों के तहत इनपुट सहायता।"
+  },
+  "National Mission on Edible Oils – Gujarat Oil Palm": {
+    "gu": "ખાદ્ય તેલ પર રાષ્ટ્રીય મિશન  –  ગુજરાત ઓઇલ પામ",
+    "hi": "खाद्य तेलों पर राष्ट्रीय मिशन  –  गुजरात तेल पाम"
+  },
+  "Support for oil-palm cultivation under the Gujarat implementation.": {
+    "gu": "ગુજરાત અમલીકરણ અંતર્ગત ઓઇલ પામ ખેતીને ટેકો.",
+    "hi": "गुजरात के कार्यान्वयन के तहत तेल-पाम की खेती का समर्थन।"
+  },
+  "HRT-8 Coconut Development Programme": {
+    "gu": "એચઆરટી-8 કોકોસ વિકાસ કાર્યક્રમ",
+    "hi": "एचआरटी-8 नारियल विकास कार्यक्रम"
+  },
+  "Support for coconut development under the horticulture directorate.": {
+    "gu": "બાગાયતી ડિરેક્ટોરેટ અંતર્ગત કોકોસના વિકાસ માટે ટેકો.",
+    "hi": "बागवानी निदेशालय के अधीन नारियल विकास का समर्थन।"
+  },
+  "Gujarat Integrated Horticulture Development Programme": {
+    "gu": "ગુજરાત સંકલિત બાગાયત વિકાસ કાર્યક્રમ",
+    "hi": "गुजरात एकीकृत बागवानी विकास कार्यक्रम"
+  },
+  "Horticulture assistance under the SCSP, tribal and general components.": {
+    "gu": "એસસીએસપી, જનજાતિ અને સામાન્ય ઘટકો હેઠળ બાગાયતી સહાય.",
+    "hi": "एससीएसपी के तहत बागवानी सहायता, जनजातीय और सामान्य घटक।"
+  },
+  "Mission for Integrated Development of Horticulture – Gujarat": {
+    "gu": "બાગાયતના સંકલિત વિકાસ માટેનું મિશન  –  ગુજરાત",
+    "hi": "बागवानी के एकीकृत विकास का मिशन  –  गुजरात"
+  },
+  "National Horticulture Mission components administered in Gujarat.": {
+    "gu": "ગુજરાતમાં રાષ્ટ્રીય બાગાયતી મિશનના ઘટકોનું સંચાલન કરવામાં આવ્યું.",
+    "hi": "गुजरात में राष्ट्रीय बागवानी मिशन के घटक प्रशासित किए गए।"
+  },
+  "Pradhan Mantri Kisan Maan-Dhan Yojana": {
+    "gu": "પ્રધાનમંત્રી કિસાન મણ ધન યોજના",
+    "hi": "प्रधानमंत्री किसान मन धन योजना"
+  },
+  "Common Service Centre or designated State Nodal Officer": {
+    "gu": "સામાન્ય સેવા કેન્દ્ર અથવા નિયુક્ત રાજ્ય નોડલ અધિકારી",
+    "hi": "सामान्य सेवा केंद्र या नियुक्त राज्य नोडल अधिकारी"
+  },
+  "Entry age 18–40 and small or marginal farmer with up to two hectares of cultivable land in the applicable official records. The guideline lists social security and other exclusions.": {
+    "gu": "પ્રવેશની ઉંમર 18 – 40 અને લાગુ સત્તાવાર રેકોર્ડ્સમાં બે હેકટર સુધી ખેતીયોગ્ય જમીન ધરાવનાર નાના અથવા સીમાચિહ્ન ખેડૂત. માર્ગદર્શિકામાં સામાજિક સુરક્ષા અને અન્ય બાકાત યાદી થયેલ છે.",
+    "hi": "प्रवेश आयु 18 – 40 वर्ष और दो हेक्टेयर तक की खेती योग्य भूमि वाले छोटे या सीमांत किसान। गाइडलाइन में सामाजिक सुरक्षा और अन्य बहिष्करणों की सूची है।"
+  },
+  "Contributory pension of INR 3000 monthly from age 60 for eligible subscribers. The spouse can be eligible for a family pension under the guidelines.": {
+    "gu": "લાયક સબ્સ્ક્રાઇબર્સ માટે 60 વર્ષની ઉંમરથી દર મહિને ₹3,000 યોગદાન પેન્શન. પતિ-પત્ની માર્ગદર્શિકા હેઠળ કુટુંબ પેન્શન માટે પાત્ર હોઈ શકે છે.",
+    "hi": "पात्र ग्राहकों के लिए 60 वर्ष की आयु से मासिक 3000 रुपये का योगदान पेंशन। पति/पत्नी गाइडलाइंस के तहत पारिवारिक पेंशन के लिए पात्र हो सकते हैं।"
+  },
+  "Savings account or Jan Dhan account details": {
+    "gu": "બચત ખાતું અથવા જનધન ખાતાની વિગતો",
+    "hi": "बचत खाता या जन धन खाता विवरण"
+  },
+  "Cultivable land record to establish the landholding": {
+    "gu": "જમીનની માલિકી સ્થાપિત કરવા માટે ખેતીયોગ્ય જમીન રેકોર્ડ",
+    "hi": "खेती योग्य भूमि की पहचान करने के लिए"
+  },
+  "Take Aadhaar, banking and land details to a CSC.": {
+    "gu": "આધાર, બેંકિંગ અને જમીન વિગતો સીએસસી પાસે લઈ જાઓ.",
+    "hi": "आधार, बैंकिंग और भूमि विवरण सीएससी को ले जाएं।"
+  },
+  "Confirm membership and contribution terms before enrolling through the operator.": {
+    "gu": "ઓપરેટર દ્વારા નોંધણી કરતા પહેલા સભ્યપદ અને યોગદાનની શરતો પુષ્ટિ કરો.",
+    "hi": "ऑपरेटर के माध्यम से नामांकन करने से पहले सदस्यता और योगदान की शर्तों की पुष्टि करें।"
+  },
+  "Kisan Credit Card": {
+    "gu": "કિસાન ક્રેડિટ કાર્ડ",
+    "hi": "किसान क्रेडिट कार्ड"
+  },
+  "Central banking programme": {
+    "gu": "કેન્દ્રીય બેંકિંગ કાર્યક્રમ",
+    "hi": "केंद्रीय बैंकिंग कार्यक्रम"
+  },
+  "Participating bank": {
+    "gu": "સહભાગી બેંક",
+    "hi": "प्रतिभागी बैंक"
+  },
+  "Owner-cultivators, eligible tenants, oral lessees, sharecroppers and eligible farmer SHGs or joint liability groups. Verify the lender-specific policy.": {
+    "gu": "ખેડૂત માલિકો, લાયક ભાડૂતો, મૌખિક લીઝર્સ, શેરબિલ્ડરો અને લાયક ખેડૂત એસએચજી અથવા સંયુક્ત જવાબદારી જૂથો. ધિરાણકર્તા માટે વિશિષ્ટ નીતિની ચકાસણી કરો.",
+    "hi": "मालिक-उत्पादक, पात्र किरायेदार, मौखिक पट्टेदार, शेयरधारक और पात्र किसान एसएचजी या संयुक्त देयता समूह। ऋणदाता के लिए विशिष्ट नीति की जांच करें।"
+  },
+  "Bank credit for crop production and eligible related needs. Rates and credit limits depend on the applicable terms.": {
+    "gu": "પાકના ઉત્પાદન અને સંબંધિત જરૂરિયાતો માટે બેંક ક્રેડિટ. કિંમતો અને ક્રેડિટ મર્યાદાઓ લાગુ શરતો પર આધાર રાખે છે.",
+    "hi": "फसलों के उत्पादन और पात्र संबंधित जरूरतों के लिए बैंक ऋण। दरें और क्रेडिट सीमाएं लागू शर्तों पर निर्भर करती हैं।"
+  },
+  "Land record, tenancy certificate or comparable cultivation proof accepted by the bank. Ask the bank for its KYC list and official application form.": {
+    "gu": "જમીનનો રેકોર્ડ, ભાડે ખેતી કરવાનું પ્રમાણપત્ર અથવા બેંક સ્વીકારે તેવો ખેતીનો બીજો પુરાવો. KYC દસ્તાવેજોની યાદી અને સત્તાવાર અરજીપત્ર બેંક પાસે માગો.",
+    "hi": "बैंक द्वारा स्वीकार किए गए भूमि रिकॉर्ड, किराए के प्रमाण पत्र या इसी तरह की खेती का प्रमाण। बैंक से उसके KYC सूची और आधिकारिक आवेदन पत्र के लिए पूछें।"
+  },
+  "Ask the participating branch for the current KCC product and lender checklist.": {
+    "gu": "વર્તમાન કેસીસી ઉત્પાદન અને ધિરાણકર્તા ચેકલિસ્ટ માટે સહભાગી શાખાને પૂછો.",
+    "hi": "वर्तमान केसीसी उत्पाद और उधारकर्ता चेकलिस्ट के लिए भाग लेने वाली शाखा से पूछें।"
+  },
+  "Submit the application and evidence of the proposed farming activity and land or tenancy.": {
+    "gu": "સૂચિત ખેતી પ્રવૃત્તિ અને જમીન અથવા ભાડાપટ્ટીની અરજી અને પુરાવા રજૂ કરો.",
+    "hi": "प्रस्तावित कृषि गतिविधि और भूमि या किराए पर लेने का आवेदन और प्रमाण प्रस्तुत करें।"
+  },
+  "Agriculture Infrastructure Fund": {
+    "gu": "કૃષિ માળખાકીય ભંડોળ",
+    "hi": "कृषि अवसंरचना निधि"
+  },
+  "Official portal and participating lending institution": {
+    "gu": "સત્તાવાર પોર્ટલ અને સહભાગી ધિરાણ સંસ્થા",
+    "hi": "आधिकारिक पोर्टल और भाग लेने वाली ऋणदाता संस्था"
+  },
+  "Eligible agriculture infrastructure projects and eligible borrowers such as farmers, producer organisations and other entities listed in the scheme guidelines.": {
+    "gu": "લાયક કૃષિ માળખાગત પ્રોજેક્ટ અને લાયક ધિરાણકર્તાઓ જેમ કે ખેડૂતો, ઉત્પાદક સંગઠનો અને યોજનાની માર્ગદર્શિકામાં સૂચિબદ્ધ અન્ય સંસ્થાઓ.",
+    "hi": "पात्र कृषि अवसंरचना परियोजनाएं और पात्र उधारकर्ता जैसे किसान, उत्पादक संगठन और योजना के दिशानिर्देशों में सूचीबद्ध अन्य संस्थाएँ।"
+  },
+  "Financing support for eligible infrastructure with 3 percent annual interest subvention up to the scheme limit, subject to guideline conditions.": {
+    "gu": "માર્ગદર્શિકા શરતોને આધિન, યોજનાની મર્યાદા સુધી 3 ટકા વાર્ષિક વ્યાજ સબસિડી સાથે પાત્ર માળખાગત સુવિધા માટે નાણાંકીય સહાય.",
+    "hi": "योजना की सीमा तक 3 प्रतिशत वार्षिक ब्याज अनुदान के साथ पात्र बुनियादी ढांचे के लिए वित्तपोषण सहायता, दिशानिर्देश शर्तों के अधीन।"
+  },
+  "Review eligible assets and prepare a project proposal.": {
+    "gu": "પાત્ર અસ્કયામતોની સમીક્ષા કરો અને પ્રોજેક્ટ પ્રસ્તાવ તૈયાર કરો.",
+    "hi": "पात्र परिसंपत्तियों की समीक्षा करें और परियोजना प्रस्ताव तैयार करें।"
+  },
+  "Use the AIF portal to apply and follow up with the selected lending institution.": {
+    "gu": "પસંદ કરેલી ધિરાણ સંસ્થા સાથે અરજી કરવા અને તેનું અનુસરણ કરવા માટે એઆઈએફ પોર્ટલનો ઉપયોગ કરો.",
+    "hi": "चयनित ऋणदाता संस्थान के साथ आवेदन करने और अनुवर्ती कार्रवाई करने के लिए AIF पोर्टल का उपयोग करें।"
+  },
+  "National Agriculture Market (e-NAM) farmer registration": {
+    "gu": "રાષ્ટ્રીય કૃષિ બજાર (e-NAM) ખેડૂત નોંધણી",
+    "hi": "राष्ट्रीय कृषि बाजार (ई-एनएएम) किसान पंजीकरण"
+  },
+  "Online or participating e-NAM mandi": {
+    "gu": "ઓનલાઈન અથવા સહભાગી ઈ-નામ મંડ",
+    "hi": "ऑनलाइन या भाग लेने वाली ई-एनएएम"
+  },
+  "Farmers wishing to sell through a participating APMC can register as farmers.": {
+    "gu": "સહભાગી એપીએમસી દ્વારા વેચાણ કરવા ઇચ્છતા ખેડૂતો ખેડૂત તરીકે નોંધણી કરાવી શકે છે.",
+    "hi": "जो किसान एपीएमसी के माध्यम से बिक्री करना चाहते हैं वे किसानों के रूप में पंजीकरण कर सकते हैं।"
+  },
+  "Free registration and access to electronic mandi sales, price discovery and payment facilities.": {
+    "gu": "મફત નોંધણી અને ઇલેક્ટ્રોનિક મંડિ વેચાણ, ભાવ શોધ અને ચુકવણીની સુવિધાઓની ઍક્સેસ.",
+    "hi": "मुफ्त पंजीकरण और इलेक्ट्रॉनिक मंडी बिक्री, मूल्य खोज और भुगतान सुविधाओं तक पहुंच।"
+  },
+  "Government identity proof": {
+    "gu": "સરકારી ઓળખ પ્રમાણપત્ર",
+    "hi": "सरकारी पहचान प्रमाण"
+  },
+  "Bank passbook or cheque leaf": {
+    "gu": "બેંક પાસબુક અથવા ચેક લીફ",
+    "hi": "बैंक पासबुक या चेक पाना"
+  },
+  "Contact and bank-account details": {
+    "gu": "સંપર્ક અને બેંક ખાતાની વિગતો",
+    "hi": "संपर्क और बैंक खाता विवरण"
+  },
+  "Choose Farmer and select a participating APMC.": {
+    "gu": "ખેડૂત પસંદ કરો અને ભાગ લેનાર એપીએમસી પસંદ કરો.",
+    "hi": "किसान चुनें और एक भाग लेने वाले एपीएमसी का चयन करें।"
+  },
+  "Complete KYC and APMC registration.": {
+    "gu": "KYC અને APMC નોંધણી પૂર્ણ કરો.",
+    "hi": "केवाईसी और एपीएमसी पंजीकरण पूरा करें।"
+  },
+  "Follow the application status until approved.": {
+    "gu": "મંજૂરી સુધી અરજીની સ્થિતિને અનુસરો.",
+    "hi": "अनुमोदन तक आवेदन की स्थिति का पालन करें।"
+  },
+  "Pradhan Mantri Fasal Bima Yojana": {
+    "gu": "પ્રધાનમંત્રી ફસલ બીમા યોજના",
+    "hi": "प्रधानमंत्री फैसल बीमा योजना"
+  },
+  "Central programme; Gujarat season and crop participation needs confirmation": {
+    "gu": "કેન્દ્રીય કાર્યક્રમ; ગુજરાતની સીઝન અને પાક સહભાગિતા જરૂરિયાતોની પુષ્ટિ",
+    "hi": "केंद्रीय कार्यक्रम; गुजरात के मौसम और फसल सहभागिता की आवश्यकताओं की पुष्टि"
+  },
+  "Confirm Gujarat enrolment with the state agriculture office": {
+    "gu": "રાજ્ય કૃષિ કાર્યાલયમાં ગુજરાતની નોંધણીની પુષ્ટિ",
+    "hi": "राज्य कृषि कार्यालय में गुजरात के नामांकन की पुष्टि"
+  },
+  "Confirm that the applicant and crop/area are covered by a Gujarat notification for the current crop season.": {
+    "gu": "પુષ્ટિ કરો કે અરજદાર અને પાક/ક્ષેત્રને વર્તમાન પાક સીઝન માટે ગુજરાતની સૂચના દ્વારા આવરી લેવામાં આવે છે.",
+    "hi": "पुष्टि करें कि आवेदक और फसल/क्षेत्र वर्तमान फसल के मौसम के लिए गुजरात अधिसूचना द्वारा कवर किए गए हैं।"
+  },
+  "Subsidised insurance for eligible notified crops and risks, subject to the applicable seasonal policy.": {
+    "gu": "અનુકૂળ સૂચિત પાક અને જોખમો માટે સબસિડી કરાયેલ વીમા, લાગુ મોસમી નીતિને આધિન.",
+    "hi": "पात्र अधिसूचित फसलों और जोखिमों के लिए अनुदानित बीमा, लागू मौसमी नीति के अधीन।"
+  },
+  "Ganga Swarupa Widow Pension": {
+    "gu": "ગંગા સ્વરૂપા વિધવા પેન્શન",
+    "hi": "गंगा स्वरूपा विधवा पेंशन"
+  },
+  "Digital Gujarat or the Taluka Mamlatdar": {
+    "gu": "ડિજિટલ ગુજરાત અથવા તાલુકા મમલાતદાર",
+    "hi": "डिजिटल गुजरात या तालुका ममतादार"
+  },
+  "Widowed woman aged 18 or older. WCD lists annual family income ceilings of INR 120000 in rural areas and INR 150000 in urban areas.": {
+    "gu": "18 વર્ષ કે તેથી વધુ ઉંમરના વિધવા મહિલા. ડબલ્યુસીડી ગ્રામીણ વિસ્તારોમાં 120000 અને શહેરી વિસ્તારોમાં ₹1,50,000 વાર્ષિક કુટુંબ આવકની ટોચમર્યાદાની યાદી આપે છે.",
+    "hi": "18 वर्ष या उससे अधिक आयु की विधवा महिला। डब्ल्यूसीडी ग्रामीण क्षेत्रों में वार्षिक पारिवारिक आय 120000 रुपये और शहरी क्षेत्रों में 150000 रुपये की सीमाओं को सूचीबद्ध करता है।"
+  },
+  "INR 1250 per month under the department scheme. The department resolution allows the specified bank account channel as well as the post-office channel.": {
+    "gu": "વિભાગીય યોજના અંતર્ગત દર મહિને 1250 રૂપિયા. વિભાગીય ઠરાવમાં ઉલ્લેખિત બેંક ખાતા ચેનલ તેમજ પોસ્ટ ઓફિસ ચેનલને મંજૂરી આપવામાં આવે છે.",
+    "hi": "विभाग योजना के तहत प्रति माह 1250 रुपये। विभाग संकल्प निर्दिष्ट बैंक खाता चैनल के साथ-साथ पोस्ट ऑफिस चैनल की अनुमति देता है।"
+  },
+  "Official widow-status proof": {
+    "gu": "સત્તાવાર વિધવા સ્થિતિનો પુરાવો",
+    "hi": "विधवा होने का आधिकारिक प्रमाण"
+  },
+  "Photograph. Check the specific current application form for any supporting proof of death and banking requirements.": {
+    "gu": "ફોટો. મૃત્યુના પુરાવા અને બેંકિંગ જરૂરિયાતોને સમર્થન આપવા માટે ચોક્કસ વર્તમાન અરજી ફોર્મ તપાસો.",
+    "hi": "मृत्यु प्रमाण और बैंकिंग आवश्यकताओं का समर्थन करने के लिए विशिष्ट वर्तमान आवेदन पत्र की जांच करें।"
+  },
+  "Use the widow pension form and gather the route-specific proof.": {
+    "gu": "વિધવા પેન્શન ફોર્મનો ઉપયોગ કરો અને રૂટ-વિશિષ્ટ પુરાવો મેળવો.",
+    "hi": "विधवा पेंशन फॉर्म का उपयोग करें और मार्ग-विशिष्ट प्रमाण प्राप्त करें।"
+  },
+  "Apply through Digital Gujarat or ask the Mamlatdar or village service operator to assist.": {
+    "gu": "ડિજિટલ ગુજરાત મારફતે અરજી કરો અથવા મમલાતદાર અથવા ગામ સેવા ઓપરેટરને મદદ માટે પૂછો.",
+    "hi": "डिजिटल गुजरात के माध्यम से आवेदन करें या ममलतदार या गांव सेवा ऑपरेटर से सहायता मांगें।"
+  },
+  "Ganga Swarupa Punah Lagna Arthik Sahay": {
+    "gu": "ગંગા સ્વરૂપ પુણા લગ્ના આર્થિક સાહાય",
+    "hi": "गंगा स्वरुपा पुना लग्ना आर्थिक सहय"
+  },
+  "Digital Gujarat or District Women and Child Officer": {
+    "gu": "ડિજિટલ ગુજરાત અથવા જિલ્લા મહિલા અને બાળ અધિકારી",
+    "hi": "डिजिटल गुजरात या जिला महिला एवं बाल अधिकारी"
+  },
+  "Widow aged 18–50 who received Ganga Swarupa assistance and has remarried under the scheme terms.": {
+    "gu": "18 – 50 વર્ષીય વિધવા જેમને ગંગા સ્વરૂપની મદદ મળી છે અને યોજનાની શરતો હેઠળ ફરીથી લગ્ન કર્યા છે.",
+    "hi": "18 – 50 वर्ष की विधवा, जिसे गंगाश्वरूप सहायता मिली है और उसने योजना की शर्तों के तहत दोबारा शादी कर ली है।"
+  },
+  "One-time INR 50000. The department describes INR 25000 by direct transfer and INR 25000 in National Savings Certificates.": {
+    "gu": "એક વખતની ₹50,000. વિભાગ સીધી ટ્રાન્સફર દ્વારા ₹25,000 અને રાષ્ટ્રીય બચત પ્રમાણપત્રોમાં ₹25,000 વર્ણવે છે.",
+    "hi": "एक बार का ₹50,000। विभाग प्रत्यक्ष हस्तांतरण द्वारा ₹25,000 और राष्ट्रीय बचत प्रमाणपत्रों में ₹25,000 का वर्णन करता है।"
+  },
+  "Ganga Swarupa assistance approval order": {
+    "gu": "ગંગા સ્વરૂપા સહાયની મંજૂરીનો આદેશ",
+    "hi": "गंगा स्वरुपा सहायता अनुमोदन आदेश"
+  },
+  "Remarriage registration certificate": {
+    "gu": "પુનર્વિવાહ નોંધણી પ્રમાણપત્ર",
+    "hi": "पुनर्विवाह पंजीकरण प्रमाण पत्र"
+  },
+  "New spouse address proof": {
+    "gu": "નવા પતિ-પત્નીનું સરનામું સાબિતી",
+    "hi": "नए पति-पत्नी के पते का प्रमाण"
+  },
+  "Joint passport-size photo": {
+    "gu": "સંયુક્ત પાસપોર્ટ કદની ફોટો",
+    "hi": "संयुक्त पासपोर्ट आकार की तस्वीर"
+  },
+  "Self-attested first page of the beneficiary savings account": {
+    "gu": "લાભાર્થી બચત ખાતાના સ્વ-પ્રમાણિત પ્રથમ પાનું",
+    "hi": "लाभार्थी बचत खाते का स्व-प्रमाणित पहला पृष्ठ"
+  },
+  "Gather the pension approval and remarriage evidence.": {
+    "gu": "પેન્શન મંજૂરી અને પુનરાગમના પુરાવા એકત્રિત કરો.",
+    "hi": "पेंशन अनुमोदन और पुनर्विवाह का प्रमाण एकत्र करें।"
+  },
+  "Use the scheme application or ask the District Women and Child Officer how to submit it through Digital Gujarat.": {
+    "gu": "યોજના એપ્લિકેશનનો ઉપયોગ કરો અથવા ડિજિટલ ગુજરાત દ્વારા કેવી રીતે તેને સબમિટ કરવી તે જિલ્લા મહિલા અને બાળ અધિકારીને પૂછો.",
+    "hi": "योजना आवेदन का उपयोग करें या जिला महिला एवं बाल अधिकारी से पूछें कि डिजिटल गुजरात के माध्यम से इसे कैसे प्रस्तुत किया जाए।"
+  },
+  "National Family Benefit Scheme (Sankat Mochan)": {
+    "gu": "રાષ્ટ્રીય કૌટુંબિક લાભ યોજના (સંકટ મોચન)",
+    "hi": "राष्ट्रीय परिवार लाभ योजना (संकट मोचन)"
+  },
+  "Central scheme administered in Gujarat": {
+    "gu": "ગુજરાતમાં કેન્દ્રિય યોજનાનું સંચાલન",
+    "hi": "गुजरात में प्रशासित केंद्रीय योजना"
+  },
+  "Jan Seva Kendra, Mamlatdar or village Gram Panchayat": {
+    "gu": "જન સેવા કેન્દ્ર, મમલાતદાર અથવા ગામ ગ્રામ પંચાયત",
+    "hi": "जन सेवा केन्द्र, ममताधर या गांव ग्राम पंचायत"
+  },
+  "BPL family after natural or accidental death of the primary earner. Gujarat lists an age condition for the deceased breadwinner and a two-year application period.": {
+    "gu": "પ્રાથમિક કમાણી કરનારના કુદરતી અથવા આકસ્મિક મૃત્યુ પછી બીપીએલ પરિવાર. ગુજરાતમાં મૃતક પોષણદાતા માટે વય શરત અને બે વર્ષની અરજી અવધિની સૂચિ છે.",
+    "hi": "बीपीएल परिवार में प्राथमिक आयदार की प्राकृतिक या आकस्मिक मृत्यु के बाद। गुजरात मृतक आजीविकादाता के लिए आयु शर्त और दो साल की आवेदन अवधि सूचीबद्ध करता है।"
+  },
+  "One-time family assistance. Confirm the current amount with the Mamlatdar because department material and an indexed form show different figures.": {
+    "gu": "મામલાતદાર સાથે વર્તમાન રકમની પુષ્ટિ કરો કારણ કે વિભાગીય સામગ્રી અને ઇન્ડેક્સ્ડ ફોર્મ વિવિધ આંકડા દર્શાવે છે.",
+    "hi": "Mamlatdar के साथ वर्तमान राशि की पुष्टि करें क्योंकि विभाग सामग्री और एक सूचकांकित फॉर्म में अलग-अलग आंकड़े दिखाई देते हैं।"
+  },
+  "Death certificate": {
+    "gu": "મૃત્યુ પ્રમાણપત્ર",
+    "hi": "मृत्यु प्रमाण पत्र"
+  },
+  "Age proof of deceased primary earner": {
+    "gu": "મૃત પ્રાથમિક કમાણી કરનારની ઉંમર સાબિતી",
+    "hi": "मृतक प्राथमिक आयदार की आयु का प्रमाण"
+  },
+  "Official BPL-list proof": {
+    "gu": "સત્તાવાર BPL યાદી સાબિતી",
+    "hi": "आधिकारिक बीपीएल सूची प्रमाण"
+  },
+  "Bank account details": {
+    "gu": "બેંક ખાતાની વિગતો",
+    "hi": "बैंक खाता विवरण"
+  },
+  "Collect the required evidence.": {
+    "gu": "જરૂરી પુરાવા એકત્રિત કરો.",
+    "hi": "आवश्यक साक्ष्य एकत्र करें।"
+  },
+  "Ask the local service counter or Mamlatdar for the current form and submit through the approved channel.": {
+    "gu": "વર્તમાન ફોર્મ માટે સ્થાનિક સર્વિસ કાઉન્ટર અથવા મમ્લતદારને પૂછો અને મંજૂર ચેનલ દ્વારા સબમિટ કરો.",
+    "hi": "वर्तमान फॉर्म के लिए स्थानीय सेवा काउंटर या मैमलातदार से पूछें और अनुमोदित चैनल के माध्यम से प्रस्तुत करें।"
+  },
+  "Indira Gandhi National Old Age Pension Scheme": {
+    "gu": "ઈન્દિરા ગાંધી રાષ્ટ્રીય વૃદ્ધાવસ્થા પેન્શન યોજના",
+    "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना"
+  },
+  "Central scheme with Gujarat implementation": {
+    "gu": "ગુજરાત સાથે કેન્દ્રીય યોજના અમલીકરણ",
+    "hi": "गुजरात में लागू होने वाली केंद्रीय योजना"
+  },
+  "Age 60 or older and official inclusion in the applicable BPL list as stated by the Gujarat department.": {
+    "gu": "60 વર્ષ કે તેથી વધુ ઉંમરના અને ગુજરાત વિભાગ દ્વારા જણાવ્યા મુજબ લાગુ BPL યાદીમાં સત્તાવાર સમાવેશ.",
+    "hi": "60 वर्ष या उससे अधिक आयु का और गुजरात विभाग द्वारा घोषित लागू बीपीएल सूची में आधिकारिक रूप से शामिल होना।"
+  },
+  "Monthly pension. The department Gujarati and English pages display different amounts, so confirm the current rate before publishing it.": {
+    "gu": "માસિક પેન્શન. ગુજરાતી અને અંગ્રેજી વિભાગના પાનાં અલગ-અલગ રકમ દર્શાવે છે, તેથી તેને પ્રકાશિત કરતા પહેલા વર્તમાન દરની પુષ્ટિ કરો.",
+    "hi": "विभाग के गुजराती और अंग्रेजी पृष्ठों में अलग-अलग राशि दिखाई देती है, इसलिए इसे प्रकाशित करने से पहले वर्तमान दर की पुष्टि करें।"
+  },
+  "Official BPL-list certificate": {
+    "gu": "સત્તાવાર BPL યાદી પ્રમાણપત્ર",
+    "hi": "आधिकारिक बीपीएल सूची प्रमाण पत्र"
+  },
+  "Get the free form from the Mamlatdar office.": {
+    "gu": "મમ્મલાતદારની ઓફિસમાંથી મફત ફોર્મ મેળવો.",
+    "hi": "Mamlatdar कार्यालय से मुफ्त फॉर्म प्राप्त करें।"
+  },
+  "Attach the age and BPL evidence and submit through the appropriate local office or assisted channel.": {
+    "gu": "ઉંમર અને BPL પુરાવા જોડો અને યોગ્ય સ્થાનિક કાર્યાલય અથવા સહાયક ચેનલ દ્વારા સબમિટ કરો.",
+    "hi": "आयु और बीपीएल प्रमाण पत्र संलग्न करें और उपयुक्त स्थानीय कार्यालय या सहायक चैनल के माध्यम से प्रस्तुत करें।"
+  },
+  "Ayushman Vay Vandana Card for Senior Citizens 70+": {
+    "gu": "70+ વરિષ્ઠ નાગરિકો માટે આયુષ્માન વે Vandana કાર્ડ",
+    "hi": "आयुष्मान वै वंदना कार्ड वरिष्ठ नागरिकों के लिए 70+"
+  },
+  "Central programme with Gujarat implementation": {
+    "gu": "ગુજરાતના અમલીકરણ સાથે કેન્દ્રીય કાર્યક્રમ",
+    "hi": "गुजरात के कार्यान्वयन के साथ केंद्रीय कार्यक्रम"
+  },
+  "NHA beneficiary portal, Ayushman app or assisted service point": {
+    "gu": "એનએચએ લાભાર્થી પોર્ટલ, આયુષ્માન એપ્લિકેશન અથવા સહાયક સેવા બિંદુ",
+    "hi": "एनएचए लाभार्थी पोर्टल, आयुष्मान ऐप या सहायक सेवा बिंदु"
+  },
+  "Age 70 or older according to Aadhaar, irrespective of income. Applicants already covered by certain other government schemes must check the choice of coverage rules.": {
+    "gu": "આધાર મુજબ 70 વર્ષ કે તેથી વધુ ઉંમરના, આવકને ધ્યાનમાં લીધા વગર. અમુક અન્ય સરકારી યોજનાઓ હેઠળ પહેલેથી જ આવરી લેવામાં આવેલા અરજદારોએ કવરેજના નિયમોની પસંદગી તપાસવી પડશે.",
+    "hi": "आधार के अनुसार 70 वर्ष या उससे अधिक आयु, आय की परवाह किए बिना। कुछ अन्य सरकारी योजनाओं से पहले ही कवर किए गए आवेदकों को कवरेज नियमों के विकल्प की जांच करनी चाहिए।"
+  },
+  "Up to INR 500000 in eligible hospital treatment per year under the applicable family and top-up rules.": {
+    "gu": "લાગુ પરિવાર અને પૂરક નિયમો હેઠળ દર વર્ષે ₹5,00,000 સુધીની હિસ્સેદાર હોસ્પિટલમાં સારવાર.",
+    "hi": "लागू परिवार और पूरक नियमों के तहत पात्र अस्पताल उपचार में प्रति वर्ष ₹5,00,000 तक।"
+  },
+  "Aadhaar for official age check and eKYC": {
+    "gu": "સત્તાવાર ઉંમર ચકાસણી અને eKYC માટે આધાર",
+    "hi": "आधिकारिक आयु सत्यापन और eKYC के लिए आधार"
+  },
+  "Use the NHA beneficiary portal or Ayushman app.": {
+    "gu": "એનએચએ લાભાર્થી પોર્ટલ અથવા આયુષ્માન એપ્લિકેશનનો ઉપયોગ કરો.",
+    "hi": "एनएचए लाभार्थी पोर्टल या आयुष्मान ऐप का उपयोग करें।"
+  },
+  "Complete official Aadhaar-based eKYC for the senior citizen.": {
+    "gu": "વરિષ્ઠ નાગરિકો માટે સંપૂર્ણ સત્તાવાર આધાર આધારિત eKYC.",
+    "hi": "वरिष्ठ नागरिकों के लिए पूर्ण आधिकारिक आधार आधारित eKYC।"
+  },
+  "Access the issued Ayushman card and follow the official treatment guidance.": {
+    "gu": "જારી થયેલ આયુષ્માન કાર્ડનો ઉપયોગ કરો અને સત્તાવાર સારવાર માર્ગદર્શિકાનું પાલન કરો.",
+    "hi": "जारी आयुष्मान कार्ड का उपयोग करें और आधिकारिक उपचार दिशानिर्देशों का पालन करें।"
+  },
+  "Antyeshti Assistance for Heirs of Older Pension Recipients": {
+    "gu": "વૃદ્ધ પેન્શનધારકોના વારસદારો માટે એન્ટિએશટી સહાય",
+    "hi": "बुजुर्ग पेंशनभोगियों के उत्तराधिकारियों के लिए एंटीएशटी सहायता"
+  },
+  "Mamlatdar office": {
+    "gu": "મમલાતદાર કાર્યાલય",
+    "hi": "ममलदार कार्यालय"
+  },
+  "Heir of a deceased senior citizen who received the qualifying old-age assistance.": {
+    "gu": "મૃત વરિષ્ઠ નાગરિકના વારસદાર કે જેણે યોગ્ય વૃદ્ધાવસ્થા સહાય પ્રાપ્ત કરી હતી.",
+    "hi": "एक मृत वृद्ध नागरिक का उत्तराधिकारी जिसने योग्य बुढ़ापे की सहायता प्राप्त की।"
+  },
+  "One-time INR 5000 funeral assistance through a bank account.": {
+    "gu": "બેંક ખાતા દ્વારા એક વખતના ₹5,000 અંતિમવિધિ સહાય.",
+    "hi": "बैंक खाते के माध्यम से एक बार में ₹5,000 अंतिम संस्कार सहायता।"
+  },
+  "Pension approval order, pension number or bank evidence of pension credit": {
+    "gu": "પેન્શન મંજૂરીનો આદેશ, પેન્શન નંબર અથવા પેન્શન ક્રેડિટના બેંક પુરાવા",
+    "hi": "पेंशन अनुमोदन आदेश, पेंशन संख्या या पेंशन क्रेडिट का बैंक प्रमाण"
+  },
+  "Ration card copy": {
+    "gu": "રેશન કાર્ડની નકલ",
+    "hi": "राशन कार्ड की प्रति"
+  },
+  "Applicant bank passbook copy": {
+    "gu": "અરજદાર બેંક પાસબુકની નકલ",
+    "hi": "आवेदक बैंक पासबुक की प्रति"
+  },
+  "Applicant Aadhaar": {
+    "gu": "અરજદાર આધાર",
+    "hi": "आवेदक आधार"
+  },
+  "Consent from other heirs if applicable": {
+    "gu": "અન્ય વારસદારોની સંમતિ જો લાગુ હોય તો",
+    "hi": "यदि लागू हो तो अन्य उत्तराधिकारियों की सहमति"
+  },
+  "Obtain the form from the Mamlatdar office.": {
+    "gu": "મામલાતદારની ઓફિસમાંથી ફોર્મ મેળવો.",
+    "hi": "Mamlatdar कार्यालय से फॉर्म प्राप्त करें।"
+  },
+  "Submit the form and pension, death and heir evidence to that office.": {
+    "gu": "ફોર્મ અને પેન્શન, મૃત્યુ અને વારસાગત પુરાવા તે ઓફિસમાં રજૂ કરો.",
+    "hi": "उस कार्यालय में फॉर्म और पेंशन, मृत्यु और उत्तराधिकारी प्रमाण प्रस्तुत करें।"
+  },
+  "Mahila Swavlamban Scheme": {
+    "gu": "મહિલા સ્વાવલંબન યોજના",
+    "hi": "माहिला स्वावलम्बन योजना"
+  },
+  "Gujarat Women Economic Development Corporation": {
+    "gu": "ગુજરાત મહિલા આર્થિક વિકાસ નિગમ",
+    "hi": "गुजरात महिला आर्थिक विकास निगम"
+  },
+  "Women meeting the department’s low-income or BPL and livelihood conditions. Confirm the thresholds from an operative order, since the public page’s figures need clarification.": {
+    "gu": "વિભાગની ઓછી આવક અથવા BPL અને આજીવિકાની સ્થિતિને પૂર્ણ કરતી મહિલાઓ. ઓપરેટિવ ઓર્ડરમાંથી થ્રેશોલ્ડની પુષ્ટિ કરો, કારણ કે જાહેર પૃષ્ઠના આંકડાઓને સ્પષ્ટતા કરવાની જરૂર છે.",
+    "hi": "कम आय वाले या बीपीएल और आजीविका की शर्तों को पूरा करने वाली महिलाएं। एक परिचालन आदेश से सीमाओं की पुष्टि करें, क्योंकि सार्वजनिक पृष्ठ के आंकड़ों में स्पष्टीकरण की आवश्यकता है।"
+  },
+  "Subsidy on a bankable activity, subject to department and lender approval. The department page describes 15 percent up to INR 30000.": {
+    "gu": "વિભાગ અને ધિરાણકર્તાની મંજૂરીને આધિન બેંકિંગ પ્રવૃત્તિ પર સબસિડી. વિભાગના પૃષ્ઠમાં 15 ટકા ₹30,000 સુધીનો વર્ણન છે.",
+    "hi": "एक बैंकेबल गतिविधि पर अनुदान, विभाग और ऋणदाता की स्वीकृति के अधीन। विभाग पृष्ठ में 15 प्रतिशत तक ₹30,000 का वर्णन किया गया है।"
+  },
+  "Quotation": {
+    "gu": "અવતરણ",
+    "hi": "उद्धरण"
+  },
+  "Experience proof": {
+    "gu": "અનુભવનો પુરાવો",
+    "hi": "अनुभव प्रमाण"
+  },
+  "Ask the corporation for the current prescribed application.": {
+    "gu": "વર્તમાન નિયત અરજી માટે કોર્પોરેશનને પૂછો.",
+    "hi": "वर्तमान निर्धारित आवेदन के लिए निगम से पूछें।"
+  },
+  "Submit evidence and activity details for review and bankable loan processing.": {
+    "gu": "સમીક્ષા માટે પુરાવા અને પ્રવૃત્તિ વિગતો સબમિટ કરો અને બેંકિંગ લોન પ્રક્રિયા.",
+    "hi": "समीक्षा और बैंकेबल ऋण प्रसंस्करण के लिए साक्ष्य और गतिविधि विवरण प्रस्तुत करें।"
+  },
+  "Vahali Dikari Yojana": {
+    "gu": "વાહાલી દીકરી યોજના",
+    "hi": "वैहली दीकरी योजना"
+  },
+  "Digital Gujarat or local WCD office": {
+    "gu": "ડિજિટલ ગુજરાત અથવા સ્થાનિક ડબલ્યુસીડી ઓફિસ",
+    "hi": "डिजिटल गुजरात या स्थानीय डब्ल्यूसीडी कार्यालय"
+  },
+  "Eligible daughter born on or after 2 August 2019 and family meeting the current conditions. Confirm the operative birth-order and household income rules.": {
+    "gu": "2 ઓગસ્ટ 2019 ના રોજ અથવા પછી જન્મેલી પાત્ર પુત્રી અને વર્તમાન શરતોને પૂર્ણ કરનારી કુટુંબ. જન્મ-વ્યવસ્થા અને ઘરની આવકના નિયમોની પુષ્ટિ કરો.",
+    "hi": "2 अगस्त 2019 को या उसके बाद पैदा होने वाली पात्र बेटी और मौजूदा शर्तों का पालन करने वाला परिवार। परिचालन जन्म-क्रम और घरेलू आय नियमों की पुष्टि करें।"
+  },
+  "Milestone-based assistance for a qualifying girl under the department scheme.": {
+    "gu": "વિભાગ યોજના હેઠળ ક્વોલિફાયિંગ છોકરી માટે માઇલસ્ટોન આધારિત સહાય.",
+    "hi": "विभाग योजना के तहत पात्र लड़की के लिए मील का पत्थर आधारित सहायता।"
+  },
+  "Obtain the application from the official forms page or local WCD office.": {
+    "gu": "સત્તાવાર ફોર્મ્સ પૃષ્ઠ અથવા સ્થાનિક ડબ્લ્યુસીડી ઓફિસમાંથી અરજી મેળવો.",
+    "hi": "आधिकारिक फॉर्म पेज या स्थानीय डब्ल्यूसीडी कार्यालय से आवेदन प्राप्त करें।"
+  },
+  "Check the current supporting evidence with that office and follow its application route.": {
+    "gu": "તે ઓફિસ સાથે વર્તમાન સમર્થન પુરાવા તપાસો અને તેની અરજી માર્ગ અનુસરો.",
+    "hi": "उस कार्यालय के साथ वर्तमान समर्थन साक्ष्य की जांच करें और उसके आवेदन मार्ग का पालन करें।"
+  },
+  "Pradhan Mantri Matru Vandana Yojana": {
+    "gu": "પ્રધાનમંત્રી મંત્રી માત્રુ વંદન યોજના",
+    "hi": "प्रधानमंत्री मातृ वंदना योजना"
+  },
+  "Centrally sponsored programme": {
+    "gu": "કેન્દ્ર દ્વારા પ્રાયોજિત કાર્યક્રમ",
+    "hi": "केंद्रीय प्रायोजित कार्यक्रम"
+  },
+  "PMMVY portal, UMANG or Anganwadi": {
+    "gu": "પીએમએમવીવાય પોર્ટલ, ઉમાંગ અથવા આંગણવાડી",
+    "hi": "पीएमएमवीवाई पोर्टल, उमांग या आंगनवाड़ी"
+  },
+  "Pregnant women and lactating mothers in eligible categories. Conditions differ for the first child and for the second child when she is a girl.": {
+    "gu": "સગર્ભા મહિલાઓ અને સ્તનપાન કરાવતી માતાઓ પાત્ર શ્રેણીઓમાં. પ્રથમ બાળક માટે શરતો અલગ હોય છે અને જ્યારે તે છોકરી હોય ત્યારે બીજા બાળક માટે.",
+    "hi": "गर्भवती और स्तनपान कराने वाली माताएँ पात्र श्रेणियों में। पहले बच्चे के लिए परिस्थितियां अलग-अलग होती हैं, जबकि दूसरी बच्ची लड़की है।"
+  },
+  "INR 5000 for eligible first-child maternity stages and INR 6000 for an eligible second child who is a girl, subject to the scheme conditions.": {
+    "gu": "યોજનાની શરતોને આધિન, પ્રથમ બાળકના માતૃત્વ તબક્કા માટે ₹5,000 અને બીજા બાળક માટે ₹6,000.",
+    "hi": "योजना की शर्तों के अधीन पात्र पहले बच्चे की मातृत्व चरणों के लिए 5000 रुपये और पात्र दूसरे बच्चे के लिए 6000 रुपये जो कि एक लड़की है।"
+  },
+  "Mother and Child Protection card": {
+    "gu": "માતા અને બાળક સુરક્ષા કાર્ડ",
+    "hi": "माँ और बच्चे संरक्षण कार्ड"
+  },
+  "Eligibility category evidence such as BPL proof": {
+    "gu": "પાત્રતા કેટેગરીના પુરાવા જેમ કે BPL સાબિતી",
+    "hi": "पात्रता श्रेणी का प्रमाण जैसे बीपीएल प्रमाण"
+  },
+  "Confirm stage-specific registration or child records with the Anganwadi or portal.": {
+    "gu": "આંગણવાડી અથવા પોર્ટલ પર સ્ટેજ સ્પેશિયલ રજીસ્ટ્રેશન કે બાળ રેકોર્ડની પુષ્ટિ કરો.",
+    "hi": "आंगनवाड़ी या पोर्टल पर चरण-विशिष्ट पंजीकरण या बाल रिकॉर्ड की पुष्टि करें।"
+  },
+  "Check eligibility and the required maternal and child health stages.": {
+    "gu": "પાત્રતા અને જરૂરી માતૃત્વ અને બાળ સ્વાસ્થ્ય તબક્કાની તપાસ કરો.",
+    "hi": "पात्रता और आवश्यक मातृ एवं बाल स्वास्थ्य चरणों की जांच करें।"
+  },
+  "Apply through the official service or ask the Anganwadi worker to assist.": {
+    "gu": "સત્તાવાર સેવા દ્વારા અરજી કરો અથવા આંગણવાડી કાર્યકર્તાને મદદ કરવા માટે કહો.",
+    "hi": "आधिकारिक सेवा के माध्यम से आवेदन करें या आंगनवाड़ी कार्यकर्ता से सहायता मांगें।"
+  },
+  "Mukhyamantri Matrushakti Yojana": {
+    "gu": "મુખ્યમંત્રી મિત્રશક્તિ યોજના",
+    "hi": "मुख्यामंत्री मातृशक्ति योजना"
+  },
+  "1000 Days portal and local Anganwadi": {
+    "gu": "1000 દિવસ પોર્ટલ અને સ્થાનિક આંગણવાડી",
+    "hi": "1000 दिन पोर्टल और स्थानीय आंगनवाड़ी"
+  },
+  "The department identifies first-time pregnant women and eligible mothers of a first child through the child’s early years. Check the current enrolment conditions.": {
+    "gu": "ડિપાર્ટમેન્ટ પ્રથમ વખત ગર્ભવતી મહિલાઓ અને બાળકના પ્રારંભિક વર્ષો સુધી પ્રથમ બાળકની પાત્ર માતાઓને ઓળખે છે. વર્તમાન નોંધણી શરતો તપાસો.",
+    "hi": "विभाग बच्चे के शुरुआती वर्षों तक पहली बार गर्भवती महिलाओं और पहले बच्चे की पात्र माताओं की पहचान करता है। वर्तमान नामांकन शर्तों की जांच करें।"
+  },
+  "Nutrition support administered through the state programme.": {
+    "gu": "રાજ્ય કાર્યક્રમ દ્વારા સંચાલિત પોષણ સહાય.",
+    "hi": "राज्य कार्यक्रम के माध्यम से प्रशासित पोषण सहायता।"
+  },
+  "Check the first-pregnancy or first-child route with the local Anganwadi.": {
+    "gu": "સ્થાનિક અંગનવાડી સાથે પ્રથમ ગર્ભાવસ્થા અથવા પ્રથમ બાળક માર્ગ તપાસો.",
+    "hi": "स्थानीय आंगनवाड़ी के साथ पहली गर्भावस्था या पहले बच्चे के मार्ग की जांच करें।"
+  },
+  "Follow the state 1000 Days portal enrolment instructions.": {
+    "gu": "રાજ્ય 1000 દિવસ પોર્ટલ નોંધણી સૂચનાઓનું પાલન કરો.",
+    "hi": "राज्य 1000 दिन पोर्टल में नामांकन के निर्देशों का पालन करें।"
+  },
+  "Sant Surdas Yojana": {
+    "gu": "સંત સુરત યોજના",
+    "hi": "संत सुर्द योजना"
+  },
+  "e-SamajKalyan or Digital Seva Setu at e-Gram": {
+    "gu": "ઈ-સમાજકલાયન અથવા ડિજિટલ સેવા સેતુ",
+    "hi": "ई-समज कल्याण या डिजिटल सेवा सेतु"
+  },
+  "Person with at least 60 percent disability under the Gujarat scheme page.": {
+    "gu": "ગુજરાત યોજના પૃષ્ઠ હેઠળ ઓછામાં ઓછી 60 ટકા અપંગતા ધરાવનાર વ્યક્તિ.",
+    "hi": "गुजरात योजना पृष्ठ के अंतर्गत कम से कम 60 प्रतिशत विकलांगता वाले व्यक्ति।"
+  },
+  "INR 1000 per month by direct transfer to a bank or post-office account.": {
+    "gu": "બેંક અથવા પોસ્ટ ઓફિસના ખાતામાં સીધી ટ્રાન્સફર દ્વારા દર મહિને ₹1,000.",
+    "hi": "बैंक या डाकघर के खाते में प्रत्यक्ष हस्तांतरण द्वारा प्रति माह ₹1,000।"
+  },
+  "Use the approved assisted or online application channel.": {
+    "gu": "મંજૂર સહાયક અથવા ઓનલાઇન એપ્લિકેશન ચેનલનો ઉપયોગ કરો.",
+    "hi": "अनुमोदित सहायक या ऑनलाइन आवेदन चैनल का उपयोग करें।"
+  },
+  "Ask the operator for the scheme-specific evidence and follow district verification.": {
+    "gu": "યોજના-વિશિષ્ટ પુરાવા માટે ઓપરેટરને પૂછો અને જિલ્લા ચકાસણીનું પાલન કરો.",
+    "hi": "योजना के विशिष्ट प्रमाणों के लिए ऑपरेटर से पूछें और जिला सत्यापन का पालन करें।"
+  },
+  "Gujarat Financial Assistance for Specified Disabilities": {
+    "gu": "ગુજરાતમાં ચોક્કસ અપંગતા માટે નાણાકીય સહાય",
+    "hi": "विशेष विकलांगों के लिए गुजरात वित्तीय सहायता"
+  },
+  "e-SamajKalyan online route": {
+    "gu": "ઈ-સામાજકલાયન ઓનલાઇન રૂટ",
+    "hi": "ई-समाज कल्याण ऑनलाइन मार्ग"
+  },
+  "Age up to 79 years and a specified disability. The source lists at least 50 percent for intellectual disability, cerebral palsy or autism, and at least 40 percent for muscular dystrophy or chronic neurological conditions.": {
+    "gu": "ઉંમર 79 વર્ષ સુધી અને જણાવેલી દિવ્યાંગતા હોવી જરૂરી છે. સ્રોત મુજબ બૌદ્ધિક દિવ્યાંગતા, સેરિબ્રલ પાલ્સી અથવા ઑટિઝમ માટે ઓછામાં ઓછી 50 ટકા દિવ્યાંગતા અને મસ્ક્યુલર ડિસ્ટ્રોફી અથવા લાંબા ગાળાની ચેતાતંત્રની બીમારી માટે ઓછામાં ઓછી 40 ટકા દિવ્યાંગતા જરૂરી છે.",
+    "hi": "79 वर्ष तक की आयु और एक विशिष्ट विकलांगता। स्रोत में कम से कम 50 प्रतिशत बौद्धिक विकलांगता, मस्तिष्क पक्षाघात या आत्मकेंद्रित के लिए सूचीबद्ध है, और कम से कम 40 प्रतिशत मांसपेशी डिस्ट्रोफी या पुरानी न्यूरोलॉजिकल स्थितियों के लिए।"
+  },
+  "Financial assistance for eligible persons under the state scheme.": {
+    "gu": "રાજ્ય યોજના હેઠળ પાત્ર વ્યક્તિઓ માટે નાણાકીય સહાય.",
+    "hi": "राज्य योजना के अंतर्गत पात्र व्यक्तियों को वित्तीय सहायता।"
+  },
+  "Select the exact financial assistance service for persons with intellectual disability in the department list.": {
+    "gu": "વિભાગની યાદીમાં બૌદ્ધિક અક્ષમતા ધરાવતા લોકો માટે ચોક્કસ નાણાકીય સહાય સેવા પસંદ કરો.",
+    "hi": "विभाग की सूची में बौद्धिक विकलांग व्यक्तियों के लिए वित्तीय सहायता सेवा का सही चयन करें।"
+  },
+  "Confirm the documents with the district officer and complete the e-SamajKalyan submission.": {
+    "gu": "જિલ્લા અધિકારી સાથે દસ્તાવેજોની પુષ્ટિ કરો અને ઈ-સમાજકલ્યાન રજૂઆત પૂર્ણ કરો.",
+    "hi": "दस्तावेजों की जिला अधिकारी से पुष्टि करें और ई-समाज कल्याण प्रस्तुतियों को पूरा करें।"
+  },
+  "Sakhi Niwas Working Women Hostel": {
+    "gu": "સાખી નિવાસ વર્કિંગ વુમન હોસ્ટેલ",
+    "hi": "साखी निवास कार्यरत महिला छात्रावास"
+  },
+  "Mission Shakti programme implemented in Gujarat": {
+    "gu": "ગુજરાતમાં મિશન શક્તિ કાર્યક્રમ અમલમાં આવ્યો",
+    "hi": "गुजरात में मिशन शक्ति कार्यक्रम लागू किया गया"
+  },
+  "Hostel or District Women and Child Development office": {
+    "gu": "હોસ્ટેલ અથવા જિલ્લા મહિલા અને બાળ વિકાસ કાર્યાલય",
+    "hi": "छात्रावास या जिला महिला एवं बाल विकास कार्यालय"
+  },
+  "Check the current hostel criteria. The official application is for the working-women hostel programme.": {
+    "gu": "વર્તમાન હોસ્ટેલ માપદંડ તપાસો. સત્તાવાર અરજી કામ કરતી મહિલાઓ માટે હોસ્ટેલ કાર્યક્રમ માટે છે.",
+    "hi": "वर्तमान छात्रावास मानदंडों की जाँच करें। आधिकारिक आवेदन श्रमिक महिला छात्रावास कार्यक्रम के लिए है।"
+  },
+  "Hostel accommodation for eligible women subject to availability and local rules.": {
+    "gu": "ઉપલબ્ધતા અને સ્થાનિક નિયમોને આધિન પાત્ર મહિલાઓ માટે છાત્રાલયમાં રહેવાનું.",
+    "hi": "पात्र महिलाओं के लिए हॉस्टल आवास उपलब्धता और स्थानीय नियमों के अधीन।"
+  },
+  "Use the official application form and ask the district office which facilities accept it.": {
+    "gu": "સત્તાવાર અરજી ફોર્મનો ઉપયોગ કરો અને જિલ્લા કાર્યાલયને પૂછો કે કઈ સુવિધાઓ તેને સ્વીકારે છે.",
+    "hi": "आधिकारिक आवेदन पत्र का उपयोग करें और जिला कार्यालय से पूछें कि कौन सी सुविधाएं इसे स्वीकार करती हैं।"
+  },
+  "Agricultural Land Purchase Assistance for SC Farmers": {
+    "gu": "એસસી ખેડૂતો માટે કૃષિ જમીન ખરીદવામાં સહાય",
+    "hi": "एससी किसानों के लिए कृषि भूमि खरीद में सहायता"
+  },
+  "e-SamajKalyan scheme-specific service": {
+    "gu": "ઈ-સમાજકલાયન યોજના માટે વિશિષ્ટ સેવા",
+    "hi": "ई-समाज कल्याण योजना विशिष्ट सेवा"
+  },
+  "Gujarat Scheduled Caste agricultural labourer meeting the e-SamajKalyan income and land-purchase conditions. The portal lists an income limit of INR 600000, one beneficiary per family, and a 15-year restriction on sale.": {
+    "gu": "ગુજરાત અનુસૂચિત જાતિના કૃષિ મજૂરો જે ઈ-સામાજ કલ્યાણ આવક અને જમીનની ખરીદીની શરતોને પૂર્ણ કરે છે. પોર્ટલ પર પ્રતિ પરિવાર એક લાભાર્થી માટે 600,000 રૂપિયાની આવક મર્યાદા અને વેચાણ પર 15 વર્ષનો પ્રતિબંધ સૂચિબદ્ધ છે.",
+    "hi": "गुजरात अनुसूचित जाति के कृषि श्रमिक जो ई-समाज कल्याण आय और भूमि खरीद की शर्तों को पूरा करते हैं। पोर्टल में प्रति परिवार 600000 रुपये की आय सीमा, एक लाभार्थी और बिक्री पर 15 साल का प्रतिबंध सूचीबद्ध है।"
+  },
+  "State financial assistance towards purchase of eligible agricultural land. Confirm the current amount in the portal or GR.": {
+    "gu": "પાત્ર ખેતીની જમીન ખરીદવા માટે રાજ્યની આર્થિક સહાય. હાલની રકમ પોર્ટલ કે સરકારી ઠરાવમાં તપાસો.",
+    "hi": "पात्र कृषि भूमि की खरीद के लिए राज्य वित्तीय सहायता। पोर्टल या जीआर में वर्तमान राशि की पुष्टि करें।"
+  },
+  "Caste certificate": {
+    "gu": "જાતિ પ્રમાણપત્ર",
+    "hi": "जाति प्रमाण पत्र"
+  },
+  "Talati evidence of farmer or agricultural labour status": {
+    "gu": "ખેડૂત અથવા કૃષિ મજૂરની સ્થિતિનો પુરાવો",
+    "hi": "किसान या कृषि श्रम की स्थिति का तालाती प्रमाण"
+  },
+  "Sale agreement": {
+    "gu": "વેચાણ કરાર",
+    "hi": "बिक्री समझौता"
+  },
+  "Revenue department sale permission where required": {
+    "gu": "જ્યારે જરૂરી હોય ત્યારે આવકવેરા વિભાગની વેચાણ પરવાનગી",
+    "hi": "आवश्यक होने पर राजस्व विभाग की बिक्री अनुमति"
+  },
+  "7/12 and 8-A land records": {
+    "gu": "7/12 અને 8-એ જમીન રેકોર્ડ્સ",
+    "hi": "7/12 और 8-ए भूमि रिकॉर्ड"
+  },
+  "Applicant bank proof": {
+    "gu": "અરજદાર બેંક સાબિતી",
+    "hi": "आवेदक के बैंक प्रमाण"
+  },
+  "Open the scheme-specific e-SamajKalyan page and confirm the current service and land transaction rules.": {
+    "gu": "યોજના-વિશિષ્ટ ઇ-સમાજકલાયન પૃષ્ઠ ખોલો અને વર્તમાન સેવા અને જમીન વ્યવહારના નિયમોની પુષ્ટિ કરો.",
+    "hi": "योजना-विशिष्ट ई-समाज कल्याण पृष्ठ खोलें और वर्तमान सेवा एवं भूमि लेनदेन नियमों की पुष्टि करें।"
+  },
+  "Prepare the land, caste and income evidence and apply on e-SamajKalyan.": {
+    "gu": "જમીન, જાતિ અને આવકના પુરાવા તૈયાર કરો અને ઈ-સમાજકલાયન પર અરજી કરો.",
+    "hi": "भूमि, जाति और आय का प्रमाण तैयार करें और ई-समाज कल्याण पर आवेदन करें।"
+  },
+  "Indira Gandhi National Disability Pension Scheme": {
+    "gu": "ઈન્દિરા ગાંધી રાષ્ટ્રીય અપંગતા પેન્શન યોજના",
+    "hi": "इंदिरा गांधी राष्ट्रीय विकलांगता पेंशन योजना"
+  },
+  "Central programme administered in Gujarat": {
+    "gu": "ગુજરાતમાં કેન્દ્રિય કાર્યક્રમ",
+    "hi": "गुजरात में प्रशासित केंद्रीय कार्यक्रम"
+  },
+  "District Social Security Officer or Digital Seva Setu at e-Gram": {
+    "gu": "ઇ-ગ્રામમાં જિલ્લા સામાજિક સુરક્ષા અધિકારી અથવા ડિજિટલ સેવા સેતુ",
+    "hi": "ई-ग्राम में जिला सामाजिक सुरक्षा अधिकारी या डिजिटल सेवा सेतु"
+  },
+  "The department lists age 18–79, at least 80 percent disability and applicable official BPL list inclusion. Check the boundary at age 79 before automating.": {
+    "gu": "ડિપાર્ટમેન્ટમાં ઉંમર 18 – 79, ઓછામાં ઓછી 80 ટકા અપંગતા અને લાગુ સત્તાવાર BPL યાદી સમાવેશ થાય છે. ઓટોમેશન પહેલાં 79 વર્ષની સરહદ તપાસો.",
+    "hi": "विभाग में 18 से 79 वर्ष की आयु, कम से कम 80 प्रतिशत विकलांगता और लागू आधिकारिक बीपीएल सूची शामिल है। स्वचालन करने से पहले 79 वर्ष की आयु सीमा की जांच करें।"
+  },
+  "The Gujarat department lists INR 1000 per month, paid by direct transfer.": {
+    "gu": "ગુજરાત વિભાગ દર મહિને 1000 ઈનઆરની યાદી આપે છે, જે સીધી ટ્રાન્સફર દ્વારા ચૂકવવામાં આવે છે.",
+    "hi": "गुजरात विभाग द्वारा प्रत्यक्ष हस्तांतरण के माध्यम से प्रति माह 1000 रुपये का भुगतान किया जाता है।"
+  },
+  "Disability identity card": {
+    "gu": "અપંગતા ઓળખ કાર્ડ",
+    "hi": "विकलांगता पहचान पत्र"
+  },
+  "Get the prescribed form from the district office and gather disability, age and BPL evidence.": {
+    "gu": "જિલ્લા કચેરીમાંથી સૂચિત ફોર્મ મેળવો અને અપંગતા, ઉંમર અને બીપીએલ પુરાવા એકત્ર કરો.",
+    "hi": "जिला कार्यालय से निर्धारित फॉर्म प्राप्त करें और विकलांगता, आयु और बीपीएल प्रमाण एकत्र करें।"
+  },
+  "Use a district submission or the assisted e-Gram route described by the department.": {
+    "gu": "વિભાગ દ્વારા વર્ણવેલ ડિસ્ટ્રિક્ટ સબમિશન અથવા સહાયિત ઇ-ગ્રામ રૂટનો ઉપયોગ કરો.",
+    "hi": "विभाग द्वारा वर्णित सहायक ई-ग्राम मार्ग का उपयोग करें।"
+  },
+  "VKY-157 Food Bill Assistance in College-Attached Hostels": {
+    "gu": "VKY-157 કોલેજ સાથે જોડાયેલા હોસ્ટેલ્સમાં ખાદ્ય બિલ સહાય",
+    "hi": "VKY-157 कॉलेज से जुड़ी छात्रावासों में खाद्य बिल सहायता"
+  },
+  "Digital Gujarat, through the applicable education route": {
+    "gu": "ડિજિટલ ગુજરાત, લાગુ શિક્ષણ માર્ગ દ્વારા",
+    "hi": "डिजिटल गुजरात, लागू शिक्षा मार्ग के माध्यम से"
+  },
+  "Check tribal category and qualifying college-attached hostel status.": {
+    "gu": "આદિજાતિની શ્રેણી અને ક્વોલિફાયિંગ કોલેજ જોડાયેલ છાત્રાલય સ્થિતિ તપાસો.",
+    "hi": "जनजातीय श्रेणी और योग्य कॉलेज से जुड़े छात्रावास की स्थिति देखें।"
+  },
+  "Support towards eligible hostel food costs.": {
+    "gu": "હૉસ્ટેલ ખાદ્ય ખર્ચ માટે સમર્થન.",
+    "hi": "पात्र छात्रावास भोजन लागतों के लिए सहायता।"
+  },
+  "Find the matching scheme code and academic-year notice on Digital Gujarat.": {
+    "gu": "ડિજિટલ ગુજરાત પર અનુરૂપ યોજના કોડ અને શૈક્ષણિક વર્ષની સૂચના શોધો.",
+    "hi": "डिजिटल गुजरात पर मिलान योजना कोड और शैक्षणिक वर्ष की सूचना खोजें।"
+  },
+  "Confirm programme-specific proof with the institute and submit through the prescribed route.": {
+    "gu": "સંસ્થા સાથે કાર્યક્રમ-વિશિષ્ટ પુરાવાની પુષ્ટિ કરો અને નિર્ધારિત માર્ગ દ્વારા રજૂ કરો.",
+    "hi": "संस्थान के साथ कार्यक्रम-विशिष्ट प्रमाण पत्र की पुष्टि करें और निर्धारित मार्ग से प्रस्तुत करें।"
+  },
+  "VKY-164 Instrumental Assistance for ST Students": {
+    "gu": "ST વિદ્યાર્થીઓ માટે VKY-164 ઇન્સ્ટ્રુમેન્ટલ સહાય",
+    "hi": "वीकेवाई-164 एसटी छात्रों के लिए उपकरण सहायता"
+  },
+  "Check the first-year medical, engineering or diploma route and tribal eligibility.": {
+    "gu": "પ્રથમ વર્ષના તબીબી, એન્જિનિયરિંગ અથવા ડિપ્લોમા માર્ગ અને આદિવાસી પાત્રતા તપાસો.",
+    "hi": "प्रथम वर्ष के चिकित्सा, इंजीनियरिंग या डिप्लोमा मार्ग और जनजातीय पात्रता की जांच करें।"
+  },
+  "Support for qualifying education-related instruments or equipment.": {
+    "gu": "ક્વોલિફાઇડ શિક્ષણ સંબંધિત સાધનો અથવા ઉપકરણો માટે ટેકો.",
+    "hi": "पात्र शिक्षा से संबंधित उपकरणों या उपकरण के लिए सहायता।"
+  },
+  "VKY-158 Swami Vivekanand Stipend for ITI Courses": {
+    "gu": "VKY-158 આઇટીઆઈ અભ્યાસક્રમો માટે સ્વામી વિવેકાનંદ શિષ્યવૃત્તિ",
+    "hi": "VKY-158 स्वामी विवेकानंद छात्रवृत्ति आईटीआई पाठ्यक्रमों के लिए"
+  },
+  "Check the tribal eligibility and ITI or vocational route with the department.": {
+    "gu": "વિભાગ સાથે આદિવાસી પાત્રતા અને આઇટીઆઈ અથવા વ્યવસાયિક માર્ગ તપાસો.",
+    "hi": "आदिवासी पात्रता और आईटीआई या विभाग के साथ व्यावसायिक मार्ग की जांच करें।"
+  },
+  "Stipend for qualifying training or technical study.": {
+    "gu": "લાયક તાલીમ અથવા તકનીકી અભ્યાસ માટે શિષ્યવૃત્તિ.",
+    "hi": "योग्यता प्रशिक्षण या तकनीकी अध्ययन के लिए छात्रवृत्ति।"
+  },
+  "VKY-156 Post-Matric Scholarship for ST Girls": {
+    "gu": "ST છોકરીઓ માટે VKY-156 પોસ્ટ-મેટ્રિક શિષ્યવૃત્તિ",
+    "hi": "ST लड़कियों के लिए VKY-156 पोस्ट मैट्रिक छात्रवृत्ति"
+  },
+  "ST girl in the relevant post-matric route. The district list identifies a family income category above INR 250000.": {
+    "gu": "સંબંધિત પોસ્ટ-મેટ્રિક રૂટમાં એસટી છોકરી. જિલ્લાની સૂચિમાં 250000 ઈનઆરથી ઉપરની પારિવારિક આવક શ્રેણીની ઓળખ થાય છે.",
+    "hi": "जिला सूची में आईएनआर 250000 से ऊपर की पारिवारिक आय श्रेणी की पहचान की गई है।"
+  },
+  "Scholarship assistance under the applicable post-matric route.": {
+    "gu": "લાગુ પોસ્ટ-મેટ્રિક રૂટ હેઠળ શિષ્યવૃત્તિ સહાય.",
+    "hi": "लागू पोस्ट-मैट्रिक मार्ग के तहत छात्रवृत्ति सहायता।"
+  },
+  "Umbrella Post-Matric Scholarship for ST Students": {
+    "gu": "એસટી વિદ્યાર્થીઓ માટે છત્રી પોસ્ટ-મેટ્રિક શિષ્યવૃત્તિ",
+    "hi": "एसटी छात्रों के लिए छाता पोस्ट मैट्रिक छात्रवृत्ति"
+  },
+  "ST student in qualifying post-matric education. Check the ordinary and freeship-card or medical-loan route separately.": {
+    "gu": "એસટી વિદ્યાર્થી ક્વોલિફાઇંગ પોસ્ટ-મેટ્રિક શિક્ષણ. સામાન્ય અને ફ્રીશિપ કાર્ડ અથવા મેડિકલ લોન માર્ગને અલગથી તપાસો.",
+    "hi": "अनुसूचित जनजाति (ST) के विद्यार्थी जो कक्षा 10 के बाद किसी पात्र पाठ्यक्रम में पढ़ रहे हैं। सामान्य, फ्रीशिप कार्ड और मेडिकल लोन के नियम अलग से देखें।"
+  },
+  "Post-matric scholarship under the Tribal Development Department programme.": {
+    "gu": "આદિવાસી વિકાસ વિભાગના કાર્યક્રમ હેઠળ પોસ્ટ-મેટ્રિક શિષ્યવૃત્તિ.",
+    "hi": "आदिवासी विकास विभाग के कार्यक्रम में पोस्ट मैट्रिक छात्रवृत्ति।"
+  },
+  "Namo Lakshmi Yojana": {
+    "gu": "નામો લક્ષ્મી યોજના",
+    "hi": "नमो लक्ष्मी योजना"
+  },
+  "Participating school or education office": {
+    "gu": "સહભાગી શાળા અથવા શિક્ષણ કાર્યાલય",
+    "hi": "भाग लेने वाला स्कूल या शिक्षा कार्यालय"
+  },
+  "Gujarat school scholarship for girls.": {
+    "gu": "છોકરીઓ માટે ગુજરાત શાળા શિષ્યવૃત્તિ.",
+    "hi": "लड़कियों के लिए गुजरात स्कूल की छात्रवृत्ति।"
+  },
+  "Namo Saraswati Vigyan Sadhana Yojana": {
+    "gu": "નામો સરસ્વતી વિજ્ઞાન સદ્ધાન યોજના",
+    "hi": "नमो सरस्वती ज्ञान साधना योजना"
+  },
+  "Gujarat school assistance for the eligible science education route.": {
+    "gu": "લાયક વિજ્ઞાન શિક્ષણ માર્ગ માટે ગુજરાત શાળા સહાય.",
+    "hi": "पात्र विज्ञान शिक्षा मार्ग के लिए गुजरात स्कूल सहायता।"
+  },
+  "PM-KUSUM Component B – Gujarat Standalone Solar Pumps": {
+    "gu": "પીએમ-કસુમ ઘટક બી  –  ગુજરાત સ્ટેન્ડલોન સોલર પંપ",
+    "hi": "PM-KUSUM घटक B  –  गुजरात स्टैंडअलोन सोलर पंप"
+  },
+  "Central programme implemented in Gujarat": {
+    "gu": "ગુજરાતમાં કેન્દ્રીય કાર્યક્રમ અમલમાં આવ્યો",
+    "hi": "गुजरात में लागू केंद्रीय कार्यक्रम"
+  },
+  "GUVNL programme portal and an empanelled vendor": {
+    "gu": "જીયુવીએનએલ પ્રોગ્રામ પોર્ટલ અને એક પેનલ વેન્ડર",
+    "hi": "जीयूवीएनएल कार्यक्रम पोर्टल और एक पैनेलेड आपूर्तिकर्ता"
+  },
+  "Farmer applying for a qualifying standalone solar agricultural pump under a Gujarat opening. Check the current component and vendor requirements.": {
+    "gu": "ગુજરાતમાં એક ઓપનિંગ હેઠળ ક્વોલિફાયિંગ સ્ટેન્ડલોન સોલર એગ્રીકલ્ચર પંપ માટે અરજી કરનાર ખેડૂત. વર્તમાન ઘટક અને વિક્રેતા જરૂરિયાતો તપાસો.",
+    "hi": "गुजरात के एक उद्घाटन के तहत एक योग्य स्टैंडअलोन सौर कृषि पंप के लिए आवेदन करने वाले किसान वर्तमान घटक और विक्रेता आवश्यकताओं की जांच करें।"
+  },
+  "Assistance towards installing an eligible standalone solar agricultural pump. Confirm the actual unit rate and contribution in the current state notice.": {
+    "gu": "યોગ્ય સ્વતંત્ર સોલર એગ્રીકલ્ચર પંપ સ્થાપિત કરવા માટે સહાય. વર્તમાન રાજ્ય સૂચનામાં વાસ્તવિક એકમ દર અને યોગદાનની પુષ્ટિ કરો.",
+    "hi": "एक पात्र स्टैंडअलोन सौर कृषि पंप की स्थापना के लिए सहायता। वर्तमान राज्य अधिसूचना में वास्तविक इकाई दर और योगदान की पुष्टि करें।"
+  },
+  "7/12, 8-A and 6 Hakpatrak land records": {
+    "gu": "7/12, 8-એ અને 6 હકપટ્રક જમીન રેકોર્ડ",
+    "hi": "7/12, 8-ए और 6 Hakpatrak भूमि रिकॉर्ड"
+  },
+  "Small or marginal farmer certificate where applicable": {
+    "gu": "નાના અથવા સીમાચિહ્ન ખેડૂતનું પ્રમાણપત્ર",
+    "hi": "छोटे या सीमांत किसान प्रमाण पत्र यदि लागू हो"
+  },
+  "Joint ownership NOC where applicable": {
+    "gu": "જો લાગુ હોય તો સંયુક્ત માલિકી એનઓસી",
+    "hi": "संयुक्त स्वामित्व एनओसी जहां लागू हो"
+  },
+  "GGRC inspection or application proof for the applicable micro-irrigation route": {
+    "gu": "લાગુ માઇક્રો-રેગેશન રૂટ માટે GGRC નિરીક્ષણ અથવા અરજી સાબિતી",
+    "hi": "लागू सूक्ष्म सिंचाई मार्ग के लिए जीजीआरसी निरीक्षण या आवेदन प्रमाण"
+  },
+  "Check the current GUVNL opening, operational guideline and vendor list.": {
+    "gu": "વર્તમાન GUVNL ઓપનિંગ, ઓપરેશનલ માર્ગદર્શિકા અને સપ્લાયર્સની યાદી તપાસો.",
+    "hi": "वर्तमान GUVNL उद्घाटन, परिचालन दिशानिर्देश और आपूर्तिकर्ता सूची की जांच करें।"
+  },
+  "For the route in the official state flowchart, select an empanelled vendor and provide the evidence for vendor-assisted submission.": {
+    "gu": "સત્તાવાર રાજ્ય પ્રવાહ ચાર્ટમાં રૂટ માટે, પેનલવાળા વિક્રેતાને પસંદ કરો અને વિક્રેતા દ્વારા સહાયિત સબમિશન માટેના પુરાવા પ્રદાન કરો.",
+    "hi": "आधिकारिक राज्य प्रवाह चार्ट में मार्ग के लिए, एक पैनेल वाले विक्रेता का चयन करें और विक्रेता द्वारा सहायता प्राप्त प्रस्तुत करने के प्रमाण प्रदान करें।"
+  }
+}

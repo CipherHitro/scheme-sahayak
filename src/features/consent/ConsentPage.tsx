@@ -1,5 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,37 +12,23 @@ import {
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
 import { useJourney } from '../../app/journey-context'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
 import { useTranslation } from '../../i18n'
 
 export function ConsentPage() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const { consentGiven, setConsentGiven, currentProfile, language } = useJourney()
   const { t } = useTranslation()
+  const { isSupported: speechSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
 
-  const [isSpeaking, setIsSpeaking] = useState(false)
-  const [speechSupported] = useState(() => {
-    return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
-  })
-
-  // Cancel any active speech on unmount
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
-    }
-  }, [])
-
-  const handleToggleSpeech = useCallback(() => {
-    if (!speechSupported || typeof window === 'undefined') return
+  const handleToggleSpeech = () => {
+    if (!speechSupported) return
 
     if (isSpeaking) {
-      window.speechSynthesis.cancel()
-      setIsSpeaking(false)
+      stop()
       return
     }
-
-    window.speechSynthesis.cancel()
 
     const readText = [
       t.consent.title,
@@ -58,23 +43,8 @@ export function ConsentPage() {
       t.consent.checkboxLabel,
     ].join('. ')
 
-    const utterance = new SpeechSynthesisUtterance(readText)
-
-    // Language mapping
-    if (language === 'gu') {
-      utterance.lang = 'gu-IN'
-    } else if (language === 'hi') {
-      utterance.lang = 'hi-IN'
-    } else {
-      utterance.lang = 'en-IN'
-    }
-
-    utterance.onend = () => setIsSpeaking(false)
-    utterance.onerror = () => setIsSpeaking(false)
-
-    setIsSpeaking(true)
-    window.speechSynthesis.speak(utterance)
-  }, [isSpeaking, speechSupported, language, t])
+    speak(readText, language)
+  }
 
   const handleContinue = () => {
     if (!consentGiven) return
@@ -83,7 +53,8 @@ export function ConsentPage() {
     if (currentProfile?.isSynthetic) {
       navigate('/results')
     } else {
-      navigate('/profile')
+      const scheme = params.get('scheme')
+      navigate(scheme ? `/profile?scheme=${encodeURIComponent(scheme)}` : '/profile')
     }
   }
 
@@ -104,9 +75,6 @@ export function ConsentPage() {
     >
       <div className="space-y-6">
         <header className="space-y-2">
-          <div className="inline-block px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-            Route: /consent
-          </div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h1 className="text-2xl sm:text-3xl font-bold text-neel tracking-tight">
               {t.consent.title}
@@ -220,15 +188,6 @@ export function ConsentPage() {
             {t.common.back}
           </Button>
 
-          <Button
-            size="default"
-            variant="primary"
-            disabled={!consentGiven}
-            icon={<ArrowRight />}
-            onClick={handleContinue}
-          >
-            {t.common.continue}
-          </Button>
         </div>
       </div>
     </AppShell>

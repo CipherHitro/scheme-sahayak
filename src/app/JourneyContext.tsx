@@ -11,7 +11,7 @@ import {
   clearJourneyStorage,
 } from '../lib/storage'
 import { JourneyContext, type JourneyContextValue } from './journey-context'
-import { SAMPLE_PERSONAS } from '../data/personas'
+import { SAMPLE_PERSONAS, type SamplePersona } from '../data/personas'
 
 export function JourneyProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = React.useState<Language>(() => getStoredLanguage('en'))
@@ -111,13 +111,15 @@ export function JourneyProvider({ children }: { children: React.ReactNode }) {
     })
   }, [language, textScale])
 
-  const loadSamplePersona = React.useCallback((persona: 'student' | 'farmer' | 'senior') => {
+  const loadSamplePersona = React.useCallback((persona: SamplePersona) => {
     const profile = SAMPLE_PERSONAS[persona]
     setJourney((prev) => ({
       ...prev,
       consentGiven: true,
       currentProfile: profile,
       activeSubjectId: profile.id,
+      selectedSchemeId: null,
+      documentConfirmations: {},
       mode: 'citizen',
     }))
   }, [])

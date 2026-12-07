@@ -11,17 +11,17 @@ export function explainEvaluation(
   scheme: SchemeRecord,
   language: Language = 'en'
 ): string {
-  // 1. Check for straddling income band
-  const straddlingCheck = evaluation.checks.find(
-    (c) => c.reasonCode === 'straddles_band'
-  )
-  if (straddlingCheck) {
-    const limit = String(straddlingCheck.expectedValue ?? '')
-    return t('engine.straddlesBand', { limit }, language)
+  const state = evaluation.profileMatch ?? evaluation.state
+  // A known failure takes precedence over an unrelated missing answer.
+  if (state !== 'not_matching') {
+    const straddlingCheck = evaluation.checks.find((check) => check.reasonCode === 'straddles_band')
+    if (straddlingCheck && typeof straddlingCheck.expectedValue === 'number') {
+      const limit = new Intl.NumberFormat(`${language}-IN`).format(straddlingCheck.expectedValue)
+      return t('engine.straddlesBand', { limit }, language)
+    }
   }
 
-  // 2. Not matching
-  if (evaluation.state === 'not_matching') {
+  if (state === 'not_matching') {
     const failedMandatory = evaluation.checks.filter(
       (c) => c.mandatory && c.result === 'fail'
     )
@@ -36,13 +36,13 @@ export function explainEvaluation(
   }
 
   // 3. Needs verification
-  if (evaluation.state === 'needs_verification') {
+  if (state === 'needs_verification') {
     return t('engine.needsVerification', undefined, language)
   }
 
   // 4. Possible (some criteria missing or unknown)
-  if (evaluation.state === 'possible') {
-    return t('engine.missingCriteria', undefined, language)
+  if (state === 'possible') {
+    return t(scheme.catalog ? 'catalog.possibleExplanation' : 'engine.missingCriteria', undefined, language)
   }
 
   // 5. Likely (all mandatory criteria pass)

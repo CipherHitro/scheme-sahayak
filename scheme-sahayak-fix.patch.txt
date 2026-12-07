@@ -1,0 +1,762 @@
+diff --git a/src/data/documentCatalog.ts b/src/data/documentCatalog.ts
+index 3497b80..0dec277 100644
+--- a/src/data/documentCatalog.ts
++++ b/src/data/documentCatalog.ts
+@@ -81,6 +81,102 @@ export const DOCUMENT_CATALOG: DocumentCatalogEntry[] = [
+       hi: 'पहचान प्रमाण',
+     },
+   },
++  {
++    id: 'aadhaar_card',
++    name: {
++      en: 'Aadhaar Card',
++      gu: 'આધાર કાર્ડ',
++      hi: 'आधार कार्ड',
++    },
++  },
++  {
++    id: 'project_report',
++    name: {
++      en: 'Project Report',
++      gu: 'પ્રોજેક્ટ અહેવાલ',
++      hi: 'परियोजना रिपोर्ट',
++    },
++  },
++  {
++    id: 'education_certificate',
++    name: {
++      en: 'Education Certificate',
++      gu: 'શૈક્ષણિક પ્રમાણપત્ર',
++      hi: 'शैक्षणिक प्रमाण पत्र',
++    },
++  },
++  {
++    id: 'address_proof',
++    name: {
++      en: 'Address Proof',
++      gu: 'સરનામાનો પુરાવો',
++      hi: 'पते का प्रमाण',
++    },
++  },
++  {
++    id: 'mobile_number',
++    name: {
++      en: 'Mobile Number',
++      gu: 'મોબાઇલ નંબર',
++      hi: 'मोबाइल नंबर',
++    },
++  },
++  {
++    id: 'business_registration',
++    name: {
++      en: 'Business Registration',
++      gu: 'વ્યવસાય નોંધણી',
++      hi: 'व्यवसाय पंजीकरण',
++    },
++  },
++  {
++    id: 'machinery_quotation',
++    name: {
++      en: 'Machinery Quotation',
++      gu: 'મશીનરીનું ભાવપત્રક',
++      hi: 'मशीनरी का मूल्य प्रस्ताव',
++    },
++  },
++  {
++    id: 'bank_statement',
++    name: {
++      en: 'Bank Statement',
++      gu: 'બેંક સ્ટેટમેન્ટ',
++      hi: 'बैंक स्टेटमेंट',
++    },
++  },
++  {
++    id: 'pan_card',
++    name: {
++      en: 'PAN Card',
++      gu: 'પાન કાર્ડ',
++      hi: 'पैन कार्ड',
++    },
++  },
++  {
++    id: 'certificate_of_vending',
++    name: {
++      en: 'Certificate of Vending',
++      gu: 'શેરી વેચાણ પ્રમાણપત્ર',
++      hi: 'पथ विक्रय प्रमाण पत्र',
++    },
++  },
++  {
++    id: 'letter_of_recommendation',
++    name: {
++      en: 'Letter of Recommendation',
++      gu: 'ભલામણ પત્ર',
++      hi: 'अनुशंसा पत्र',
++    },
++  },
++  {
++    id: 'worker_registration_card',
++    name: {
++      en: 'Worker Registration Card',
++      gu: 'શ્રમિક નોંધણી કાર્ડ',
++      hi: 'श्रमिक पंजीकरण कार्ड',
++    },
++  },
+ ]
+ 
+ export const DOCUMENT_CATALOG_MAP: Record<DocumentTypeId, DocumentCatalogEntry> =
+diff --git a/src/data/schemes.ts b/src/data/schemes.ts
+index 88377af..ba87dd0 100644
+--- a/src/data/schemes.ts
++++ b/src/data/schemes.ts
+@@ -1107,12 +1107,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'नई इकाइयों के लिए PMEGP सहायता 18 वर्ष से अधिक आयु के व्यक्तियों के लिए उपलब्ध है।',
+                 },
+             },
++        ],
++        manualChecks: [
+             {
+                 id: 'rule-pmegp-education',
+-                field: 'educationLevel',
+-                operator: 'in',
+-                value: ['class_8', 'class_10', 'class_12', 'diploma_or_iti', 'undergraduate', 'postgraduate'],
+-                mandatory: false,
+                 label: {
+                     en: 'Minimum Class 8 education is required for projects above specified cost limits',
+                     gu: 'નક્કી કરેલી પ્રોજેક્ટ ખર્ચ મર્યાદાથી વધુના પ્રોજેક્ટ માટે ઓછામાં ઓછું ધોરણ ૮ પાસ હોવું જરૂરી',
+@@ -1558,12 +1556,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'आयु कम से कम 18 वर्ष होनी चाहिए',
+                 },
+             },
++        ],
++        manualChecks: [
+             {
+                 id: 'rule-vishwakarma-occupation',
+-                field: 'occupation',
+-                operator: 'in',
+-                value: ['carpenter', 'boat_maker', 'blacksmith', 'hammer_tool_kit_maker', 'locksmith', 'goldsmith', 'potter', 'sculptor', 'stone_breaker', 'cobbler', 'mason', 'basket_mat_broom_maker', 'coir_weaver', 'doll_toy_maker', 'barber', 'garland_maker', 'washerman', 'tailor', 'fishing_net_maker'],
+-                mandatory: true,
+                 label: {
+                     en: 'Must work in one of the 18 notified traditional trades',
+                     gu: 'સૂચિત ૧૮ પરંપરાગત વ્યવસાયોમાંથી કોઈ એકમાં કામ કરતા હોવા જરૂરી',
+@@ -1646,7 +1642,7 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+         verification: {
+             status: 'needs_review',
+             reviewer: null,
+-            note: 'Trade list, age, family restriction, registration and benefit details based on official PM Vishwakarma information. Previous similar credit-scheme loan restrictions and government-service exclusions require additional profile fields before automated eligibility evaluation. Human sign-off pending.',
++            note: 'Trade list, age, family restriction, registration and benefit details based on official PM Vishwakarma information. The qualifying trade is a manual check: the profile does not capture exact trades, and the draft list needs reconciliation against the official list. Previous similar credit-scheme loan restrictions and government-service exclusions require additional profile fields before automated eligibility evaluation. Human sign-off pending.',
+         },
+     },
+     {
+@@ -2050,18 +2046,6 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'विद्यालय का विद्यार्थी होना आवश्यक है',
+                 },
+             },
+-            {
+-                id: 'rule-nmmss-education',
+-                field: 'educationLevel',
+-                operator: 'in',
+-                value: ['class_8', 'class_9', 'class_10', 'class_11', 'class_12'],
+-                mandatory: true,
+-                label: {
+-                    en: 'Fresh selection is for eligible Class 9 students; continuation is subject to renewal in Classes 10 to 12',
+-                    gu: 'નવી પસંદગી પાત્ર ધોરણ ૯ ના વિદ્યાર્થીઓ માટે છે; ધોરણ ૧૦ થી ૧૨ માં લાભ નવીનીકરણને આધીન છે',
+-                    hi: 'नया चयन पात्र कक्षा 9 के विद्यार्थियों के लिए है; कक्षा 10 से 12 में लाभ नवीनीकरण पर निर्भर है',
+-                },
+-            },
+             {
+                 id: 'rule-nmmss-income',
+                 field: 'annualHouseholdIncome',
+@@ -2075,6 +2059,16 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                 },
+             },
+         ],
++        manualChecks: [
++            {
++                id: 'rule-nmmss-education',
++                label: {
++                    en: 'Fresh selection is for eligible Class 9 students; continuation is subject to renewal in Classes 10 to 12',
++                    gu: 'નવી પસંદગી પાત્ર ધોરણ ૯ ના વિદ્યાર્થીઓ માટે છે; ધોરણ ૧૦ થી ૧૨ માં લાભ નવીનીકરણને આધીન છે',
++                    hi: 'नया चयन पात्र कक्षा 9 के विद्यार्थियों के लिए है; कक्षा 10 से 12 में लाभ नवीनीकरण पर निर्भर है',
++                },
++            },
++        ],
+         requiredDocuments: [{
+                 documentTypeId: 'income_certificate',
+                 required: true,
+@@ -2215,9 +2209,9 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+             },
+             {
+                 id: 'rule-sc-prescholarship-caste',
+-                field: 'casteCategory',
++                field: 'category',
+                 operator: 'eq',
+-                value: 'SC',
++                value: 'sc',
+                 mandatory: true,
+                 label: {
+                     en: 'Must belong to the Scheduled Caste category',
+@@ -2225,12 +2219,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'अनुसूचित जाति श्रेणी से होना आवश्यक है',
+                 },
+             },
++        ],
++        manualChecks: [
+             {
+                 id: 'rule-sc-prescholarship-education',
+-                field: 'educationLevel',
+-                operator: 'in',
+-                value: ['class_1', 'class_2', 'class_3', 'class_4', 'class_5', 'class_6', 'class_7', 'class_8', 'class_9', 'class_10'],
+-                mandatory: true,
+                 label: {
+                     en: 'Must be studying in Classes 1 to 10',
+                     gu: 'ધોરણ ૧ થી ૧૦ માં અભ્યાસ કરતા હોવા જરૂરી',
+@@ -2358,9 +2350,9 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+             },
+             {
+                 id: 'rule-sarasvati-caste',
+-                field: 'casteCategory',
++                field: 'category',
+                 operator: 'eq',
+-                value: 'SC',
++                value: 'sc',
+                 mandatory: true,
+                 label: {
+                     en: 'Must belong to the Scheduled Caste category',
+@@ -2368,18 +2360,6 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'अनुसूचित जाति श्रेणी से होना आवश्यक है',
+                 },
+             },
+-            {
+-                id: 'rule-sarasvati-education',
+-                field: 'educationLevel',
+-                operator: 'eq',
+-                value: 'class_9',
+-                mandatory: true,
+-                label: {
+-                    en: 'Must be studying in Standard 9',
+-                    gu: 'ધોરણ ૯ માં અભ્યાસ કરતી હોવી જરૂરી',
+-                    hi: 'कक्षा 9 में अध्ययनरत होना आवश्यक है',
+-                },
+-            },
+             {
+                 id: 'rule-sarasvati-income',
+                 field: 'annualHouseholdIncome',
+@@ -2393,6 +2373,16 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                 },
+             },
+         ],
++        manualChecks: [
++            {
++                id: 'rule-sarasvati-education',
++                label: {
++                    en: 'Must be studying in Standard 9',
++                    gu: 'ધોરણ ૯ માં અભ્યાસ કરતી હોવી જરૂરી',
++                    hi: 'कक्षा 9 में अध्ययनरत होना आवश्यक है',
++                },
++            },
++        ],
+         requiredDocuments: [{
+                 documentTypeId: 'caste_certificate',
+                 required: true,
+@@ -2499,12 +2489,10 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+                     hi: 'गुजरात बोर्ड योजना की शर्तों के अंतर्गत शामिल होना आवश्यक है',
+                 },
+             },
++        ],
++        manualChecks: [
+             {
+                 id: 'rule-bocw-occupation',
+-                field: 'occupation',
+-                operator: 'eq',
+-                value: 'construction_worker',
+-                mandatory: true,
+                 label: {
+                     en: 'Parent or guardian must be a registered construction worker',
+                     gu: 'માતા, પિતા અથવા વાલી નોંધાયેલા બાંધકામ શ્રમિક હોવા જરૂરી',
+@@ -2513,10 +2501,6 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+             },
+             {
+                 id: 'rule-bocw-student',
+-                field: 'occupation',
+-                operator: 'eq',
+-                value: 'student',
+-                mandatory: true,
+                 label: {
+                     en: 'Benefit is intended for the eligible child of the registered worker',
+                     gu: 'લાભ નોંધાયેલા શ્રમિકના પાત્ર બાળક માટે છે',
+@@ -2599,7 +2583,7 @@ const RAW_SCHEMES_DATASET: SchemeRecord[] = [{
+         verification: {
+             status: 'needs_review',
+             reviewer: null,
+-            note: 'The official Gujarat BOCW portal confirms education assistance for children of registered workers. Specific education-level benefit amounts, worker registration duration and renewal conditions are not encoded because the relevant detailed scheme rules must be checked before automation. Human sign-off pending.',
++            note: 'The official Gujarat BOCW portal confirms education assistance for children of registered workers. Manually confirm the parent or guardian’s registration and the child’s enrolment separately; the profile cannot evaluate those facts across two people. Specific education-level benefit amounts, worker registration duration and renewal conditions are not encoded because the relevant detailed scheme rules must be checked before automation. Human sign-off pending.',
+         },
+     },
+ 
+diff --git a/src/data/validation.ts b/src/data/validation.ts
+index 4c19626..4be66e5 100644
+--- a/src/data/validation.ts
++++ b/src/data/validation.ts
+@@ -1,10 +1,9 @@
+ import { z } from 'zod'
+ import { PROFILE_FIELDS } from '../domain/profile.fields'
+-import type { RuleField } from '../domain/profile.types'
++import { OCCUPATIONS, type BeneficiaryProfile, type RuleField } from '../domain/profile.types'
+ import { DOCUMENT_CATALOG_MAP } from './documentCatalog'
+ import type { DocumentTypeId } from '../domain/document.types'
+ import type { SchemeRecord } from '../domain/scheme.types'
+-import type { BeneficiaryProfile } from '../domain/profile.types'
+ import type { SampleHelperFamily } from './helperFamilies'
+ 
+ export const LocalisedTextSchema = z.object({
+@@ -109,6 +108,11 @@ export const SchemeRecordSchema = z
+         message: 'Scheme must contain at least one mandatory rule',
+       }
+     ),
++    manualChecks: z.array(z.object({
++      id: z.string().min(1),
++      label: LocalisedTextSchema,
++      explanation: LocalisedTextSchema.optional(),
++    })).optional(),
+     requiredDocuments: z.array(SchemeDocumentRequirementSchema),
+     applicationSteps: z.object({
+       en: z.array(z.string().min(1)),
+@@ -131,6 +135,13 @@ export const SchemeRecordSchema = z
+     }),
+   })
+   .superRefine((data, ctx) => {
++    if (data.manualChecks?.length && data.verification.status !== 'needs_review') {
++      ctx.addIssue({
++        code: z.ZodIssueCode.custom,
++        path: ['verification', 'status'],
++        message: 'Schemes with manual checks must remain marked as needs_review',
++      })
++    }
+     // lastVerifiedAt must be null unless verified
+     if (data.verification.status !== 'verified' && data.lastVerifiedAt !== null) {
+       ctx.addIssue({
+@@ -148,17 +159,7 @@ export const BeneficiaryProfileSchema = z.object({
+   age: z.number().nullable(),
+   gender: z.enum(['female', 'male', 'other', 'unknown']),
+   maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced_or_separated', 'unknown']),
+-  occupation: z.enum([
+-    'student',
+-    'farmer',
+-    'self_employed',
+-    'salaried',
+-    'unemployed',
+-    'homemaker',
+-    'retired_or_senior',
+-    'other',
+-    'unknown',
+-  ]),
++  occupation: z.enum(OCCUPATIONS),
+   educationLevel: z.enum([
+     'below_class_8',
+     'class_8_to_10',
+@@ -192,17 +193,7 @@ export const BeneficiaryProfileSchema = z.object({
+       age: z.number().nullable(),
+       gender: z.enum(['female', 'male', 'other', 'unknown']),
+       maritalStatus: z.enum(['single', 'married', 'widowed', 'divorced_or_separated', 'unknown']),
+-      occupation: z.enum([
+-        'student',
+-        'farmer',
+-        'self_employed',
+-        'salaried',
+-        'unemployed',
+-        'homemaker',
+-        'retired_or_senior',
+-        'other',
+-        'unknown',
+-      ]),
++      occupation: z.enum(OCCUPATIONS),
+       educationLevel: z.enum([
+         'below_class_8',
+         'class_8_to_10',
+diff --git a/src/domain/document.types.ts b/src/domain/document.types.ts
+index d576762..6411760 100644
+--- a/src/domain/document.types.ts
++++ b/src/domain/document.types.ts
+@@ -11,6 +11,18 @@ export type DocumentTypeId =
+   | 'land_record_7_12'
+   | 'bank_passbook'
+   | 'identity_proof'
++  | 'aadhaar_card'
++  | 'project_report'
++  | 'education_certificate'
++  | 'address_proof'
++  | 'mobile_number'
++  | 'business_registration'
++  | 'machinery_quotation'
++  | 'bank_statement'
++  | 'pan_card'
++  | 'certificate_of_vending'
++  | 'letter_of_recommendation'
++  | 'worker_registration_card'
+ 
+ export interface DocumentCatalogEntry {
+   id: DocumentTypeId
+diff --git a/src/domain/profile.fields.ts b/src/domain/profile.fields.ts
+index a971e2f..5967e75 100644
+--- a/src/domain/profile.fields.ts
++++ b/src/domain/profile.fields.ts
+@@ -1,4 +1,4 @@
+-import type { RuleField } from './profile.types'
++import { OCCUPATIONS, type RuleField } from './profile.types'
+ 
+ export interface ProfileFieldDefinition {
+   scope: 'person' | 'household'
+@@ -29,17 +29,7 @@ export const PROFILE_FIELDS: Record<RuleField, ProfileFieldDefinition> = {
+   occupation: {
+     scope: 'person',
+     kind: 'enum',
+-    allowedValues: [
+-      'student',
+-      'farmer',
+-      'self_employed',
+-      'salaried',
+-      'unemployed',
+-      'homemaker',
+-      'retired_or_senior',
+-      'other',
+-      'unknown',
+-    ],
++    allowedValues: OCCUPATIONS,
+     unknown: 'unknown',
+   },
+   educationLevel: {
+diff --git a/src/domain/profile.types.ts b/src/domain/profile.types.ts
+index 96c461e..a3cc506 100644
+--- a/src/domain/profile.types.ts
++++ b/src/domain/profile.types.ts
+@@ -6,16 +6,19 @@ export type IncomeBand = 'under_1l' | '1l_2_5l' | '2_5l_5l' | 'above_5l' | 'unkn
+ export type YesNoUnknown = 'yes' | 'no' | 'unknown'
+ export type Gender = 'female' | 'male' | 'other' | 'unknown'
+ export type MaritalStatus = 'single' | 'married' | 'widowed' | 'divorced_or_separated' | 'unknown'
+-export type Occupation =
+-  | 'student'
+-  | 'farmer'
+-  | 'self_employed'
+-  | 'salaried'
+-  | 'unemployed'
+-  | 'homemaker'
+-  | 'retired_or_senior'
+-  | 'other'
+-  | 'unknown'
++export const OCCUPATIONS = [
++  'student',
++  'farmer',
++  'self_employed',
++  'street_vendor',
++  'salaried',
++  'unemployed',
++  'homemaker',
++  'retired_or_senior',
++  'other',
++  'unknown',
++] as const
++export type Occupation = (typeof OCCUPATIONS)[number]
+ export type OccupationType = Occupation // backward compatibility alias
+ 
+ export type EducationLevel =
+diff --git a/src/domain/question.defs.ts b/src/domain/question.defs.ts
+index 9485c48..d160ea6 100644
+--- a/src/domain/question.defs.ts
++++ b/src/domain/question.defs.ts
+@@ -168,6 +168,10 @@ export const QUESTION_DEFS: QuestionDef[] = [
+           hi: 'वेतनभोगी कर्मचारी (निजी या सरकारी)',
+         },
+       },
++      {
++        value: 'street_vendor',
++        label: { en: 'Street vendor', gu: 'શેરી વિક્રેતા', hi: 'पथ विक्रेता' },
++      },
+       {
+         value: 'self_employed',
+         label: {
+diff --git a/src/domain/scheme.types.ts b/src/domain/scheme.types.ts
+index fa73c8e..6707c7b 100644
+--- a/src/domain/scheme.types.ts
++++ b/src/domain/scheme.types.ts
+@@ -53,6 +53,8 @@ export interface SchemeRecord {
+   benefitDescription: LocalisedText
+   beneficiaryScope: 'individual' | 'household'
+   rules: SchemeRule[]
++  /** Criteria the current profile cannot safely evaluate. */
++  manualChecks?: Pick<SchemeRule, 'id' | 'label' | 'explanation'>[]
+   requiredDocuments: SchemeDocumentRequirement[]
+   applicationSteps: Record<Language, string[]>
+   applicationUrl: string | null
+diff --git a/src/features/profile/ProfileReview.tsx b/src/features/profile/ProfileReview.tsx
+index 35828b9..aa08926 100644
+--- a/src/features/profile/ProfileReview.tsx
++++ b/src/features/profile/ProfileReview.tsx
+@@ -44,7 +44,7 @@ export function ProfileReview({
+   const [memRelation, setMemRelation] = useState<'spouse' | 'child' | 'parent' | 'sibling' | 'other'>('spouse')
+   const [memAge, setMemAge] = useState(30)
+   const [memGender, setMemGender] = useState<'female' | 'male' | 'other'>('female')
+-  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'retired_or_senior' | 'other'>('homemaker')
++  const [memOccupation, setMemOccupation] = useState<'student' | 'farmer' | 'homemaker' | 'salaried' | 'street_vendor' | 'retired_or_senior' | 'other'>('homemaker')
+   const [memMarital, setMemMarital] = useState<'single' | 'married' | 'widowed' | 'divorced_or_separated'>('married')
+ 
+   const handleSaveMember = (e: React.FormEvent) => {
+@@ -230,6 +230,7 @@ export function ProfileReview({
+                 <option value="student">Student</option>
+                 <option value="farmer">Farmer</option>
+                 <option value="salaried">Salaried</option>
++                <option value="street_vendor">{formatAnswerValue('occupation', 'street_vendor', language)}</option>
+                 <option value="retired_or_senior">Retired / Senior</option>
+                 <option value="other">Other</option>
+               </select>
+diff --git a/src/features/results/ResultsPage.tsx b/src/features/results/ResultsPage.tsx
+index a934998..5636078 100644
+--- a/src/features/results/ResultsPage.tsx
++++ b/src/features/results/ResultsPage.tsx
+@@ -446,7 +446,7 @@ export const ResultsPage: FC = () => {
+                   )}
+ 
+                   {/* To Confirm */}
+-                  {criteriaGrouping.confirm.length > 0 && (
++                  {(criteriaGrouping.confirm.length > 0 || !!selectedScheme.manualChecks?.length) && (
+                     <div className="space-y-2">
+                       <h3 className="text-xs font-bold uppercase tracking-wider text-haldi-ink flex items-center gap-1.5">
+                         <CircleHalf weight="fill" className="size-4 text-haldi" />
+@@ -461,6 +461,14 @@ export const ResultsPage: FC = () => {
+                             <span className="font-medium">{item.label}</span>
+                           </li>
+                         ))}
++                        {selectedScheme.manualChecks?.map((criterion) => (
++                          <li
++                            key={criterion.id}
++                            className="flex items-start gap-2 bg-haldi-soft/40 px-2.5 py-1.5 rounded-[6px]"
++                          >
++                            <span className="font-medium">{getLocText(criterion.label)}</span>
++                          </li>
++                        ))}
+                       </ul>
+                     </div>
+                   )}
+diff --git a/src/features/scheme-detail/SchemeDetailPage.tsx b/src/features/scheme-detail/SchemeDetailPage.tsx
+index 23f9503..d0a0c04 100644
+--- a/src/features/scheme-detail/SchemeDetailPage.tsx
++++ b/src/features/scheme-detail/SchemeDetailPage.tsx
+@@ -343,11 +343,11 @@ export const SchemeDetailPage: FC = () => {
+             )}
+ 
+             {/* 2. We need to confirm */}
+-            {confirmChecks.length > 0 && (
++            {(confirmChecks.length > 0 || !!scheme.manualChecks?.length) && (
+               <div className="p-4 sm:p-5 space-y-3">
+                 <h3 className="text-xs font-bold uppercase tracking-wider text-haldi-ink flex items-center gap-1.5">
+                   <CircleHalf weight="fill" className="size-4 text-haldi" />
+-                  <span>{t('results.criteriaConfirmHeading', undefined, language)} ({confirmChecks.length})</span>
++                  <span>{t('results.criteriaConfirmHeading', undefined, language)} ({confirmChecks.length + (scheme.manualChecks?.length ?? 0)})</span>
+                 </h3>
+                 <div className="space-y-2.5">
+                   {confirmChecks.map(({ check, rule }) => (
+@@ -373,6 +373,17 @@ export const SchemeDetailPage: FC = () => {
+                       )}
+                     </div>
+                   ))}
++                  {scheme.manualChecks?.map((criterion) => (
++                    <div
++                      key={criterion.id}
++                      className="p-3 bg-haldi-soft/30 border border-haldi/30 rounded-[8px] space-y-1 text-xs"
++                    >
++                      <p className="font-semibold text-neel">{getLocText(criterion.label)}</p>
++                      {criterion.explanation && (
++                        <p className="text-ink-2 italic pt-0.5">{getLocText(criterion.explanation)}</p>
++                      )}
++                    </div>
++                  ))}
+                 </div>
+               </div>
+             )}
+diff --git a/src/test/results-flow.test.tsx b/src/test/results-flow.test.tsx
+index a4aa9c7..b68cc55 100644
+--- a/src/test/results-flow.test.tsx
++++ b/src/test/results-flow.test.tsx
+@@ -214,7 +214,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+   })
+ 
+   describe('Demographic & Persona Scheme Filtering', () => {
+-    it('shows only student scholarships to student persona (Pooja)', () => {
++    it('shows student scholarships and hides farmer schemes for Pooja', () => {
+       setTestJourneyState(POOJA_STUDENT_PROFILE, 'en')
+ 
+       render(
+@@ -230,14 +230,16 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+         /Matching benefits for your household/i
+       )
+ 
+-      // Total count is 3 (mysy, pm-usp-csss, pm-vidyalaxmi)
+-      expect(screen.getByRole('button', { name: /All \(3\)/i })).toBeInTheDocument()
+-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
++      // The expanded dataset has nine schemes targeted to this profile.
++      expect(screen.getByRole('button', { name: /All \(9\)/i })).toBeInTheDocument()
++      expect(screen.getByText(/Showing 9 of 9 schemes/i)).toBeInTheDocument()
+ 
+       // Student scholarships are displayed
+       expect(screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length).toBeGreaterThanOrEqual(1)
+       expect(screen.getAllByText(/PM-USP/i).length).toBeGreaterThanOrEqual(1)
+ 
++      expect(screen.getAllByText(/National Means-cum-Merit Scholarship Scheme/i).length).toBeGreaterThanOrEqual(1)
++
+       // Farmer schemes are NOT displayed to student
+       expect(screen.queryByText(/PM-KISAN/i)).not.toBeInTheDocument()
+       expect(screen.queryByText(/Wire Fencing/i)).not.toBeInTheDocument()
+@@ -305,10 +307,10 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+       expect(possibleButton).toHaveAttribute('aria-pressed', 'true')
+ 
+       // Restore All
+-      const allButton = screen.getByRole('button', { name: /All \(3\)/i })
++      const allButton = screen.getByRole('button', { name: /All \(9\)/i })
+       fireEvent.click(allButton)
+       expect(allButton).toHaveAttribute('aria-pressed', 'true')
+-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
++      expect(screen.getByText(/Showing 9 of 9 schemes/i)).toBeInTheDocument()
+     })
+ 
+     it('changing a mandatory profile answer changes visible status, counts, and Dot-row label', () => {
+@@ -325,7 +327,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+       expect(
+         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
+       ).toBeGreaterThanOrEqual(1)
+-      const initialCountText = screen.getByText(/Showing \d+ of 3 schemes/i).textContent
++      const initialCountText = screen.getByText(/Showing \d+ of 9 schemes/i).textContent
+ 
+       unmount()
+ 
+@@ -344,7 +346,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+         </MemoryRouter>
+       )
+ 
+-      expect(screen.getByText(/Showing \d+ of 3 schemes/i)).toBeInTheDocument()
++      expect(screen.getByText(/Showing \d+ of 9 schemes/i)).toBeInTheDocument()
+       expect(
+         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
+       ).toBeGreaterThanOrEqual(1)
+@@ -385,7 +387,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
+         /તમારા માટે ઉપલબ્ધ સરકારી યોજનાઓ/i
+       )
+ 
+-      expect(screen.getByRole('button', { name: /બધી \(3\)/i })).toBeInTheDocument()
++      expect(screen.getByRole('button', { name: /બધી \(9\)/i })).toBeInTheDocument()
+ 
+       expect(
+         screen.getAllByText(/મુખ્યમંત્રી યુવા સ્વાવલંબન યોજના/i).length
+diff --git a/src/test/scheme-merge-regression.test.tsx b/src/test/scheme-merge-regression.test.tsx
+new file mode 100644
+index 0000000..a2778fe
+--- /dev/null
++++ b/src/test/scheme-merge-regression.test.tsx
+@@ -0,0 +1,108 @@
++import { render, screen } from '@testing-library/react'
++import { MemoryRouter, Route, Routes } from 'react-router-dom'
++import { describe, expect, it } from 'vitest'
++import { JourneyProvider } from '../app/JourneyContext'
++import { SchemeDetailPage } from '../features/scheme-detail/SchemeDetailPage'
++import { setStoredJourneyState, setStoredLanguage } from '../lib/storage'
++import { SCHEMES_DATASET } from '../data/schemes'
++import { SAMPLE_PERSONAS } from '../data/personas'
++import { BeneficiaryProfileSchema, SchemeRecordSchema } from '../data/validation'
++import { evaluateRule, evaluateScheme } from '../domain/eligibility/evaluator'
++import { isSchemeTargetedToSubject } from '../domain/eligibility/targeting'
++import { formatAnswerValue } from '../domain/question.defs'
++import { buildSubject } from '../domain/subject'
++
++function schemeById(id: string) {
++  const scheme = SCHEMES_DATASET.find((record) => record.id === id)
++  if (!scheme) throw new Error(`Missing scheme: ${id}`)
++  return scheme
++}
++
++describe('Merged scheme dataset', () => {
++  it('keeps all 11 contributed schemes available in the validated dataset', () => {
++    for (const id of [
++      'pmegp', 'mahila_swavalamban', 'manav_kalyan', 'pm_vishwakarma', 'pmfme',
++      'cgtmse', 'pm_svanidhi', 'nmmss', 'gujarat_sc_pre_ssc',
++      'sarasvati_sadhana', 'gujarat_bocw_education',
++    ]) {
++      expect(schemeById(id).verification.status).toBe('needs_review')
++    }
++  })
++
++  it.each(['gujarat_sc_pre_ssc', 'sarasvati_sadhana'])(
++    'evaluates the caste criterion of %s using the profile category',
++    (id) => {
++      const rule = schemeById(id).rules.find((candidate) => candidate.field === 'category')
++      if (!rule) throw new Error('Missing category rule')
++      const subject = buildSubject(SAMPLE_PERSONAS.student)
++      expect(evaluateRule(rule, { ...subject, category: 'sc' }).result).toBe('pass')
++      expect(evaluateRule(rule, { ...subject, category: 'general' }).result).toBe('fail')
++    },
++  )
++
++  it('accepts and matches street vending for both primary and family profiles', () => {
++    const sample = SAMPLE_PERSONAS.student
++    const parsed = BeneficiaryProfileSchema.parse({
++      ...sample,
++      occupation: 'street_vendor',
++      familyMembers: sample.familyMembers.map((member) => ({ ...member, occupation: 'street_vendor' })),
++    })
++    const scheme = schemeById('pm_svanidhi')
++    expect(isSchemeTargetedToSubject(scheme, buildSubject(parsed))).toBe(true)
++    expect(isSchemeTargetedToSubject(scheme, buildSubject(parsed, parsed.familyMembers[0].id))).toBe(true)
++    expect(isSchemeTargetedToSubject(scheme, buildSubject(sample))).toBe(false)
++    for (const language of ['en', 'gu', 'hi'] as const) {
++      expect(formatAnswerValue('occupation', 'street_vendor', language)).not.toBe('street_vendor')
++    }
++  })
++
++  it('preserves unmodeled grade and trade criteria without treating them as automated rules', () => {
++    for (const [id, checkId] of [
++      ['pmegp', 'rule-pmegp-education'],
++      ['pm_vishwakarma', 'rule-vishwakarma-occupation'],
++      ['nmmss', 'rule-nmmss-education'],
++      ['gujarat_sc_pre_ssc', 'rule-sc-prescholarship-education'],
++      ['sarasvati_sadhana', 'rule-sarasvati-education'],
++    ]) {
++      const scheme = schemeById(id)
++      expect(scheme.rules.some((rule) => rule.id === checkId)).toBe(false)
++      expect(scheme.manualChecks?.map((criterion) => criterion.id)).toContain(checkId)
++      expect(SchemeRecordSchema.safeParse({
++        ...scheme, verification: { status: 'verified', reviewer: null },
++      }).success).toBe(false)
++    }
++  })
++
++  it('shows parent and child requirements on the scheme detail page', () => {
++    const profile = SAMPLE_PERSONAS.student
++    setStoredLanguage('en')
++    setStoredJourneyState({
++      language: 'en', textScale: 1, consentGiven: true, mode: 'citizen',
++      currentProfile: profile, activeSubjectId: profile.id,
++      selectedSchemeId: 'gujarat_bocw_education', documentConfirmations: {},
++    })
++    render(
++      <MemoryRouter initialEntries={['/schemes/gujarat_bocw_education']}>
++        <JourneyProvider>
++          <Routes>
++            <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
++          </Routes>
++        </JourneyProvider>
++      </MemoryRouter>,
++    )
++    expect(screen.getByText('Parent or guardian must be a registered construction worker')).toBeVisible()
++    expect(screen.getByText('Benefit is intended for the eligible child of the registered worker')).toBeVisible()
++  })
++
++  it('keeps construction-worker education assistance visible and pending a manual check', () => {
++    const scheme = schemeById('gujarat_bocw_education')
++    const parent = buildSubject(SAMPLE_PERSONAS.farmer)
++    const child = buildSubject(SAMPLE_PERSONAS.student)
++    expect(scheme.rules.every((rule) => rule.field !== 'occupation')).toBe(true)
++    expect(isSchemeTargetedToSubject(scheme, parent)).toBe(true)
++    expect(isSchemeTargetedToSubject(scheme, child)).toBe(true)
++    expect(evaluateScheme(scheme, parent, new Date('2026-12-06')).state).toBe('needs_verification')
++    expect(scheme.verification.note).toMatch(/registration and the child’s enrolment/)
++    expect(scheme.requiredDocuments.some((document) => document.documentTypeId === 'worker_registration_card')).toBe(true)
++  })
++})

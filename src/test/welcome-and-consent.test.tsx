@@ -77,7 +77,7 @@ describe('Phase 6: Welcome and Consent Flow', () => {
       fireEvent.click(findBenefitsBtns[0])
 
       // Should now be on Consent route
-      expect(screen.getByText(/Route: \/consent/i)).toBeDefined()
+      expect(screen.getByRole('checkbox')).toBeInTheDocument()
     })
 
     it('navigates from Welcome to Helper when secondary button is clicked', () => {
@@ -137,7 +137,7 @@ describe('Phase 6: Welcome and Consent Flow', () => {
       fireEvent.click(studentBtn)
 
       // Navigated to consent
-      expect(screen.getByText(/Route: \/consent/i)).toBeDefined()
+      expect(screen.getByRole('checkbox')).toBeInTheDocument()
     })
   })
 
@@ -145,7 +145,7 @@ describe('Phase 6: Welcome and Consent Flow', () => {
     it('renders 4 consent pillars: What we ask, What we do, What we never do, How to clear', () => {
       renderFlow('/consent')
 
-      expect(screen.getByText(/Route: \/consent/i)).toBeDefined()
+      expect(screen.getByRole('checkbox')).toBeInTheDocument()
 
       // Check all 4 pillar headings exist
       expect(
@@ -231,7 +231,7 @@ describe('Phase 6: Welcome and Consent Flow', () => {
       fireEvent.click(studentBtn)
 
       // Arrives at consent with loaded persona
-      expect(screen.getByText(/Route: \/consent/i)).toBeDefined()
+      expect(screen.getByRole('checkbox')).toBeInTheDocument()
 
       const checkbox = screen.getByRole('checkbox')
       expect(checkbox).toBeChecked()

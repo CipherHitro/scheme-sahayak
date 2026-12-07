@@ -1,14 +1,16 @@
 import { useState, useMemo, useEffect, useCallback, type FC } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
   ArrowSquareOut,
   CheckCircle,
   CircleHalf,
-  MinusCircle,
   FileText,
+  MinusCircle,
   SlidersHorizontal,
+  SpeakerHigh,
+  Stop,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
 import { Button } from '../../components/ui/Button'
@@ -19,17 +21,20 @@ import { SubjectSwitcher } from '../../components/domain/SubjectSwitcher'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { useJourney } from '../../app/journey-context'
-import { SCHEMES_DATASET } from '../../data/schemes'
+import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
+import { buildSchemeSpeechText } from '../../lib/page-speech'
+import { SCHEMES_BY_ID as schemesById, SCHEMES_DATASET } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { evaluateScheme, sortEvaluations } from '../../domain/eligibility/evaluator'
+import { matchesSchemeQuery } from '../../domain/scheme-search'
 import { isSchemeTargetedToSubject } from '../../domain/eligibility/targeting'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
-import type { SchemeRecord, RuleEvaluation } from '../../domain/scheme.types'
+import type { EligibilityState, RuleEvaluation } from '../../domain/scheme.types'
 import type { LocalisedText } from '../../domain/profile.types'
 import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
 
-export type FilterType = 'all' | 'likely' | 'possible'
+export type FilterType = 'all' | EligibilityState
 
 export const ResultsPage: FC = () => {
   const navigate = useNavigate()
@@ -69,11 +74,11 @@ export const ResultsPage: FC = () => {
 
   const now = useMemo(() => new Date(), [])
 
-  // Persona targeting: student only sees student schemes, farmer only sees farmer schemes!
+  const [includeEveryAudience, setIncludeEveryAudience] = useState(false)
   const targetedSchemes = useMemo(() => {
-    if (!subject) return SCHEMES_DATASET
+    if (!subject || includeEveryAudience) return SCHEMES_DATASET
     return SCHEMES_DATASET.filter((scheme) => isSchemeTargetedToSubject(scheme, subject))
-  }, [subject])
+  }, [subject, includeEveryAudience])
 
   const rawEvaluations = useMemo(() => {
     if (!subject) return []
@@ -87,41 +92,27 @@ export const ResultsPage: FC = () => {
 
   const sortedEvaluations = useMemo(() => {
     if (rawEvaluations.length === 0) return []
-    return sortEvaluations(rawEvaluations, targetedSchemes, language)
-  }, [rawEvaluations, targetedSchemes, language])
+    return sortEvaluations(rawEvaluations, schemesById, language)
+  }, [rawEvaluations, language])
 
-  // Map of scheme id to scheme record
-  const schemesById = useMemo(() => {
-    const map = new Map<string, SchemeRecord>()
-    for (const scheme of SCHEMES_DATASET) {
-      map.set(scheme.id, scheme)
-    }
-    return map
-  }, [])
-
-  // Filter state and derived counts
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
-
+  const [query, setQuery] = useState('')
+  const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
+  const [speakingSchemeId, setSpeakingSchemeId] = useState<string | null>(null)
+  const searchableEvaluations = sortedEvaluations.filter(({ schemeId }) => {
+    const scheme = schemesById.get(schemeId)
+    return scheme && matchesSchemeQuery(scheme, query)
+  })
+  const filters: { id: FilterType; label: string }[] = [
+    { id: 'all', label: 'results.filterAll' },
+    { id: 'possible', label: 'results.filterPossibly' },
+    { id: 'not_matching', label: 'catalog.filterNotMatching' },
+    { id: 'needs_verification', label: 'catalog.filterNeedsChecking' },
+  ]
   const totalCount = sortedEvaluations.length
-  const likelyCount = useMemo(
-    () => sortedEvaluations.filter((e) => e.state === 'likely').length,
-    [sortedEvaluations]
+  const filteredEvaluations = searchableEvaluations.filter(
+    (item) => activeFilter === 'all' || (item.profileMatch ?? item.state) === activeFilter,
   )
-  const possibleCount = useMemo(
-    () => sortedEvaluations.filter((e) => e.state === 'possible').length,
-    [sortedEvaluations]
-  )
-
-  const filteredEvaluations = useMemo(() => {
-    if (activeFilter === 'likely') {
-      return sortedEvaluations.filter((e) => e.state === 'likely')
-    }
-    if (activeFilter === 'possible') {
-      return sortedEvaluations.filter((e) => e.state === 'possible')
-    }
-    // 'all' includes likely, possible, needs_verification, and not_matching
-    return sortedEvaluations
-  }, [sortedEvaluations, activeFilter])
 
   // Selection state for Master-Detail (Desktop >= 1024px)
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -132,21 +123,9 @@ export const ResultsPage: FC = () => {
   })
 
   // Ensure active selectedId is valid when filtered list changes
-  const activeSelectedId = useMemo(() => {
-    if (filteredEvaluations.some((e) => e.schemeId === selectedId)) {
-      return selectedId
-    }
-    return filteredEvaluations[0]?.schemeId ?? ''
-  }, [filteredEvaluations, selectedId])
-
-  const selectedEvaluation = useMemo(
-    () => sortedEvaluations.find((e) => e.schemeId === activeSelectedId),
-    [sortedEvaluations, activeSelectedId]
-  )
-  const selectedScheme = useMemo(
-    () => (activeSelectedId ? schemesById.get(activeSelectedId) : undefined),
-    [schemesById, activeSelectedId]
-  )
+  const selectedEvaluation = filteredEvaluations.find((item) => item.schemeId === selectedId) ?? filteredEvaluations[0]
+  const activeSelectedId = selectedEvaluation?.schemeId
+  const selectedScheme = activeSelectedId ? schemesById.get(activeSelectedId) : undefined
 
   // Localised text helper
   const getLocText = useCallback(
@@ -158,7 +137,7 @@ export const ResultsPage: FC = () => {
   )
 
   // Criteria groupings for desktop preview pane
-  const criteriaGrouping = useMemo(() => {
+  const criteriaGrouping = (() => {
     if (!selectedEvaluation || !selectedScheme) return null
 
     const met: { check: RuleEvaluation; label: string }[] = []
@@ -179,23 +158,20 @@ export const ResultsPage: FC = () => {
     }
 
     return { met, confirm, unmet }
-  }, [selectedEvaluation, selectedScheme, getLocText])
+  })()
 
   // Deep-link recovery guard if no profile is present
   if (!currentProfile) {
     return (
       <AppShell singleColumn>
         <StateRecoveryCard
-          requiredFor="scheme results"
+          requiredFor={t('recovery.results', undefined, language)}
           recoveryPath="/profile"
           recoveryLabel={t('results.goToProfileBtn', undefined, language)}
         />
       </AppShell>
     )
   }
-
-  // Top/Primary matched scheme for mobile primary action
-  const primarySchemeId = sortedEvaluations[0]?.schemeId ?? 'mysy'
 
   const handleSchemeClick = (schemeId: string) => {
     setSelectedSchemeId(schemeId)
@@ -213,29 +189,7 @@ export const ResultsPage: FC = () => {
   }
 
   return (
-    <AppShell
-      singleColumn={false}
-      bottomAction={
-        <div className="lg:hidden flex flex-col gap-2">
-          <Button
-            fullWidth
-            size="large"
-            variant="primary"
-            icon={<ArrowRight />}
-            onClick={() => handleOpenDetail(activeSelectedId || primarySchemeId)}
-          >
-            {t('results.primaryMatchedBtn', undefined, language)}
-          </Button>
-        </div>
-      }
-    >
-      {/* Route Badge for development / audit test suite */}
-      <div className="mb-4">
-        <div className="inline-block px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-          Route: /results
-        </div>
-      </div>
-
+    <AppShell singleColumn={false}>
       {/* Main Two-Pane Master-Detail Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-8 items-start">
         {/* LEFT COLUMN: Master List */}
@@ -262,53 +216,49 @@ export const ResultsPage: FC = () => {
             </div>
           )}
 
-          {/* Filter Chips */}
+          <label className="block space-y-1.5 text-sm font-semibold">
+            <span>{t('catalog.search', undefined, language)}</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="block w-full min-h-12 rounded-control border border-line bg-paper px-3 text-base"
+            />
+          </label>
+          <label className="flex min-h-12 items-center gap-3 text-sm font-medium">
+            <input
+              type="checkbox"
+              className="size-5 accent-neel"
+              checked={includeEveryAudience}
+              onChange={(event) => setIncludeEveryAudience(event.target.checked)}
+            />
+            {t('catalog.showAllAudiences', undefined, language)}
+          </label>
+
           <div
-            role="toolbar"
-            aria-label="Filter schemes by eligibility status"
+            role="group"
+            aria-label={t('results.statusFilters', undefined, language)}
             className="flex items-center gap-2 flex-wrap"
           >
-            <button
-              type="button"
-              onClick={() => setActiveFilter('all')}
-              aria-pressed={activeFilter === 'all'}
-              className={cn(
-                'min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer select-none',
-                activeFilter === 'all'
-                  ? 'bg-neel text-paper border border-neel shadow-none'
-                  : 'bg-paper text-neel border border-line hover:bg-salt'
-              )}
-            >
-              {t('results.filterAll', undefined, language)} ({totalCount})
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveFilter('likely')}
-              aria-pressed={activeFilter === 'likely'}
-              className={cn(
-                'min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer select-none',
-                activeFilter === 'likely'
-                  ? 'bg-neel text-paper border border-neel shadow-none'
-                  : 'bg-paper text-neel border border-line hover:bg-salt'
-              )}
-            >
-              {t('results.filterLikely', undefined, language)} ({likelyCount})
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveFilter('possible')}
-              aria-pressed={activeFilter === 'possible'}
-              className={cn(
-                'min-h-[44px] px-3.5 sm:px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer select-none',
-                activeFilter === 'possible'
-                  ? 'bg-neel text-paper border border-neel shadow-none'
-                  : 'bg-paper text-neel border border-line hover:bg-salt'
-              )}
-            >
-              {t('results.filterPossibly', undefined, language)} ({possibleCount})
-            </button>
+            {filters.map(({ id, label }) => {
+              const count = id === 'all' ? searchableEvaluations.length : searchableEvaluations.filter(
+                (item) => (item.profileMatch ?? item.state) === id,
+              ).length
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveFilter(id)}
+                  aria-pressed={activeFilter === id}
+                  className={cn(
+                    'min-h-12 px-3.5 rounded-full text-sm font-semibold border',
+                    activeFilter === id ? 'bg-neel text-paper border-neel' : 'bg-paper text-neel border-line hover:bg-salt-2',
+                  )}
+                >
+                  {t(label, undefined, language)} ({count})
+                </button>
+              )
+            })}
           </div>
 
           {/* Result Count Live Region */}
@@ -330,24 +280,57 @@ export const ResultsPage: FC = () => {
               title={t('results.noSchemesFound', undefined, language)}
               description={t('results.noSchemesFoundDesc', undefined, language)}
               actionLabel={t('results.showAllBtn', undefined, language)}
-              onAction={() => setActiveFilter('all')}
+              onAction={() => { setActiveFilter('all'); setQuery('') }}
             />
           ) : (
             <div className="bg-paper border border-line rounded-[14px] divide-y divide-line overflow-hidden shadow-none">
               {filteredEvaluations.map((evaluation) => {
                 const scheme = schemesById.get(evaluation.schemeId)
                 if (!scheme) return null
+                const isSchemeSpeaking = isSpeaking && speakingSchemeId === scheme.id
+                const schemeTitle = getLocText(scheme.name)
 
                 return (
-                  <SchemeRow
-                    key={evaluation.schemeId}
-                    scheme={scheme}
-                    evaluation={evaluation}
-                    language={language}
-                    selected={evaluation.schemeId === activeSelectedId}
-                    onClick={() => handleSchemeClick(evaluation.schemeId)}
-                    animateDots={!hasAnimated}
-                  />
+                  <div key={evaluation.schemeId} className="flex items-stretch">
+                    <SchemeRow
+                      scheme={scheme}
+                      evaluation={evaluation}
+                      language={language}
+                      selected={evaluation.schemeId === activeSelectedId}
+                      onClick={() => handleSchemeClick(evaluation.schemeId)}
+                      animateDots={!hasAnimated}
+                      className="flex-1 min-w-0"
+                    />
+                    {isTtsSupported && (
+                      <div className="flex items-center pr-3 bg-inherit" data-no-read>
+                        <button
+                          type="button"
+                          aria-label={isSchemeSpeaking ? t('voice.stopReading', undefined, language) : t('voice.listenSchemeAria', { name: schemeTitle }, language)}
+                          onClick={() => {
+                            if (isSchemeSpeaking) {
+                              stop()
+                              setSpeakingSchemeId(null)
+                            } else {
+                              setSpeakingSchemeId(scheme.id)
+                              speak(buildSchemeSpeechText(scheme, language), language)
+                            }
+                          }}
+                          className={cn(
+                            'size-11 shrink-0 rounded-[10px] border flex items-center justify-center transition-colors cursor-pointer',
+                            isSchemeSpeaking
+                              ? 'bg-neel text-paper border-neel'
+                              : 'bg-paper text-neel border-line hover:bg-salt-2',
+                          )}
+                        >
+                          {isSchemeSpeaking ? (
+                            <Stop weight="fill" className="size-4" aria-hidden="true" />
+                          ) : (
+                            <SpeakerHigh className="size-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 )
               })}
             </div>
@@ -363,6 +346,9 @@ export const ResultsPage: FC = () => {
             >
               {t('results.editAnswersBtn', undefined, language)}
             </Button>
+            <Link to="/browse" className="ml-3 inline-flex min-h-12 items-center text-sm font-semibold underline">
+              {t('catalog.browse', undefined, language)}
+            </Link>
           </div>
         </div>
 
@@ -375,7 +361,7 @@ export const ResultsPage: FC = () => {
             >
               {/* Header */}
               <div className="space-y-3 pb-4 border-b border-line">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <h2 className="text-xl font-bold text-neel tracking-tight">
                       {getLocText(selectedScheme.name)}
@@ -384,18 +370,37 @@ export const ResultsPage: FC = () => {
                       {getLocText(selectedScheme.department)}
                     </p>
                   </div>
-                  <StatusBadge status={selectedEvaluation.state} language={language} />
+                  <StatusBadge status={selectedEvaluation.profileMatch ?? selectedEvaluation.state} language={language} />
                 </div>
+                <p className="text-sm text-ink-2">{t('catalog.reviewPending', undefined, language)}</p>
+
+                {isTtsSupported && (
+                  <div data-no-read>
+                    <Button
+                      size="compact"
+                      variant={isSpeaking && speakingSchemeId === selectedScheme.id ? 'primary' : 'secondary'}
+                      icon={isSpeaking && speakingSchemeId === selectedScheme.id ? <Stop weight="fill" /> : <SpeakerHigh />}
+                      onClick={() => {
+                        if (isSpeaking && speakingSchemeId === selectedScheme.id) {
+                          stop()
+                          setSpeakingSchemeId(null)
+                        } else {
+                          setSpeakingSchemeId(selectedScheme.id)
+                          speak(buildSchemeSpeechText(selectedScheme, language), language)
+                        }
+                      }}
+                    >
+                      {t(isSpeaking && speakingSchemeId === selectedScheme.id ? 'voice.stopReading' : 'voice.listenScheme', undefined, language)}
+                    </Button>
+                  </div>
+                )}
 
                 {/* DotRow with text count */}
-                <div className="pt-1">
-                  <DotRow
-                    checks={selectedEvaluation.checks}
-                    type="condition"
-                    language={language}
-                    animate={false}
-                  />
-                </div>
+                {selectedEvaluation.checks.length > 0 && (
+                  <div className="pt-1">
+                    <DotRow checks={selectedEvaluation.checks} type="condition" language={language} />
+                  </div>
+                )}
               </div>
 
               {/* Summary and Plain-Language Explanation */}
@@ -410,16 +415,6 @@ export const ResultsPage: FC = () => {
                   </p>
                 </div>
 
-                {selectedScheme.benefitDescription && (
-                  <div className="space-y-1">
-                    <div className="text-xs font-semibold text-ink-2 uppercase tracking-wide">
-                      {t('results.estimatedBenefit', undefined, language)}
-                    </div>
-                    <p className="text-sm font-semibold text-neel tabular-nums">
-                      {getLocText(selectedScheme.benefitDescription)}
-                    </p>
-                  </div>
-                )}
               </div>
 
               {/* Criteria Groups */}
@@ -446,7 +441,7 @@ export const ResultsPage: FC = () => {
                   )}
 
                   {/* To Confirm */}
-                  {criteriaGrouping.confirm.length > 0 && (
+                  {(criteriaGrouping.confirm.length > 0 || !!selectedScheme.manualChecks?.length) && (
                     <div className="space-y-2">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-haldi-ink flex items-center gap-1.5">
                         <CircleHalf weight="fill" className="size-4 text-haldi" />
@@ -459,6 +454,14 @@ export const ResultsPage: FC = () => {
                             className="flex items-start gap-2 bg-haldi-soft/40 px-2.5 py-1.5 rounded-[6px]"
                           >
                             <span className="font-medium">{item.label}</span>
+                          </li>
+                        ))}
+                        {selectedScheme.manualChecks?.map((criterion) => (
+                          <li
+                            key={criterion.id}
+                            className="flex items-start gap-2 bg-haldi-soft/40 px-2.5 py-1.5 rounded-[6px]"
+                          >
+                            <span className="font-medium">{getLocText(criterion.label)}</span>
                           </li>
                         ))}
                       </ul>
@@ -487,16 +490,17 @@ export const ResultsPage: FC = () => {
                 </div>
               )}
 
-              {/* Required Documents Summary */}
-              {selectedScheme.requiredDocuments && selectedScheme.requiredDocuments.length > 0 && (
+              {!!selectedScheme.catalog?.documents.length && (
                 <div className="space-y-2 pt-2 border-t border-line">
-                  <div className="text-xs font-bold uppercase tracking-wider text-ink-2 flex items-center gap-1.5">
-                    <FileText weight="regular" className="size-4" />
-                    <span>{t('results.requiredDocuments', undefined, language)}</span>
-                  </div>
-                  <p className="text-xs text-ink-2">
-                    {selectedScheme.requiredDocuments.length} certificates and documents required for official application.
-                  </p>
+                  <h3 className="flex items-center gap-2 text-sm font-semibold">
+                    <FileText className="size-4" aria-hidden="true" />
+                    {t('catalog.documentsFromSource', undefined, language)}
+                  </h3>
+                  <ul className="list-disc ps-5 text-sm text-ink-2">
+                    {selectedScheme.catalog.documents.slice(0, 3).map((document) => (
+                      <li key={document.en}>{document[language]}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
@@ -514,7 +518,7 @@ export const ResultsPage: FC = () => {
 
                 {(selectedScheme.applicationUrl || selectedScheme.sourceUrl) && (
                   <a
-                    href={selectedScheme.applicationUrl || selectedScheme.sourceUrl}
+                    href={selectedScheme.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-neel hover:text-neel-700 py-2 underline"

@@ -19,9 +19,12 @@ export interface QuestionStepProps {
   totalQuestions: number
   value: unknown
   onSelectAnswer: (val: unknown) => void
+  onSelectAndAdvance?: (val: unknown) => void
   onNext: () => void
   onBack: () => void
   isLastQuestion: boolean
+  isVoiceModalOpen?: boolean
+  onVoiceModalOpenChange?: (open: boolean) => void
 }
 
 export function QuestionStep({
@@ -30,12 +33,18 @@ export function QuestionStep({
   totalQuestions,
   value,
   onSelectAnswer,
+  onSelectAndAdvance,
   onNext,
   onBack,
   isLastQuestion,
+  isVoiceModalOpen: controlledVoiceOpen,
+  onVoiceModalOpenChange,
 }: QuestionStepProps) {
   const { t, language } = useTranslation()
-  const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false)
+  const [ageInput, setAgeInput] = useState(typeof value === 'number' ? String(value) : '')
+  const [localVoiceOpen, setLocalVoiceOpen] = useState(false)
+  const isVoiceModalOpen = controlledVoiceOpen ?? localVoiceOpen
+  const setIsVoiceModalOpen = onVoiceModalOpenChange ?? setLocalVoiceOpen
   const { isSupported: isTtsSupported, isSpeaking, speak, stop } = useSpeechSynthesis(language)
 
   const progressPercent = Math.min(100, Math.round((currentNumber / totalQuestions) * 100))
@@ -100,10 +109,12 @@ export function QuestionStep({
               </button>
             )}
 
-            {/* Voice Input Modal Trigger */}
             <button
               type="button"
-              onClick={() => setIsVoiceModalOpen(true)}
+              onClick={() => {
+                stop()
+                setIsVoiceModalOpen(true)
+              }}
               aria-label={t.voice.speakAnswerTitle}
               className="p-2 rounded-[8px] text-neel hover:bg-salt-2 transition-colors cursor-pointer min-h-[48px] min-w-[48px] flex items-center justify-center"
             >
@@ -139,6 +150,29 @@ export function QuestionStep({
         )}
       </header>
 
+      {question.inputType === 'number' && (
+        <label className="block space-y-2">
+          <span className="block text-sm text-ink-2">{t.profile.ageHint}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={ageInput}
+            maxLength={3}
+            onChange={(event) => {
+              const text = event.target.value
+                .replace(/[૦-૯]/g, (digit) => String(digit.charCodeAt(0) - 0x0AE6))
+                .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966))
+                .replace(/[^0-9]/g, '')
+              setAgeInput(text)
+              const age = Number(text)
+              onSelectAnswer(text && age <= 120 ? age : undefined)
+            }}
+            aria-invalid={ageInput !== '' && Number(ageInput) > 120}
+            className="block min-h-12 w-32 rounded-control border border-line bg-paper px-3 text-lg"
+          />
+        </label>
+      )}
+
       {/* Answer Options Radio Group */}
       <div
         role="radiogroup"
@@ -155,10 +189,11 @@ export function QuestionStep({
               role="radio"
               aria-checked={isSelected}
               tabIndex={0}
-              onClick={() => onSelectAnswer(option.value)}
+              onClick={() => { setAgeInput(''); onSelectAnswer(option.value) }}
               onKeyDown={(e) => {
                 if (e.key === ' ' || e.key === 'Enter') {
                   e.preventDefault()
+                  setAgeInput('')
                   onSelectAnswer(option.value)
                 }
               }}
@@ -218,9 +253,15 @@ export function QuestionStep({
         onClose={() => setIsVoiceModalOpen(false)}
         questionTitle={questionTitle}
         options={question.options}
+        mode={question.inputType === 'number' ? 'age' : 'options'}
         onConfirmAnswer={(val) => {
-          onSelectAnswer(val)
-          setIsVoiceModalOpen(false)
+          setAgeInput(typeof val === 'number' ? String(val) : '')
+          if (onSelectAndAdvance) {
+            onSelectAndAdvance(val)
+          } else {
+            onSelectAnswer(val)
+            setIsVoiceModalOpen(false)
+          }
         }}
         language={language}
       />

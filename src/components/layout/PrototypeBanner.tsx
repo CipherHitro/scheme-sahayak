@@ -15,11 +15,11 @@ export const PrototypeBanner: React.FC<PrototypeBannerProps> = ({
 }) => {
   const { language } = useJourney()
   const { t } = useTranslation()
-  const displayMessage = message ?? t.banner.prototypeNotice
+  const displayMessage = message ?? t.banner.catalogNotice
 
   return (
     <aside
-      aria-label="Prototype notice"
+      aria-label={displayMessage}
       className={cn(
         'w-full min-h-[36px] bg-haldi-soft text-haldi-ink border-b border-haldi/25 px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-semibold tracking-normal text-center select-none flex-wrap',
         className,

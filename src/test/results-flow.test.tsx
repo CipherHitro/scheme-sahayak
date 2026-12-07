@@ -11,6 +11,9 @@ import {
   buildDotRowCountText,
 } from '../components/domain/dot-row-utils'
 import { setStoredLanguage, setStoredJourneyState, getStoredJourneyState } from '../lib/storage'
+import { SCHEMES_DATASET } from '../data/schemes'
+import { buildSubject } from '../domain/subject'
+import { isSchemeTargetedToSubject } from '../domain/eligibility/targeting'
 import type { BeneficiaryProfile } from '../domain/profile.types'
 
 const POOJA_STUDENT_PROFILE: BeneficiaryProfile = {
@@ -230,16 +233,22 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         /Matching benefits for your household/i
       )
 
-      // Total count is 3 (mysy, pm-usp-csss, pm-vidyalaxmi)
-      expect(screen.getByRole('button', { name: /All \(3\)/i })).toBeInTheDocument()
-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      expect(
+        screen.getByRole('button', { name: new RegExp(`All \\(${expectedStudentCount}\\)`, 'i') })
+      ).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing ${expectedStudentCount} of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
 
       // Student scholarships are displayed
       expect(screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length).toBeGreaterThanOrEqual(1)
       expect(screen.getAllByText(/PM-USP/i).length).toBeGreaterThanOrEqual(1)
 
       // Farmer schemes are NOT displayed to student
-      expect(screen.queryByText(/PM-KISAN/i)).not.toBeInTheDocument()
+      expect(screen.queryByText(/Pradhan Mantri Kisan Samman Nidhi/i)).not.toBeInTheDocument()
       expect(screen.queryByText(/Wire Fencing/i)).not.toBeInTheDocument()
     })
 
@@ -255,7 +264,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Farmer schemes are displayed
-      expect(screen.getAllByText(/PM-KISAN/i).length).toBeGreaterThanOrEqual(1)
+      expect(screen.getAllByText(/Pradhan Mantri Kisan Samman Nidhi/i).length).toBeGreaterThanOrEqual(1)
       expect(screen.getAllByText(/Wire Fencing/i).length).toBeGreaterThanOrEqual(1)
 
       // Student scholarships are NOT displayed to farmer
@@ -285,7 +294,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
   })
 
   describe('ResultsPage Filters and Master-Detail Flow', () => {
-    it('filters list when filter chips are clicked (All / Likely / Possibly)', () => {
+    it('filters list when filter chips are clicked (All / Doesn’t match / Possibly)', () => {
       setTestJourneyState(POOJA_STUDENT_PROFILE, 'en')
 
       render(
@@ -296,19 +305,26 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         </MemoryRouter>
       )
 
-      const likelyButton = screen.getByRole('button', { name: /Likely \(\d+\)/i })
-      fireEvent.click(likelyButton)
-      expect(likelyButton).toHaveAttribute('aria-pressed', 'true')
+      const mismatchButton = screen.getByRole('button', { name: /Doesn’t match \(\d+\)/i })
+      fireEvent.click(mismatchButton)
+      expect(mismatchButton).toHaveAttribute('aria-pressed', 'true')
 
       const possibleButton = screen.getByRole('button', { name: /Possibly \(\d+\)/i })
       fireEvent.click(possibleButton)
       expect(possibleButton).toHaveAttribute('aria-pressed', 'true')
 
       // Restore All
-      const allButton = screen.getByRole('button', { name: /All \(3\)/i })
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      const allButton = screen.getByRole('button', {
+        name: new RegExp(`All \\(${expectedStudentCount}\\)`, 'i'),
+      })
       fireEvent.click(allButton)
       expect(allButton).toHaveAttribute('aria-pressed', 'true')
-      expect(screen.getByText(/Showing 3 of 3 schemes/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing ${expectedStudentCount} of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
     })
 
     it('changing a mandatory profile answer changes visible status, counts, and Dot-row label', () => {
@@ -325,7 +341,12 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(
         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
       ).toBeGreaterThanOrEqual(1)
-      const initialCountText = screen.getByText(/Showing \d+ of 3 schemes/i).textContent
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      const initialCountText = screen.getByText(
+        new RegExp(`Showing \\d+ of ${expectedStudentCount} schemes`, 'i')
+      ).textContent
 
       unmount()
 
@@ -344,7 +365,9 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         </MemoryRouter>
       )
 
-      expect(screen.getByText(/Showing \d+ of 3 schemes/i)).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`Showing \\d+ of ${expectedStudentCount} schemes`, 'i'))
+      ).toBeInTheDocument()
       expect(
         screen.getAllByText(/Mukhyamantri Yuva Swavalamban Yojana/i).length
       ).toBeGreaterThanOrEqual(1)
@@ -363,7 +386,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       expect(screen.getByText(/What matches/i)).toBeInTheDocument()
-      expect(screen.getByText(/Required documents/i)).toBeInTheDocument()
+      expect(screen.getByText(/Scheme information pending review/i, { selector: "article p" })).toBeInTheDocument()
       expect(
         screen.getByText(/This is guidance\. The department makes the final decision\./i)
       ).toBeInTheDocument()
@@ -385,7 +408,12 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
         /તમારા માટે ઉપલબ્ધ સરકારી યોજનાઓ/i
       )
 
-      expect(screen.getByRole('button', { name: /બધી \(3\)/i })).toBeInTheDocument()
+      const expectedStudentCount = SCHEMES_DATASET.filter((s) =>
+        isSchemeTargetedToSubject(s, buildSubject(POOJA_STUDENT_PROFILE))
+      ).length
+      expect(
+        screen.getByRole('button', { name: new RegExp(`બધી \\(${expectedStudentCount}\\)`, 'i') })
+      ).toBeInTheDocument()
 
       expect(
         screen.getAllByText(/મુખ્યમંત્રી યુવા સ્વાવલંબન યોજના/i).length
@@ -439,7 +467,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       ).toBeInTheDocument()
 
       // Department & scope
-      expect(screen.getByText(/Government of Gujarat/i)).toBeInTheDocument()
+      expect(screen.getByText(/Gujarat state scheme/i)).toBeInTheDocument()
 
       // Section titles
       expect(screen.getByRole('heading', { name: /Eligibility criteria/i })).toBeInTheDocument()
@@ -451,7 +479,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       // Official portal link
       const officialLink = screen.getByRole('link', { name: /Open official application portal/i })
       expect(officialLink).toBeInTheDocument()
-      expect(officialLink).toHaveAttribute('href', 'https://mysy.guj.nic.in/')
+      expect(officialLink).toHaveAttribute('href', 'https://mysy.gujarat.gov.in/FrmStudentRegistration.aspx')
 
       // Report button
       expect(screen.getByRole('button', { name: /Report outdated information/i })).toBeInTheDocument()
@@ -502,8 +530,8 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Subject switcher exists with "For:" and member chips
-      const switcher = screen.getByRole('group', { name: /Household subject lens/i })
-      expect(within(switcher).getByText('For:')).toBeInTheDocument()
+      const switcher = screen.getByRole('group', { name: /For this profile/i })
+      expect(within(switcher).getByText('For this profile')).toBeInTheDocument()
       expect(within(switcher).getByRole('button', { name: /Kantilal/i })).toBeInTheDocument()
       const meenabenChip = within(switcher).getByRole('button', { name: /Meenaben/i })
       expect(meenabenChip).toBeInTheDocument()
@@ -534,7 +562,7 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(screen.getByText(/Pooja \(Student\)/i)).toBeInTheDocument()
 
       // Log out button is present
-      const logoutBtn = screen.getByRole('button', { name: /Log out and reset session/i })
+      const logoutBtn = screen.getByRole('button', { name: /Start over \/ Clear demo data/i })
       expect(logoutBtn).toBeInTheDocument()
 
       // Click logout
@@ -560,13 +588,13 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       )
 
       // Click user button to open persona modal
-      const userBtn = screen.getByTitle(/Click to switch persona/i)
+      const userBtn = screen.getByTitle(/Change profile/i)
       fireEvent.click(userBtn)
 
-      expect(screen.getByText(/Switch Persona /i)).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: /Sample profiles/i })).toBeInTheDocument()
 
       // Click Rameshbhai (Farmer)
-      const farmerOption = screen.getByText(/Rameshbhai/i)
+      const farmerOption = screen.getByRole('button', { name: /Sample Farmer/i })
       fireEvent.click(farmerOption)
 
       // User state is switched

@@ -36,6 +36,7 @@ export interface SchemeEvaluation {
   schemeId: string
   subjectId: string
   state: EligibilityState
+  profileMatch?: 'possible' | 'not_matching' | 'needs_verification'
   checks: RuleEvaluation[]
   passedCount: number
   unknownCount: number
@@ -43,6 +44,21 @@ export interface SchemeEvaluation {
   totalCount: number
   dataStatus: VerificationStatus
   explanation: string
+}
+
+export const SCHEME_AUDIENCES = [
+  'student', 'farmer', 'senior', 'widow', 'women-and-family', 'disability', 'bereaved-family',
+] as const
+export type SchemeAudience = (typeof SCHEME_AUDIENCES)[number]
+
+export interface SchemeCatalogDetails {
+  audiences: SchemeAudience[]
+  eligibility: LocalisedText[]
+  benefits: LocalisedText[]
+  documents: LocalisedText[]
+  applicationChannel: LocalisedText
+  sourceUrls: string[]
+  resourceUrls: string[]
 }
 
 export interface SchemeRecord {
@@ -53,6 +69,9 @@ export interface SchemeRecord {
   benefitDescription: LocalisedText
   beneficiaryScope: 'individual' | 'household'
   rules: SchemeRule[]
+  /** Criteria the current profile cannot safely evaluate. */
+  catalog?: SchemeCatalogDetails
+  manualChecks?: Pick<SchemeRule, 'id' | 'label' | 'explanation'>[]
   requiredDocuments: SchemeDocumentRequirement[]
   applicationSteps: Record<Language, string[]>
   applicationUrl: string | null

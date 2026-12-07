@@ -12,13 +12,15 @@ import {
   Scan,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { DotRow } from '../../components/domain/DotRow'
 import { useJourney } from '../../app/journey-context'
-import { SCHEMES_DATASET } from '../../data/schemes'
+import { SCHEMES_BY_ID } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { buildChecklist, type ChecklistItem } from '../../domain/readiness/checklist'
+import { formatVerificationDate } from '../../components/domain/scheme-row-utils'
 import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
 
@@ -37,7 +39,7 @@ export function ChecklistPage() {
     return (
       <AppShell singleColumn>
         <StateRecoveryCard
-          requiredFor={`readiness checklist (${schemeId ?? 'demo'})`}
+          requiredFor={t('recovery.checklist', undefined, language)}
           recoveryPath="/results"
           recoveryLabel={t('recovery.defaultLabel', undefined, language)}
         />
@@ -46,10 +48,19 @@ export function ChecklistPage() {
   }
 
   // Find target scheme
-  const scheme = SCHEMES_DATASET.find((s) => s.id === schemeId) ?? SCHEMES_DATASET[0]
+  const scheme = schemeId ? SCHEMES_BY_ID.get(schemeId) : undefined
+  if (!scheme) {
+    return (
+      <AppShell>
+        <h1 className="text-xl font-bold mb-4">{t('catalog.schemeNotFound', undefined, language)}</h1>
+        <Button onClick={() => navigate('/browse')}>{t('catalog.backToBrowse', undefined, language)}</Button>
+      </AppShell>
+    )
+  }
 
   // Resolve active subject
-  const subject = buildSubject(currentProfile, activeSubjectId)
+  const activeMember = currentProfile.familyMembers.find((member) => member.id === activeSubjectId)
+  const subject = buildSubject(currentProfile, scheme.beneficiaryScope === 'individual' ? activeMember?.id : undefined)
 
   // Construct pure checklist
   const checklist = buildChecklist(scheme, subject, documentConfirmations, language)
@@ -74,7 +85,7 @@ export function ChecklistPage() {
     }
   }
 
-  const allReady = checklist.missingCount === 0
+  const allReady = checklist.totalCount > 0 && checklist.missingCount === 0
 
   return (
     <AppShell
@@ -130,9 +141,12 @@ export function ChecklistPage() {
 
         {/* Screen Header */}
         <header className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-neel tracking-tight">
-            {t('checklist.title', undefined, language)}: {checklist.schemeName}
-          </h1>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h1 className="text-xl sm:text-2xl font-bold text-neel tracking-tight">
+              {t('checklist.title', undefined, language)}: {checklist.schemeName}
+            </h1>
+            <PageListen variant="ghost" className="no-print" />
+          </div>
           <p className="text-xs sm:text-sm text-ink-2">
             {t('checklist.subtitle', undefined, language)}
           </p>
@@ -140,11 +154,11 @@ export function ChecklistPage() {
 
         {/* PRINT ONLY HEADER METADATA (Visible only in window.print) */}
         <div className="hidden print-only p-4 border border-line rounded mb-4 space-y-1 text-xs">
-          <div className="font-bold text-sm text-neel">SchemeSahayak — Preparation Checklist</div>
-          <div>Scheme: <span className="font-semibold">{checklist.schemeName}</span></div>
-          <div>Department: <span>{checklist.departmentName}</span></div>
+          <div className="font-bold text-sm text-neel">{t('checklist.title', undefined, language)}</div>
+          <div><span className="font-semibold">{checklist.schemeName}</span></div>
+          <div><span>{checklist.departmentName}</span></div>
           <div>{t('checklist.printedFor', undefined, language)}: <span className="font-semibold">{checklist.subjectName}</span></div>
-          <div>{t('checklist.printGeneratedOn', undefined, language)}: <span>{new Date().toLocaleDateString()}</span></div>
+          <div>{t('checklist.printGeneratedOn', undefined, language)}: <span>{new Date().toLocaleDateString(`${language}-IN`)}</span></div>
         </div>
 
         {/* 1. ONE DARK READINESS SUMMARY PANEL ONLY (AGENT.md Section 389) */}
@@ -160,8 +174,7 @@ export function ChecklistPage() {
 
           <div className="space-y-2">
             <h2 className="text-xl sm:text-2xl font-bold text-paper tracking-tight">
-              {checklist.readyCount} of {checklist.totalCount} documents ready
-              {checklist.missingCount > 0 ? `, ${checklist.missingCount} missing` : ''}
+              {t('checklist.readinessCount', { ready: checklist.readyCount, total: checklist.totalCount }, language)}
             </h2>
 
             {/* DotRow component for document readiness dots */}
@@ -178,12 +191,21 @@ export function ChecklistPage() {
             </div>
 
             <p className="text-xs sm:text-sm text-neel-soft/90 leading-relaxed pt-1">
-              {allReady
-                ? t('checklist.allReady', undefined, language)
-                : t('checklist.almostReady', undefined, language)}
+              {t(allReady ? 'checklist.trackedReady' : 'catalog.checklistScope', undefined, language)}
             </p>
           </div>
         </div>
+
+        {scheme.catalog && (
+          <section className="rounded-panel border border-line bg-paper p-5 space-y-2">
+            <h2 className="text-lg font-semibold">{t('catalog.documentsFromSource', undefined, language)}</h2>
+            {scheme.catalog.documents.length > 0 ? (
+              <ul className="list-disc ps-5 space-y-1 text-ink-2">
+                {scheme.catalog.documents.map((document) => <li key={document.en}>{document[language]}</li>)}
+              </ul>
+            ) : <p>{t('catalog.missingDocuments', undefined, language)}</p>}
+          </section>
+        )}
 
         {/* 2. READY DOCUMENTS GROUP */}
         {checklist.readyItems.length > 0 && (
@@ -195,7 +217,6 @@ export function ChecklistPage() {
                   {t('checklist.readyCount', undefined, language)} ({checklist.readyCount})
                 </h3>
               </div>
-              <span className="text-xs font-bold text-mor uppercase tracking-wider">Ready</span>
             </div>
 
             <div className="divide-y divide-line">
@@ -220,7 +241,7 @@ export function ChecklistPage() {
                     )}
                   </div>
                   <span className="text-mor font-bold text-xs uppercase shrink-0 pt-0.5">
-                    ✓ Ready
+                    {t('checklist.readyCount', undefined, language)}
                   </span>
                 </div>
               ))}
@@ -238,7 +259,6 @@ export function ChecklistPage() {
                   {t('checklist.missingCount', undefined, language)} ({checklist.missingCount})
                 </h3>
               </div>
-              <span className="text-xs font-bold text-madder uppercase tracking-wider">Missing</span>
             </div>
 
             <div className="divide-y divide-line">
@@ -258,7 +278,7 @@ export function ChecklistPage() {
                         )}
                       </div>
                       <span className="text-madder font-bold text-xs uppercase shrink-0 pt-0.5">
-                        Missing
+                        {t('checklist.missingCount', undefined, language)}
                       </span>
                     </div>
 
@@ -282,7 +302,7 @@ export function ChecklistPage() {
                         )}
                       >
                         <span className="font-semibold text-ink-2 block">
-                          Instructions / ક્યાંથી મેળવવું:
+                          {t('checklist.whereToGet', undefined, language)}
                         </span>
                         <ul className="list-disc list-inside space-y-1 pl-1 text-ink-2">
                           {item.whereToGet.map((step, idx) => (
@@ -319,17 +339,17 @@ export function ChecklistPage() {
           <div className="flex items-center gap-2">
             <FileText className="size-5 text-neel shrink-0" />
             <h3 className="text-sm font-bold text-neel">
-              Official Portal & Source Verification
+              {t('catalog.sourceLinks', undefined, language)}
             </h3>
           </div>
 
           <div className="text-xs text-ink-2 space-y-1.5">
             <div>
-              Department:{' '}
+              {t('checklist.schemeCoverage', undefined, language)}{' '}
               <span className="font-semibold text-neel">{checklist.departmentName}</span>
             </div>
             <div>
-              Official Portal:{' '}
+
               <a
                 href={checklist.applicationUrl || checklist.sourceUrl}
                 target="_blank"
@@ -342,7 +362,7 @@ export function ChecklistPage() {
             </div>
             {checklist.lastVerifiedAt && (
               <div className="text-[11px] text-ink-2/80 italic pt-1">
-                Official source checked on {checklist.lastVerifiedAt}. Human sign-off pending.
+                {formatVerificationDate(checklist.lastVerifiedAt, language)}
               </div>
             )}
           </div>
@@ -352,9 +372,6 @@ export function ChecklistPage() {
         <div className="text-center pt-2 pb-4 space-y-2">
           <p className="text-xs text-ink-2 leading-relaxed max-w-lg mx-auto">
             {t('checklist.printDisclaimer', undefined, language)}
-          </p>
-          <p className="text-[11px] text-ink-2/80 italic">
-            This readiness checklist is for citizen personal planning only. No application has been submitted.
           </p>
         </div>
       </div>

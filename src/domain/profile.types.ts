@@ -6,16 +6,19 @@ export type IncomeBand = 'under_1l' | '1l_2_5l' | '2_5l_5l' | 'above_5l' | 'unkn
 export type YesNoUnknown = 'yes' | 'no' | 'unknown'
 export type Gender = 'female' | 'male' | 'other' | 'unknown'
 export type MaritalStatus = 'single' | 'married' | 'widowed' | 'divorced_or_separated' | 'unknown'
-export type Occupation =
-  | 'student'
-  | 'farmer'
-  | 'self_employed'
-  | 'salaried'
-  | 'unemployed'
-  | 'homemaker'
-  | 'retired_or_senior'
-  | 'other'
-  | 'unknown'
+export const OCCUPATIONS = [
+  'student',
+  'farmer',
+  'self_employed',
+  'street_vendor',
+  'salaried',
+  'unemployed',
+  'homemaker',
+  'retired_or_senior',
+  'other',
+  'unknown',
+] as const
+export type Occupation = (typeof OCCUPATIONS)[number]
 export type OccupationType = Occupation // backward compatibility alias
 
 export type EducationLevel =

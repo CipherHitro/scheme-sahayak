@@ -10,4 +10,10 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
   },
+  server: {
+    allowedHosts: [
+      '.ngrok-free.app',
+      '.ngrok-free.dev',
+    ],
+  },
 })

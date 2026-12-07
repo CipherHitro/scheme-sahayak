@@ -1,5 +1,11 @@
 # Scheme Data Verification Protocol & Audit Log
 
+## Current catalog
+
+The app loads the [December 6, 2026 research catalog](../scheme-sahayak-gujarat-catalog-2026-12-06.json) as its static source. Each of its 85 records contains the scheme ID, citations, application route, review status, and any known gaps. All records await human sign-off. The October audit below is preserved as research history.
+
+The [profile checks](../src/data/catalogRules.ts) evaluate only conditions that the questionnaire can represent. Route-specific exceptions and remaining criteria appear in the source summaries on each scheme page. The [Hindi and Gujarati translations](../src/data/schemeCatalogTranslations.json) await native-speaker review.
+
 **Scope:** Gujarat, India  
 **Last Research Check Date:** 2026-10-31  
 **Verification Protocol:** As mandated by **Section 17 of AGENT.md** and **Phase 4H of BUILD_GUIDE.md**, AI models are permitted to structure official research data, but **only a human reviewer may verify official criteria against government notifications and upgrade a scheme to `verified`**.
@@ -8,7 +14,7 @@ All records in this dataset are currently marked as `verification.status: "needs
 
 ---
 
-## 1. Scheme Intake & Verification Audit Table (8 Records)
+## 1. October pilot verification audit (8 historical records)
 
 | Scheme ID | Scheme Name & Department | Official Source URLs | Status | Check Date | Reviewer | What a Human Must Verify | Not Expressible / Open Questions |
 |---|---|---|---|---|---|---|---|

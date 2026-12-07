@@ -81,6 +81,102 @@ export const DOCUMENT_CATALOG: DocumentCatalogEntry[] = [
       hi: 'पहचान प्रमाण',
     },
   },
+  {
+    id: 'aadhaar_card',
+    name: {
+      en: 'Aadhaar Card',
+      gu: 'આધાર કાર્ડ',
+      hi: 'आधार कार्ड',
+    },
+  },
+  {
+    id: 'project_report',
+    name: {
+      en: 'Project Report / Business Plan',
+      gu: 'પ્રોજેક્ટ રિપોર્ટ / વ્યવસાય યોજના',
+      hi: 'परियोजना रिपोर्ट / व्यवसाय योजना',
+    },
+  },
+  {
+    id: 'education_certificate',
+    name: {
+      en: 'Education Certificate',
+      gu: 'શૈક્ષણિક પ્રમાણપત્ર',
+      hi: 'शैक्षणिक प्रमाण पत्र',
+    },
+  },
+  {
+    id: 'address_proof',
+    name: {
+      en: 'Address Proof',
+      gu: 'સરનામાનો પુરાવો',
+      hi: 'पते का प्रमाण',
+    },
+  },
+  {
+    id: 'mobile_number',
+    name: {
+      en: 'Active Mobile Number (Aadhaar-linked)',
+      gu: 'સક્રિય મોબાઇલ નંબર (આધાર સાથે લિંક)',
+      hi: 'सक्रिय मोबाइल नंबर (आधार से लिंक)',
+    },
+  },
+  {
+    id: 'business_registration',
+    name: {
+      en: 'Business / Udyam Registration',
+      gu: 'વ્યવસાય / ઉદ્યમ નોંધણી',
+      hi: 'व्यवसाय / उद्यम पंजीकरण',
+    },
+  },
+  {
+    id: 'machinery_quotation',
+    name: {
+      en: 'Machinery & Equipment Quotation',
+      gu: 'મશીનરી અને સાધનોનું ભાવપત્રક',
+      hi: 'मशीनरी और उपकरण का कोटेशन',
+    },
+  },
+  {
+    id: 'bank_statement',
+    name: {
+      en: 'Bank Statement / Financial Records',
+      gu: 'બેંક સ્ટેટમેન્ટ / નાણાકીય રેકોર્ડ',
+      hi: 'बैंक स्टेटमेंट / वित्तीय रिकॉर्ड',
+    },
+  },
+  {
+    id: 'pan_card',
+    name: {
+      en: 'PAN Card',
+      gu: 'પાન કાર્ડ (PAN)',
+      hi: 'पैन कार्ड (PAN)',
+    },
+  },
+  {
+    id: 'certificate_of_vending',
+    name: {
+      en: 'Certificate of Vending / Vendor ID',
+      gu: 'વેન્ડિંગ પ્રમાણપત્ર / વેન્ડર ઓળખ કાર્ડ',
+      hi: 'वेंडिंग प्रमाणपत्र / वेंडर पहचान पत्र',
+    },
+  },
+  {
+    id: 'letter_of_recommendation',
+    name: {
+      en: 'Letter of Recommendation (ULB)',
+      gu: 'ભલામણ પત્ર (શહેરી સ્થાનિક સંસ્થા)',
+      hi: 'अनुशंसा पत्र (शहरी स्थानीय निकाय)',
+    },
+  },
+  {
+    id: 'worker_registration_card',
+    name: {
+      en: 'BOCW Worker Registration Card',
+      gu: 'BOCW શ્રમિક નોંધણી કાર્ડ',
+      hi: 'BOCW श्रमिक पंजीकरण कार्ड',
+    },
+  },
 ]
 
 export const DOCUMENT_CATALOG_MAP: Record<DocumentTypeId, DocumentCatalogEntry> =

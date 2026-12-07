@@ -72,18 +72,13 @@ Navigating social welfare schemes across India is often complex, fragmented, and
 
 ---
 
-## 🏛️ Schemes Dataset & Pilot Validation
+## Scheme catalog and eligibility
 
-The prototype includes detailed eligibility rule trees and document specifications for flagship social welfare schemes:
+The app serves all 85 entries in [the Gujarat research catalog](scheme-sahayak-gujarat-catalog-2026-12-06.json) from static files. People can browse by audience or search by name in English, Gujarati, or Hindi. A guided profile or sample profile adds results based on the rules the site can check.
 
-| Scheme Code | Scheme Name | Department / Ministry | Primary Target |
-|:---|:---|:---|:---|
-| `mysy` | Higher Education Merit-cum-Means Scholarship | Higher Education Department | Undergrad & Diploma Students |
-| `post-matric-scholarship` | Post-Matric Scholarship for Reserved Categories | Social Justice & Empowerment | SC / ST / SEBC Students |
-| `tractor-subsidy` | Farm Mechanization & Tractor Subsidy Scheme | Agriculture, Farmers Welfare & Co-operation | Landholding Farmers |
-| `pm-kisan` | PM-Kisan Samman Nidhi (Income Support) | Ministry of Agriculture & Farmers Welfare | Small & Marginal Farmers |
-| `ayushman-pmjay` | Ayushman Bharat PM-JAY (Health Cover up to ₹5 Lakh) | Health & Family Welfare | BPL / Low-Income Families |
-| `old-age-pension` | National Old Age Pension Scheme (NSAP / Vrudh Pension) | Social Justice & Empowerment | Senior Citizens (60+) |
+[Catalog rules](src/data/catalogRules.ts) cover fields the profile can evaluate. Full source summaries, including requirements that need further checking, remain visible in the scheme details. A missing benefit, document list, or application route is shown as unknown. Each scheme links to its cited sources and to the application route when the catalog provides one.
+
+All 85 research records are pending human review. Gujarati and Hindi catalog translations also need native-speaker review. Confirm current scheme terms with the department before applying. Sample profiles and document reading are simulated.
 
 ---
 
@@ -114,7 +109,7 @@ scheme-sahayak/
 │   │   ├── domain/             # Scheme-specific widgets (DotRow, DocumentRow, SubjectSwitcher)
 │   │   ├── layout/             # AppHeader, PrototypeBanner, Container, MobileShell
 │   │   └── ui/                 # Accessible primitives (Button, Card, Badge, Modal)
-│   ├── data/                   # Verified scheme datasets & sample persona definitions
+│   ├── data/                   # Scheme catalog & sample persona definitions
 │   │   ├── schemes.ts          # Scheme rule definitions & criteria metadata
 │   │   ├── personas.ts         # Synthetic persona profiles (Student, Farmer, Senior)
 │   │   └── helper-samples.ts   # Multi-family sample records for Helper Mode
@@ -196,7 +191,7 @@ SchemeSahayak strictly adheres to public trust and privacy-by-design standards:
 2. **No Real PII Collection:** The application never requests or stores Aadhaar numbers, biometric fingerprints, banking credentials, DigiLocker PINs, or sensitive identity proofs.
 3. **Honest Prototype Disclaimers:** Every screen prominently displays:
    - *"This is guidance. The department makes the final decision."*
-   - *"Prototype: sample data and simulated document reading."*
+   - *"Prototype. Scheme summaries are pending review. Sample profiles and document reading are simulated."*
 4. **Official Portal Handoff:** Once a citizen is prepared with their document checklist, SchemeSahayak directs them directly to official government portals to complete their submission.
 
 ---

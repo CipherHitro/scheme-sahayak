@@ -11,6 +11,18 @@ export type DocumentTypeId =
   | 'land_record_7_12'
   | 'bank_passbook'
   | 'identity_proof'
+  | 'aadhaar_card'
+  | 'project_report'
+  | 'education_certificate'
+  | 'address_proof'
+  | 'mobile_number'
+  | 'business_registration'
+  | 'machinery_quotation'
+  | 'bank_statement'
+  | 'pan_card'
+  | 'certificate_of_vending'
+  | 'letter_of_recommendation'
+  | 'worker_registration_card'
 
 export interface DocumentCatalogEntry {
   id: DocumentTypeId

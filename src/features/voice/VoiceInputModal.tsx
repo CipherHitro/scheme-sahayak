@@ -1,17 +1,18 @@
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Microphone,
   MicrophoneSlash,
+  SpeakerHigh,
   Stop,
   ArrowCounterClockwise,
-  CheckCircle,
   X,
   WarningCircle,
   Info,
 } from '@phosphor-icons/react'
 import { Button } from '../../components/ui/Button'
-import { useVoiceInput } from '../../hooks/useVoiceInput'
-import { matchTranscriptToOption } from '../../lib/speech'
+import { useVoiceInput, type VoiceResult } from '../../hooks/useVoiceInput'
+import { stopActiveSpeech, useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
+import { matchTranscriptToOption, parseSpokenAge } from '../../lib/speech'
 import type { QuestionOption } from '../../domain/question.defs'
 import type { Language } from '../../domain/profile.types'
 import { useTranslation } from '../../i18n'
@@ -23,16 +24,19 @@ export interface VoiceInputModalProps {
   options: QuestionOption[]
   onConfirmAnswer: (val: unknown) => void
   language: Language
+  mode?: 'options' | 'age'
 }
 
-export function VoiceInputModal({
-  isOpen,
+type VoicePhase = 'idle' | 'speaking_prompt' | 'listening' | 'speaking_retry'
+
+function VoiceDialog({
   onClose,
   questionTitle,
   options,
   onConfirmAnswer,
   language,
-}: VoiceInputModalProps) {
+  mode = 'options',
+}: Omit<VoiceInputModalProps, 'isOpen'>) {
   const { t } = useTranslation()
   const {
     isSupported,
@@ -44,26 +48,118 @@ export function VoiceInputModal({
     stopListening,
     resetTranscript,
   } = useVoiceInput(language)
+  const { isSupported: isTtsSupported, speak, stop: stopSpeech } = useSpeechSynthesis(language)
 
-  // Start listening only when opened via explicit action
+  const [phase, setPhase] = useState<VoicePhase>(() =>
+    isTtsSupported ? 'speaking_prompt' : isSupported ? 'listening' : 'idle',
+  )
+  const [unmatchedTranscript, setUnmatchedTranscript] = useState('')
+  const [typedAnswer, setTypedAnswer] = useState('')
+
+  const isActiveRef = useRef(true)
+  const retryCountRef = useRef(0)
+  const autoConfirmedRef = useRef(false)
+  const beginListeningRef = useRef<() => void>(() => {})
+
+  const promptText = useMemo(() => {
+    if (options.length > 0 && options.length <= 6) {
+      const choices = options
+        .map((opt, idx) => `${idx + 1}. ${opt.label[language] ?? opt.label.en}`)
+        .join('. ')
+      return `${questionTitle}. ${choices}`
+    }
+    return t('voice.askingQuestion', { question: questionTitle })
+  }, [language, options, questionTitle, t])
+
+  const handleRecognitionComplete = useCallback(
+    (result: VoiceResult) => {
+      if (!isActiveRef.current || autoConfirmedRef.current) return
+
+      const trimmed = result.transcript.trim()
+      if (trimmed) {
+        const matched = matchTranscriptToOption(trimmed, options, language)
+        const spokenAge = mode === 'age' ? parseSpokenAge(trimmed) : undefined
+
+        if (matched || spokenAge !== undefined) {
+          autoConfirmedRef.current = true
+          stopSpeech()
+          onConfirmAnswer(matched ? matched.value : spokenAge)
+          return
+        }
+
+        setUnmatchedTranscript(trimmed)
+        if (retryCountRef.current < 3 && isTtsSupported) {
+          retryCountRef.current += 1
+          setPhase('speaking_retry')
+          speak(t.voice.retryChooseAgain, language, {
+            onEnd: () => {
+              if (!isActiveRef.current) return
+              resetTranscript()
+              beginListeningRef.current()
+            },
+          })
+          return
+        }
+
+        setPhase('idle')
+        return
+      }
+
+      if (result.error === 'no-speech' && retryCountRef.current < 2 && isTtsSupported) {
+        retryCountRef.current += 1
+        setPhase('speaking_retry')
+        speak(t.voice.retryNoSpeech, language, {
+          onEnd: () => {
+            if (!isActiveRef.current) return
+            resetTranscript()
+            beginListeningRef.current()
+          },
+        })
+        return
+      }
+
+      setPhase('idle')
+    },
+    [isTtsSupported, language, mode, onConfirmAnswer, options, resetTranscript, speak, stopSpeech, t.voice.retryChooseAgain, t.voice.retryNoSpeech],
+  )
+
+  const beginListening = useCallback(() => {
+    setPhase('listening')
+    startListening(handleRecognitionComplete)
+  }, [handleRecognitionComplete, startListening])
+
   useEffect(() => {
-    if (isOpen) {
-      startListening()
+    beginListeningRef.current = beginListening
+  }, [beginListening])
+
+  // Start conversational loop on mount: ask question aloud -> listen for answer
+  useEffect(() => {
+    isActiveRef.current = true
+    retryCountRef.current = 0
+    autoConfirmedRef.current = false
+
+    if (isTtsSupported) {
+      speak(promptText, language, {
+        onEnd: () => {
+          if (!isActiveRef.current) return
+          beginListeningRef.current()
+        },
+      })
     } else {
-      stopListening()
+      startListening(handleRecognitionComplete)
+    }
+
+    return () => {
+      isActiveRef.current = false
+      stopActiveSpeech()
       resetTranscript()
     }
-  }, [isOpen, startListening, stopListening, resetTranscript])
+    // Run once per mounted question dialog
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const activeTranscript = transcript || interimTranscript
-
-  // Match transcript against options
-  const matchedOption = useMemo(() => {
-    if (!transcript) return null
-    return matchTranscriptToOption(transcript, options, language)
-  }, [transcript, options, language])
-
-  if (!isOpen) return null
+  const displayUnmatched = (!isListening && (transcript || unmatchedTranscript)) || ''
 
   const langLabel =
     language === 'gu'
@@ -71,6 +167,20 @@ export function VoiceInputModal({
       : language === 'hi'
       ? 'हिन्दी (hi-IN)'
       : 'English (en-IN)'
+
+  const handleClose = () => {
+    isActiveRef.current = false
+    stopSpeech()
+    resetTranscript()
+    onClose()
+  }
+
+  const handleManualRetry = () => {
+    stopSpeech()
+    setUnmatchedTranscript('')
+    resetTranscript()
+    beginListening()
+  }
 
   return (
     <div
@@ -97,7 +207,7 @@ export function VoiceInputModal({
           <button
             type="button"
             aria-label={t.common.close}
-            onClick={onClose}
+            onClick={handleClose}
             className="size-11 rounded-[10px] flex items-center justify-center hover:bg-salt text-ink-2 hover:text-neel cursor-pointer"
           >
             <X className="size-5" aria-hidden="true" />
@@ -106,10 +216,7 @@ export function VoiceInputModal({
 
         {/* Question Context */}
         <div className="p-3 rounded-[10px] bg-salt border border-line/60">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-2 block">
-            Question
-          </span>
-          <p className="text-sm font-semibold text-neel mt-0.5">{questionTitle}</p>
+          <p className="text-sm font-semibold text-neel">{questionTitle}</p>
         </div>
 
         {/* Error States */}
@@ -139,7 +246,7 @@ export function VoiceInputModal({
           </div>
         )}
 
-        {error === 'no-speech' && !isListening && (
+        {error === 'no-speech' && phase === 'idle' && (
           <div
             role="alert"
             className="p-3.5 rounded-[12px] bg-salt border border-line text-xs sm:text-sm font-medium text-ink-2 flex items-center gap-2"
@@ -149,8 +256,51 @@ export function VoiceInputModal({
           </div>
         )}
 
+        {error === 'no-microphone' && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-[12px] bg-haldi-soft border border-haldi/40 text-xs sm:text-sm font-medium text-haldi-ink flex items-center gap-2"
+          >
+            <WarningCircle className="size-4 shrink-0" aria-hidden="true" />
+            <span>{t.voice.microphoneErrorNotice}</span>
+          </div>
+        )}
+
+        {(error === 'service' || error === 'unknown') && (
+          <div
+            role="alert"
+            className="p-3.5 rounded-[12px] bg-haldi-soft border border-haldi/40 text-xs sm:text-sm font-medium text-haldi-ink flex items-center gap-2"
+          >
+            <WarningCircle className="size-4 shrink-0" aria-hidden="true" />
+            <span>{t.voice.serviceErrorNotice}</span>
+          </div>
+        )}
+
+        {/* Asking question / retry prompt aloud */}
+        {(phase === 'speaking_prompt' || phase === 'speaking_retry') && (
+          <div className="p-5 rounded-[14px] bg-neel-soft/50 border border-neel/30 flex flex-col items-center justify-center text-center space-y-3">
+            <div className="size-12 rounded-full bg-neel text-paper flex items-center justify-center">
+              <SpeakerHigh className="size-6" weight="fill" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-semibold text-neel" role="status">
+              {phase === 'speaking_retry' ? t.voice.retryChooseAgain : t.voice.readingQuestionStatus}
+            </p>
+            {isSupported && (
+              <Button
+                type="button"
+                size="compact"
+                variant="secondary"
+                icon={<Microphone weight="bold" aria-hidden="true" />}
+                onClick={handleManualRetry}
+              >
+                {t.voice.skipToSpeak}
+              </Button>
+            )}
+          </div>
+        )}
+
         {/* Active Listening Display */}
-        {isListening && (
+        {phase === 'listening' && isListening && (
           <div className="p-5 rounded-[14px] bg-salt border-[1.5px] border-mor/40 flex flex-col items-center justify-center text-center space-y-3">
             <div className="relative flex items-center justify-center">
               <div
@@ -191,101 +341,88 @@ export function VoiceInputModal({
           </div>
         )}
 
-        {/* Captured Transcript & Option Confirmation (When not listening and transcript exists) */}
-        {!isListening && transcript && (
-          <div className="space-y-3 pt-1">
-            <div className="p-4 rounded-[12px] bg-salt border border-line space-y-2">
+        {/* Unmatched Transcript Feedback */}
+        {displayUnmatched && phase !== 'listening' && (
+          <div className="space-y-2 pt-1">
+            <div className="p-3.5 rounded-[12px] bg-salt border border-line space-y-1.5">
               <span className="text-xs font-bold text-ink-2 block uppercase tracking-wider">
                 {t.voice.youSaid}
               </span>
               <p
                 aria-live="polite"
-                className="text-base font-bold text-neel bg-paper p-3 rounded-[8px] border border-line"
+                className="text-sm font-bold text-neel bg-paper p-2.5 rounded-[8px] border border-line"
               >
-                &ldquo;{transcript}&rdquo;
+                &ldquo;{displayUnmatched}&rdquo;
               </p>
             </div>
-
-            {/* Matched Option Review */}
-            {matchedOption ? (
-              <div className="p-4 rounded-[12px] bg-mor-soft border border-mor text-neel space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="size-5 text-mor shrink-0" weight="fill" aria-hidden="true" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-mor">
-                    {t.voice.matchedOptionLabel}
-                  </span>
-                </div>
-                <p className="text-base font-extrabold text-neel">
-                  {matchedOption.label[language] ?? matchedOption.label.en}
-                </p>
-
-                <div className="pt-2">
-                  <Button
-                    type="button"
-                    fullWidth
-                    size="default"
-                    variant="primary"
-                    icon={<CheckCircle weight="fill" aria-hidden="true" />}
-                    onClick={() => {
-                      onConfirmAnswer(matchedOption.value)
-                      onClose()
-                    }}
-                  >
-                    {t.voice.confirmAnswer}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="p-3 rounded-[10px] bg-salt border border-line text-xs text-ink-2">
-                  {t.voice.noMatchDesc}
-                </div>
-                {/* Fallback: tap direct option chips */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {options.map((opt, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => {
-                        onConfirmAnswer(opt.value)
-                        onClose()
-                      }}
-                      className="p-3 rounded-[10px] bg-paper border border-line hover:border-neel text-left text-xs sm:text-sm font-semibold text-neel cursor-pointer transition-colors"
-                    >
-                      {opt.label[language] ?? opt.label.en}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Try Again Action */}
-            <div className="flex items-center justify-center pt-1">
-              <button
-                type="button"
-                onClick={startListening}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 hover:text-neel cursor-pointer min-h-[48px] px-3"
-              >
-                <ArrowCounterClockwise className="size-4" aria-hidden="true" />
-                <span>{t.voice.tryAgain}</span>
-              </button>
+            <div role="alert" className="p-3 rounded-[10px] bg-haldi-soft border border-haldi/40 text-xs font-medium text-haldi-ink">
+              {t.voice.noMatchDesc}
             </div>
           </div>
         )}
 
-        {/* Stopped without transcript */}
-        {!isListening && !transcript && isSupported && error !== 'permission-denied' && (
-          <div className="flex flex-col items-center justify-center py-4 space-y-3">
+        {/* Clickable option chips so user can also tap a choice anytime */}
+        {options.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {options.map((opt, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => {
+                  isActiveRef.current = false
+                  autoConfirmedRef.current = true
+                  stopSpeech()
+                  resetTranscript()
+                  onConfirmAnswer(opt.value)
+                }}
+                className="p-3 rounded-[10px] bg-paper border border-line hover:border-neel text-left text-xs sm:text-sm font-semibold text-neel cursor-pointer transition-colors"
+              >
+                <span className="text-ink-2 mr-1.5">{idx + 1}.</span>
+                {opt.label[language] ?? opt.label.en}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Manual retry button when idle */}
+        {phase === 'idle' && isSupported && error !== 'permission-denied' && (
+          <div className="flex items-center justify-center pt-1">
             <Button
               type="button"
               size="default"
               variant="primary"
-              icon={<Microphone weight="bold" aria-hidden="true" />}
-              onClick={startListening}
+              icon={displayUnmatched || error ? <ArrowCounterClockwise aria-hidden="true" /> : <Microphone weight="bold" aria-hidden="true" />}
+              onClick={handleManualRetry}
             >
-              {t.voice.startSpeaking}
+              {displayUnmatched || error ? t.voice.tryAgain : t.voice.startSpeaking}
             </Button>
           </div>
+        )}
+
+        {/* Typed / OS dictation fallback for desktop browsers without Web Speech recognition */}
+        {phase === 'idle' && (!isSupported || error === 'service' || error === 'no-microphone' || error === 'permission-denied') && (
+          <form
+            className="flex flex-col sm:flex-row gap-2 pt-1"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const trimmed = typedAnswer.trim()
+              if (!trimmed) return
+              handleRecognitionComplete({ transcript: trimmed, error: null })
+            }}
+          >
+            <label className="flex-1 text-xs font-semibold text-ink-2 space-y-1">
+              <span>{t.voice.typeAnswerLabel}</span>
+              <input
+                type="text"
+                value={typedAnswer}
+                onChange={(event) => setTypedAnswer(event.target.value)}
+                className="block w-full min-h-11 rounded-[10px] border border-line bg-paper px-3 text-sm font-normal text-neel"
+              />
+            </label>
+            <Button type="submit" size="compact" variant="secondary" className="sm:self-end min-h-11">
+              {t.common.continue}
+            </Button>
+          </form>
         )}
 
         {/* Honest Prototype Notice */}
@@ -300,7 +437,7 @@ export function VoiceInputModal({
             type="button"
             size="compact"
             variant="ghost"
-            onClick={onClose}
+            onClick={handleClose}
           >
             {t.common.close}
           </Button>
@@ -308,4 +445,10 @@ export function VoiceInputModal({
       </div>
     </div>
   )
+}
+
+export function VoiceInputModal({ isOpen, ...props }: VoiceInputModalProps) {
+  return isOpen ? (
+    <VoiceDialog key={`${props.language}:${props.questionTitle}`} {...props} />
+  ) : null
 }

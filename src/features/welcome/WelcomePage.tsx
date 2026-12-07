@@ -12,11 +12,15 @@ import {
   GraduationCap,
   Tractor,
   Users,
+  ListBullets,
+  Heart,
 } from '@phosphor-icons/react'
 import { AppShell } from '../../components/layout/AppShell'
+import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { BandhaniBand } from '../../components/ui/BandhaniBand'
 import { useJourney } from '../../app/journey-context'
+import type { SamplePersona } from '../../data/personas'
 import { useTranslation } from '../../i18n'
 
 export function WelcomePage() {
@@ -37,7 +41,7 @@ export function WelcomePage() {
     navigate('/helper')
   }
 
-  const handleSelectSample = (persona: 'student' | 'farmer' | 'senior') => {
+  const handleSelectSample = (persona: SamplePersona) => {
     loadSamplePersona(persona)
     navigate('/consent')
   }
@@ -47,34 +51,20 @@ export function WelcomePage() {
   }
 
   return (
-    <AppShell
-      bottomAction={
-        <Button
-          fullWidth
-          size="large"
-          variant="primary"
-          icon={<ArrowRight />}
-          onClick={handleStartCitizen}
-        >
-          {t.welcome.findBenefitsBtn}
-        </Button>
-      }
-    >
+    <AppShell>
       <div className="space-y-6">
         {/* Bandhani band: decorative repeating dot lattice under header */}
         <BandhaniBand variant="salt" className="-mx-5 sm:-mx-8 lg:-mx-12 w-auto mb-2" />
 
         {/* Task-first Display Headline and Description */}
         <header className="space-y-3">
-          <div className="inline-block px-2.5 py-1 rounded-[10px] bg-neel-soft text-neel text-xs font-semibold">
-            Route: / (Welcome)
-          </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-neel tracking-tight leading-[1.2]">
             {t.welcome.headline}
           </h1>
           <p className="text-base text-ink-2 leading-relaxed">
             {t.welcome.description}
           </p>
+          <PageListen variant="ghost" />
         </header>
 
         {/* Primary and Secondary Actions */}
@@ -88,6 +78,19 @@ export function WelcomePage() {
             onClick={handleStartCitizen}
           >
             {t.welcome.findBenefitsBtn}
+          </Button>
+
+          <Button
+            fullWidth
+            size="large"
+            variant="secondary"
+            icon={<ListBullets />}
+            onClick={() => navigate('/browse')}
+          >
+            <span className="text-start">
+              <span className="block">{t.catalog.browse}</span>
+              <span className="block text-sm font-normal">{t.catalog.browseWithoutProfile}</span>
+            </span>
           </Button>
 
           {/* Voice Prompt Action */}
@@ -185,6 +188,15 @@ export function WelcomePage() {
                     onClick={() => handleSelectSample('senior')}
                   >
                     {t.welcome.sampleSeniorLabel}
+                  </Button>
+                  <Button
+                    size="default"
+                    variant="secondary"
+                    icon={<Heart />}
+                    className="justify-start text-left"
+                    onClick={() => handleSelectSample('widow')}
+                  >
+                    {t.common.sampleWidow}
                   </Button>
                 </div>
               </div>

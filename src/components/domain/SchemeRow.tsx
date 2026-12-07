@@ -4,6 +4,7 @@ import type { Language } from '../../domain/profile.types'
 import { StatusBadge } from './StatusBadge'
 import { DotRow } from './DotRow'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
+import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
 
 export interface SchemeRowProps {
@@ -28,7 +29,6 @@ export const SchemeRow: FC<SchemeRowProps> = ({
   const schemeName = scheme.name[language] ?? scheme.name.en
   const departmentName = scheme.department[language] ?? scheme.department.en
   const explanation = explainEvaluation(evaluation, scheme, language)
-  const benefit = scheme.benefitDescription?.[language] ?? scheme.benefitDescription?.en
 
   return (
     <button
@@ -56,30 +56,27 @@ export const SchemeRow: FC<SchemeRowProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <StatusBadge status={evaluation.state} language={language} />
+            <StatusBadge status={evaluation.profileMatch ?? evaluation.state} language={language} />
           </div>
         </div>
 
         {/* Middle line: DotRow with count */}
-        <div className="pt-0.5">
+        {evaluation.checks.length > 0 && <div className="pt-0.5">
           <DotRow
             checks={evaluation.checks}
             type="condition"
             language={language}
             animate={animateDots}
           />
-        </div>
+        </div>}
 
         {/* Plain language explanation from explainEvaluation */}
         <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
           {explanation}
         </p>
 
-        {/* Optional Benefit Description snippet if present */}
-        {benefit && (
-          <p className="text-xs sm:text-sm font-semibold text-neel tracking-tight tabular-nums">
-            {benefit}
-          </p>
+        {scheme.catalog && evaluation.profileMatch !== 'needs_verification' && (
+          <p className="text-sm text-ink-2">{t('catalog.reviewPending', undefined, language)}</p>
         )}
       </div>
     </button>
