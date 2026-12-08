@@ -103,6 +103,22 @@ export const SchemeRecordSchema = z
     benefitDescription: LocalisedTextSchema,
     beneficiaryScope: z.enum(['individual', 'household']),
     rules: z.array(SchemeRuleSchema),
+    availability: z.object({
+      status: z.enum(['open_until', 'upcoming', 'expired', 'rolling', 'unknown']),
+      reason: z.enum(['dated_window', 'rolling_not_confirmed', 'no_deadline_published']),
+      checkedAt: z.string(),
+      windows: z.array(z.object({
+        opensAt: z.string().optional(),
+        closesAt: z.string().optional(),
+        date: z.string().optional(),
+        academicYear: z.string().optional(),
+        statusReportedByPortal: z.string().optional(),
+        source: z.url({ protocol: /^https$/ }).optional(),
+        note: z.string().optional(),
+        label: z.string().optional(),
+        helpCentreVerificationDeadline: z.string().optional(),
+      })),
+    }).optional(),
     catalog: z.object({
       audiences: z.array(z.enum(SCHEME_AUDIENCES)).min(1),
       eligibility: z.array(LocalisedTextSchema),

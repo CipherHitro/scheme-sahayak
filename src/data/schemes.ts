@@ -5,6 +5,7 @@ import type { DocumentTypeId, SchemeDocumentRequirement } from '../domain/docume
 import type { LocalisedText } from '../domain/profile.types'
 import { getCatalogRules } from './catalogRules'
 import { validateSchemes } from './validation'
+import { buildAvailability } from '../domain/application-availability'
 
 const localized: Record<string, Omit<LocalisedText, 'en'>> = translations
 const missingBenefit: LocalisedText = {
@@ -106,6 +107,7 @@ const records: SchemeRecord[] = intake.schemes.map((source) => {
     lastVerifiedAt: null,
     version: intake.asOf,
     verification: { status: 'needs_review', reviewer: null },
+    availability: buildAvailability(source),
   }
 })
 

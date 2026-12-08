@@ -388,5 +388,17 @@
     },
     "formsAndGuidance": "Forms and guidance",
     "resourceNumber": "Official resource {number}"
+  },
+  "availability": {
+    "statusLabel": "Application status",
+    "openUntil": "Recorded application deadline: {date}",
+    "verificationDeadline": "Help centre verification deadline: {date}",
+    "upcoming": "Applications expected from {date}",
+    "expired": "Recorded deadline passed: {date}",
+    "rolling": "No fixed closing date reported",
+    "unknown": "Deadline not confirmed",
+    "checkedSnapshot": "Based on the dated source snapshot; confirm the official notice before applying.",
+    "rollingDetail": "This programme may use a rolling or service-based route, but the catalog has not independently confirmed year-round availability.",
+    "unknownDetail": "The catalog has no confirmed application date. Ask the department or check the official portal for the current round."
   }
 }

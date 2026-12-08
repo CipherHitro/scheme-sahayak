@@ -35,6 +35,7 @@ import type { RuleEvaluation, SchemeRule } from '../../domain/scheme.types'
 import { formatAnswerValue } from '../../domain/question.defs'
 import type { LocalisedText } from '../../domain/profile.types'
 import { t } from '../../i18n'
+import { ApplicationAvailability } from '../../components/domain/ApplicationAvailability'
 
 export const SchemeDetailPage: FC = () => {
   const { schemeId } = useParams<{ schemeId: string }>()
@@ -208,6 +209,8 @@ export const SchemeDetailPage: FC = () => {
             </div>
             <p className="text-xs sm:text-sm text-ink-2">{departmentName}</p>
           </div>
+
+          {scheme.availability && <ApplicationAvailability availability={scheme.availability} language={language} />}
 
           {/* DotRow with text count */}
           {!!evaluation?.checks.length && <div className="pt-1">

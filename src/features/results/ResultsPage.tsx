@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button'
 import { StatusBadge } from '../../components/domain/StatusBadge'
 import { DotRow } from '../../components/domain/DotRow'
 import { SchemeRow } from '../../components/domain/SchemeRow'
+import { ApplicationAvailability } from '../../components/domain/ApplicationAvailability'
 import { SubjectSwitcher } from '../../components/domain/SubjectSwitcher'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
@@ -384,6 +385,9 @@ export const ResultsPage: FC = () => {
                   </div>
                   <StatusBadge status={selectedEvaluation.profileMatch ?? selectedEvaluation.state} language={language} />
                 </div>
+                {selectedScheme.availability && (
+                  <ApplicationAvailability availability={selectedScheme.availability} language={language} />
+                )}
                 <p className="text-sm text-ink-2">{t('catalog.reviewPending', undefined, language)}</p>
 
                 {isTtsSupported && (

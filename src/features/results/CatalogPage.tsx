@@ -13,6 +13,7 @@ import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis'
 import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { useTranslation } from '../../i18n'
 import { cn } from '../../lib/utils'
+import { ApplicationAvailability } from '../../components/domain/ApplicationAvailability'
 
 const icons = {
   student: GraduationCap, farmer: Tractor, senior: User, widow: Heart,
@@ -101,9 +102,10 @@ export function CatalogPage() {
                     to={`/schemes/${scheme.id}?browse=${group}`}
                     className="flex-1 min-w-0 flex items-center justify-between gap-3 p-4 min-h-12 hover:bg-salt-2"
                   >
-                    <span className="min-w-0">
+                    <span className="min-w-0 space-y-1">
                       <span className="block text-lg font-semibold leading-snug">{schemeTitle}</span>
                       <span className="block text-sm text-ink-2">{scheme.department[language]}</span>
+                      {scheme.availability && <ApplicationAvailability availability={scheme.availability} language={language} compact />}
                     </span>
                     <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
                   </Link>
