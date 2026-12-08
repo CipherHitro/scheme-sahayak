@@ -27,6 +27,7 @@ import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { useJourney } from '../../app/journey-context'
 import { SCHEMES_BY_ID } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
+import { getDocumentReadiness, getTrackedDocuments } from '../../domain/readiness/checklist'
 import { evaluateScheme } from '../../domain/eligibility/evaluator'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
 import { formatVerificationDate } from '../../components/domain/scheme-row-utils'
@@ -382,11 +383,9 @@ export const SchemeDetailPage: FC = () => {
         <CatalogFacts scheme={scheme} />
 
         {/* REQUIRED DOCUMENTS WITH HAVE/MISSING READINESS (Phase 8B Requirement) */}
-        {evaluation && scheme.requiredDocuments.length > 0 && (() => {
-          const readyCount = scheme.requiredDocuments.filter((req) =>
-            Boolean(documentConfirmations[req.documentTypeId])
-          ).length
-          const totalCount = scheme.requiredDocuments.length
+        {evaluation && (() => {
+          const { readyCount, totalCount } = getDocumentReadiness(scheme, documentConfirmations)
+          if (!totalCount) return null
           return (
             <div className="bg-paper border border-line rounded-[14px] overflow-hidden shadow-none">
               <div className="p-4 sm:p-5 border-b border-line bg-salt/60 flex items-center justify-between gap-2 flex-wrap">
@@ -402,7 +401,7 @@ export const SchemeDetailPage: FC = () => {
               </div>
 
               <div className="divide-y divide-line">
-                {scheme.requiredDocuments.map((req) => (
+                {getTrackedDocuments(scheme).map((req) => (
                   <DocumentRow
                     key={req.documentTypeId}
                     requirement={req}

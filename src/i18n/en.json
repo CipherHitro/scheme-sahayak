@@ -225,6 +225,8 @@
     "printGeneratedOn": "Generated on",
     "backToDetail": "Back to scheme details",
     "schemeCoverage": "Scheme coverage",
+    "conditionalScope": "Check the source for documents that apply to your case. They are not included in the readiness count.",
+    "noTrackedDocuments": "No documents tracked for this scheme",
     "readinessCount": "{ready} of {total} tracked documents ready",
     "trackedReady": "The documents in this checklist are ready. Confirm the complete requirements with the department.",
     "markAsHave": "I have this",

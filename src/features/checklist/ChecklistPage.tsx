@@ -174,7 +174,9 @@ export function ChecklistPage() {
 
           <div className="space-y-2">
             <h2 className="text-xl sm:text-2xl font-bold text-paper tracking-tight">
-              {t('checklist.readinessCount', { ready: checklist.readyCount, total: checklist.totalCount }, language)}
+              {checklist.totalCount > 0
+                ? t('checklist.readinessCount', { ready: checklist.readyCount, total: checklist.totalCount }, language)
+                : t('checklist.noTrackedDocuments', undefined, language)}
             </h2>
 
             {/* DotRow component for document readiness dots */}
@@ -193,6 +195,11 @@ export function ChecklistPage() {
             <p className="text-xs sm:text-sm text-neel-soft/90 leading-relaxed pt-1">
               {t(allReady ? 'checklist.trackedReady' : 'catalog.checklistScope', undefined, language)}
             </p>
+            {scheme.requiredDocuments.some((req) => !req.required) && (
+              <p className="text-sm text-neel-soft">
+                {t('checklist.conditionalScope', undefined, language)}
+              </p>
+            )}
           </div>
         </div>
 

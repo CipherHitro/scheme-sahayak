@@ -52,9 +52,14 @@ const checklistTypes: [RegExp, DocumentTypeId][] = [
 function getChecklist(documents: LocalisedText[]): SchemeDocumentRequirement[] {
   const requirements = new Map<DocumentTypeId, SchemeDocumentRequirement>()
   for (const helpText of documents) {
+    // These qualifiers describe applicability, not applicant facts. Keep the
+    // source guidance, but do not automatically mark this evidence missing.
+    const required = !/\b(?:if (?:applicable|required|claiming)|where (?:applicable|required|the component requires it)|as applicable)\b|^applicable\b/i.test(helpText.en)
     for (const [pattern, documentTypeId] of checklistTypes) {
-      if (pattern.test(helpText.en) && !requirements.has(documentTypeId)) {
-        requirements.set(documentTypeId, { documentTypeId, required: true, helpText })
+      if (!pattern.test(helpText.en)) continue
+      const previous = requirements.get(documentTypeId)
+      if (!previous || (!previous.required && required)) {
+        requirements.set(documentTypeId, { documentTypeId, required, helpText })
       }
     }
   }

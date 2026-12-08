@@ -30,6 +30,19 @@ export interface SchemeChecklist {
   lastVerifiedAt: string | null
 }
 
+/** Documents included in automatic readiness; conditional guidance is shown separately. */
+export function getTrackedDocuments(scheme: SchemeRecord) {
+  return scheme.requiredDocuments.filter((requirement) => requirement.required)
+}
+
+export function getDocumentReadiness(scheme: SchemeRecord, confirmations: Record<string, boolean>) {
+  const documents = getTrackedDocuments(scheme)
+  return {
+    readyCount: documents.filter(({ documentTypeId }) => Boolean(confirmations[documentTypeId])).length,
+    totalCount: documents.length,
+  }
+}
+
 /**
  * Pure function to construct a preparation checklist from a scheme,
  * the active subject, and user's confirmed documents.
@@ -53,7 +66,7 @@ export function buildChecklist(
       ? ['संबंधित कार्यालय या ई-ग्राम केंद्र से जानकारी प्राप्त करें।']
       : ['Ask the issuing office or local citizen service centre.']
 
-  const items: ChecklistItem[] = (scheme.requiredDocuments ?? []).map((req) => {
+  const items: ChecklistItem[] = getTrackedDocuments(scheme).map((req) => {
     const catalogEntry = DOCUMENT_CATALOG_MAP[req.documentTypeId]
     const docName = catalogEntry?.name[language] ?? catalogEntry?.name.en ?? req.documentTypeId
 

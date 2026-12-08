@@ -27,7 +27,7 @@ import { buildSchemeSpeechText } from '../../lib/page-speech'
 import { SCHEMES_BY_ID as schemesById, SCHEMES_DATASET } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
 import { evaluateScheme, sortEvaluations } from '../../domain/eligibility/evaluator'
-import { buildChecklist } from '../../domain/readiness/checklist'
+import { buildChecklist, getDocumentReadiness } from '../../domain/readiness/checklist'
 import { matchesSchemeQuery } from '../../domain/scheme-search'
 import { isSchemeTargetedToSubject } from '../../domain/eligibility/targeting'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
@@ -309,16 +309,7 @@ export const ResultsPage: FC = () => {
                       selected={evaluation.schemeId === activeSelectedId}
                       onClick={() => handleSchemeClick(evaluation.schemeId)}
                       animateDots={!hasAnimated}
-                      documentReadiness={
-                        scheme.requiredDocuments.length > 0
-                          ? {
-                              readyCount: scheme.requiredDocuments.filter((req) =>
-                                Boolean(documentConfirmations[req.documentTypeId])
-                              ).length,
-                              totalCount: scheme.requiredDocuments.length,
-                            }
-                          : undefined
-                      }
+                      documentReadiness={getDocumentReadiness(scheme, documentConfirmations)}
                       className="flex-1 min-w-0"
                     />
                     {isTtsSupported && (
@@ -523,7 +514,8 @@ export const ResultsPage: FC = () => {
                     )
                   : null
 
-                if (docChecklist && docChecklist.totalCount > 0) {
+                const conditionalDocuments = selectedScheme.requiredDocuments.filter((req) => !req.required)
+                if ((docChecklist && docChecklist.totalCount > 0) || conditionalDocuments.length > 0) {
                   return (
                     <div className="space-y-3 pt-2 border-t border-line">
                       <div className="flex items-center justify-between gap-2">
@@ -531,23 +523,25 @@ export const ResultsPage: FC = () => {
                           <FileText className="size-4" aria-hidden="true" />
                           <span>{t('results.requiredDocuments', undefined, language)}</span>
                         </h3>
-                        <span
-                          className={cn(
-                            'text-xs font-semibold px-2 py-0.5 rounded-full',
-                            docChecklist.missingCount === 0
-                              ? 'bg-mor-soft text-mor'
-                              : 'bg-salt-2 text-ink-2'
-                          )}
-                        >
-                          {t(
-                            'results.documentsReady',
-                            { ready: docChecklist.readyCount, total: docChecklist.totalCount },
-                            language
-                          )}
-                        </span>
+                        {docChecklist && docChecklist.totalCount > 0 && (
+                          <span
+                            className={cn(
+                              'text-xs font-semibold px-2 py-0.5 rounded-full',
+                              docChecklist.missingCount === 0
+                                ? 'bg-mor-soft text-mor'
+                                : 'bg-salt-2 text-ink-2'
+                            )}
+                          >
+                            {t(
+                              'results.documentsReady',
+                              { ready: docChecklist.readyCount, total: docChecklist.totalCount },
+                              language
+                            )}
+                          </span>
+                        )}
                       </div>
 
-                      {docChecklist.readyItems.length > 0 && (
+                      {docChecklist && docChecklist.readyItems.length > 0 && (
                         <div className="space-y-1.5">
                           <div className="text-xs font-bold uppercase tracking-wider text-mor flex items-center gap-1.5">
                             <CheckCircle weight="fill" className="size-3.5" aria-hidden="true" />
@@ -569,7 +563,7 @@ export const ResultsPage: FC = () => {
                         </div>
                       )}
 
-                      {docChecklist.missingItems.length > 0 && (
+                      {docChecklist && docChecklist.missingItems.length > 0 && (
                         <div className="space-y-1.5">
                           <div className="text-xs font-bold uppercase tracking-wider text-madder flex items-center gap-1.5">
                             <MinusCircle weight="fill" className="size-3.5" aria-hidden="true" />
@@ -585,6 +579,16 @@ export const ResultsPage: FC = () => {
                               >
                                 <span className="font-medium">{item.name}</span>
                               </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {conditionalDocuments.length > 0 && (
+                        <div className="space-y-1 text-sm text-ink-2">
+                          <p>{t('checklist.conditionalScope', undefined, language)}</p>
+                          <ul className="list-disc ps-5">
+                            {conditionalDocuments.map((req) => (
+                              <li key={req.documentTypeId}>{getLocText(req.helpText)}</li>
                             ))}
                           </ul>
                         </div>
