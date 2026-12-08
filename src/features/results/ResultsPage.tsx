@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button'
 import { StatusBadge } from '../../components/domain/StatusBadge'
 import { DotRow } from '../../components/domain/DotRow'
 import { SchemeRow } from '../../components/domain/SchemeRow'
+import { DocumentGuideContent } from '../../components/domain/DocumentGuideContent'
 import { ApplicationAvailability } from '../../components/domain/ApplicationAvailability'
 import { SubjectSwitcher } from '../../components/domain/SubjectSwitcher'
 import { EmptyState } from '../../components/ui/EmptyState'
@@ -579,9 +580,14 @@ export const ResultsPage: FC = () => {
                             {docChecklist.missingItems.map((item) => (
                               <li
                                 key={item.documentTypeId}
-                                className="flex items-center gap-2 bg-madder-soft/25 px-2.5 py-1.5 rounded-[6px]"
+                                className="bg-madder-soft/25 px-2.5 rounded-[6px]"
                               >
-                                <span className="font-medium">{item.name}</span>
+                                <details>
+                                  <summary className="min-h-12 cursor-pointer py-2 text-sm font-semibold">
+                                    {item.name} <span className="block ps-4 text-ink-2 font-normal">{t('checklist.whereToGet', undefined, language)}</span>
+                                  </summary>
+                                  <DocumentGuideContent id={item.guideId} language={language} />
+                                </details>
                               </li>
                             ))}
                           </ul>

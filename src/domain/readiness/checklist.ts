@@ -2,6 +2,7 @@ import type { SchemeRecord } from '../scheme.types'
 import type { EvaluationSubject, Language } from '../profile.types'
 import type { DocumentCatalogEntry, DocumentTypeId } from '../document.types'
 import { DOCUMENT_CATALOG, DOCUMENT_CATALOG_MAP } from '../../data/documentCatalog'
+import { getDocumentGuide, getDocumentGuideId, type DocumentGuideId } from '../../data/documentGuideLookup'
 
 export interface ChecklistItem {
   documentTypeId: DocumentTypeId
@@ -10,6 +11,8 @@ export interface ChecklistItem {
   isFromSample: boolean
   issuingAuthority?: string
   whereToGet: string[]
+  guideId: DocumentGuideId
+  schemeSteps?: string[]
 }
 
 export interface SchemeChecklist {
@@ -46,8 +49,7 @@ export function getDocumentReadiness(scheme: SchemeRecord, confirmations: Record
 /**
  * Pure function to construct a preparation checklist from a scheme,
  * the active subject, and user's confirmed documents.
- * Where-to-get steps come only from the scheme record; otherwise fallback
- * to "Ask the issuing office".
+ * Resolve route-specific guidance before falling back to the canonical guide.
  */
 export function buildChecklist(
   scheme: SchemeRecord,
@@ -59,31 +61,17 @@ export function buildChecklist(
   const departmentName = scheme.department[language] ?? scheme.department.en
   const subjectName = subject.displayName
 
-  const fallbackWhereToGet =
-    language === 'gu'
-      ? ['સંબંધિત કચેરી અથવા ઈ-ગ્રામ કેન્દ્ર પરથી માર્ગદર્શન મેળવો.']
-      : language === 'hi'
-      ? ['संबंधित कार्यालय या ई-ग्राम केंद्र से जानकारी प्राप्त करें।']
-      : ['Ask the issuing office or local citizen service centre.']
-
   const items: ChecklistItem[] = getTrackedDocuments(scheme).map((req) => {
+    const guideId = getDocumentGuideId(req)
+    const guide = getDocumentGuide(guideId, language)
     const catalogEntry = DOCUMENT_CATALOG_MAP[req.documentTypeId]
-    const docName = catalogEntry?.name[language] ?? catalogEntry?.name.en ?? req.documentTypeId
+    const docName = guide?.title ?? catalogEntry?.name[language] ?? req.documentTypeId
 
     const isReady = Boolean(documentConfirmations[req.documentTypeId])
     const isFromSample = documentConfirmations[req.documentTypeId] === true
 
-    const issuingAuthority = req.issuingAuthority
-      ? req.issuingAuthority[language] ?? req.issuingAuthority.en
-      : undefined
-
-    let whereToGet: string[] = fallbackWhereToGet
-    if (req.whereToGet) {
-      const localisedSteps = req.whereToGet[language] ?? req.whereToGet.en
-      if (Array.isArray(localisedSteps) && localisedSteps.length > 0) {
-        whereToGet = localisedSteps
-      }
-    }
+    const issuingAuthority = req.issuingAuthority?.[language] ?? guide?.issuer
+    const schemeSteps = req.whereToGet?.[language]
 
     return {
       documentTypeId: req.documentTypeId,
@@ -91,7 +79,9 @@ export function buildChecklist(
       isReady,
       isFromSample,
       issuingAuthority,
-      whereToGet,
+      whereToGet: schemeSteps?.length ? schemeSteps : guide?.steps ?? [],
+      guideId,
+      schemeSteps,
     }
   })
 

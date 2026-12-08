@@ -172,9 +172,9 @@ export const DOCUMENT_CATALOG: DocumentCatalogEntry[] = [
   {
     id: 'worker_registration_card',
     name: {
-      en: 'BOCW Worker Registration Card',
-      gu: 'BOCW શ્રમિક નોંધણી કાર્ડ',
-      hi: 'BOCW श्रमिक पंजीकरण कार्ड',
+      en: 'Worker ID / Registration Card',
+      gu: 'શ્રમિક ઓળખપત્ર / નોંધણી કાર્ડ',
+      hi: 'श्रमिक पहचानपत्र / पंजीकरण कार्ड',
     },
   },
   {

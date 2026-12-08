@@ -383,8 +383,6 @@ export const SchemeDetailPage: FC = () => {
           </div>
         )}
 
-        <CatalogFacts scheme={scheme} />
-
         {/* REQUIRED DOCUMENTS WITH HAVE/MISSING READINESS (Phase 8B Requirement) */}
         {evaluation && (() => {
           const { readyCount, totalCount } = getDocumentReadiness(scheme, documentConfirmations)
@@ -420,6 +418,8 @@ export const SchemeDetailPage: FC = () => {
             </div>
           )
         })()}
+
+        <CatalogFacts scheme={scheme} />
 
         {/* OFFICIAL APPLICATION STEPS */}
         {!scheme.catalog && appSteps.length > 0 && (

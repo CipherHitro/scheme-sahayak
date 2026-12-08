@@ -389,6 +389,13 @@
     "formsAndGuidance": "Forms and guidance",
     "resourceNumber": "Official resource {number}"
   },
+  "documentGuide": {
+    "issuer": "Where to go",
+    "bring": "What to have ready",
+    "steps": "How to get it",
+    "source": "Official guide ({site})",
+    "checkScheme": "Check the scheme’s current form for the exact document, issuing authority and prerequisites. Use the guidance for your application route."
+  },
   "availability": {
     "statusLabel": "Application status",
     "openUntil": "Recorded application deadline: {date}",

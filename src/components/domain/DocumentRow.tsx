@@ -3,7 +3,10 @@ import { FileText, CheckCircle, WarningCircle, CaretDown, CaretUp } from '@phosp
 import type { SchemeDocumentRequirement } from '../../domain/document.types'
 import type { Language } from '../../domain/profile.types'
 import { DOCUMENT_CATALOG } from '../../data/documentCatalog'
+import { getDocumentGuide, getDocumentGuideId } from '../../data/documentGuideLookup'
+import { DocumentGuideContent } from './DocumentGuideContent'
 import { cn } from '../../lib/utils'
+import { t } from '../../i18n'
 
 export interface DocumentRowProps {
   requirement: SchemeDocumentRequirement
@@ -23,7 +26,8 @@ export const DocumentRow: FC<DocumentRowProps> = ({
   const [isExpanded, setIsExpanded] = useState(false)
 
   const catalogEntry = DOCUMENT_CATALOG.find((d) => d.id === requirement.documentTypeId)
-  const docName = catalogEntry?.name[language] ?? catalogEntry?.name.en ?? requirement.documentTypeId
+  const guideId = getDocumentGuideId(requirement)
+  const docName = getDocumentGuide(guideId, language)?.title ?? catalogEntry?.name[language] ?? requirement.documentTypeId
   const helpText = requirement.helpText[language] ?? requirement.helpText.en
   const whereToGetSteps = requirement.whereToGet?.[language] ?? requirement.whereToGet?.en
 
@@ -39,19 +43,7 @@ export const DocumentRow: FC<DocumentRowProps> = ({
     ? 'शेष'
     : 'Missing'
 
-  const whereToGetLabel =
-    language === 'gu'
-      ? 'ક્યાંથી મેળવવું'
-      : language === 'hi'
-      ? 'कहाँ से प्राप्त करें'
-      : 'Where to get it'
-
-  const askOfficeLabel =
-    language === 'gu'
-      ? 'સંબંધિત કચેરી અથવા e-Gram કેન્દ્ર પર પૂછપરછ કરો.'
-      : language === 'hi'
-      ? 'संबंधित कार्यालय अथवा ई-ग्राम केंद्र से संपर्क करें।'
-      : 'Ask the issuing office or nearest e-Gram center.'
+  const whereToGetLabel = t('checklist.whereToGet', undefined, language)
 
   const sampleLabel =
     language === 'gu'
@@ -116,39 +108,32 @@ export const DocumentRow: FC<DocumentRowProps> = ({
             <span>{statusLabel}</span>
           </span>
 
-          {!isReady && (
-            <button
-              type="button"
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-expanded={isExpanded}
-              aria-label={`${whereToGetLabel} for ${docName}`}
-              className="p-1.5 rounded text-ink-2 hover:text-neel hover:bg-salt transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-neel"
-            >
-              {isExpanded ? (
-                <CaretUp className="size-4" />
-              ) : (
-                <CaretDown className="size-4" />
-              )}
-            </button>
-          )}
         </div>
       </div>
 
+      {!isReady && (
+        <button
+          type="button"
+          onClick={() => setIsExpanded(!isExpanded)}
+          aria-expanded={isExpanded}
+          aria-label={`${whereToGetLabel} — ${docName}`}
+          className="mt-1 flex min-h-12 items-center gap-2 ps-8 text-sm font-semibold text-neel underline focus-visible:outline-2 focus-visible:outline-neel"
+        >
+          {whereToGetLabel}
+          {isExpanded ? <CaretUp className="size-4" aria-hidden="true" /> : <CaretDown className="size-4" aria-hidden="true" />}
+        </button>
+      )}
+
       {/* Expandable "Where to get it" Section */}
       {isExpanded && !isReady && (
-        <div className="mt-3 pt-3 border-t border-line/60 pl-8 space-y-2 text-xs">
-          <div className="font-semibold text-neel flex items-center gap-1.5">
-            <span>{whereToGetLabel}:</span>
-          </div>
-
-          {whereToGetSteps && whereToGetSteps.length > 0 ? (
+        <div className="mt-1 border-t border-line ps-4 pt-3 sm:ps-8 space-y-2 text-sm">
+          <DocumentGuideContent id={guideId} language={language} />
+          {whereToGetSteps && whereToGetSteps.length > 0 && (
             <ol className="list-decimal list-inside space-y-1 text-ink-2 leading-relaxed pl-1">
               {whereToGetSteps.map((step, idx) => (
                 <li key={idx}>{step}</li>
               ))}
             </ol>
-          ) : (
-            <p className="text-ink-2 italic">{askOfficeLabel}</p>
           )}
 
           {requirement.issuingAuthority && (
