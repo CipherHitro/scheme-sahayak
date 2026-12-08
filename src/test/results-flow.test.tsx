@@ -602,6 +602,38 @@ describe('Phase 8: Results List, Detail View, Family Lens & Auth Flows', () => {
       expect(stored?.currentProfile?.displayName).toContain('Rameshbhai')
     })
 
+    it('keeps PM-USP CSSS readiness consistent between results and scheme details', () => {
+      setStoredLanguage('en')
+      setStoredJourneyState({
+        language: 'en',
+        textScale: 1,
+        consentGiven: true,
+        mode: 'citizen',
+        currentProfile: POOJA_STUDENT_PROFILE,
+        activeSubjectId: POOJA_STUDENT_PROFILE.id,
+        selectedSchemeId: 'pm-usp-csss',
+        documentConfirmations: { marksheet: true, income_certificate: true },
+      })
+
+      render(
+        <MemoryRouter initialEntries={['/results']}>
+          <JourneyProvider>
+            <Routes>
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
+            </Routes>
+          </JourneyProvider>
+        </MemoryRouter>
+      )
+
+      expect(screen.getAllByText('2 of 2 documents ready').length).toBeGreaterThan(0)
+      expect(screen.queryByText(/Still required/)).not.toBeInTheDocument()
+      expect(screen.getByText('Disability certificate if applicable')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /View full scheme details/i }))
+      expect(screen.getByText('2 of 2 documents ready')).toBeInTheDocument()
+      expect(screen.getByText('Disability certificate if applicable')).toBeInTheDocument()
+    })
+
     it('shows profile-checked documents as ready vs still required in Results and Detail views', () => {
       setStoredLanguage('en')
       setStoredJourneyState({

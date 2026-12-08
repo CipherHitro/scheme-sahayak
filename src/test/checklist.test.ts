@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildChecklist } from '../domain/readiness/checklist'
+import { buildChecklist, getDocumentReadiness } from '../domain/readiness/checklist'
 import { SCHEMES_DATASET } from '../data/schemes'
 import type { EvaluationSubject } from '../domain/profile.types'
 
@@ -71,5 +71,41 @@ describe('buildChecklist pure domain function', () => {
     const checklist = buildChecklist(mysyScheme, MOCK_SUBJECT, {}, 'en')
     expect(checklist.sourceUrl).toBe('https://mysy.gujarat.gov.in/')
     expect(checklist.lastVerifiedAt).toBe(mysyScheme.lastVerifiedAt)
+  })
+})
+
+describe('conditional document guidance', () => {
+  it.each([
+    ['nsp-disability-top-class', 'fee_receipt'],
+    ['nsp-disability-post-matric', 'fee_receipt'],
+    ['gujarat-agr50-tractor', 'caste_certificate'],
+    ['gujarat-cm-mechanization', 'caste_certificate'],
+  ])('does not count the conditional document for %s', (schemeId, documentTypeId) => {
+    const scheme = SCHEMES_DATASET.find((s) => s.id === schemeId)!
+    expect(scheme.requiredDocuments).toContainEqual(
+      expect.objectContaining({ documentTypeId, required: false })
+    )
+    const checklist = buildChecklist(scheme, MOCK_SUBJECT, { [documentTypeId]: true })
+    expect(checklist.items.map((item) => item.documentTypeId)).not.toContain(documentTypeId)
+    expect(getDocumentReadiness(scheme, { [documentTypeId]: true })).toEqual({
+      readyCount: checklist.readyCount,
+      totalCount: checklist.totalCount,
+    })
+  })
+
+  it.each([
+    ['pm-vidyalaxmi', 'marksheet', 'Qualifying marksheets'],
+    ['pm-kusum-gujarat', 'land_record_7_12', '7/12, 8-A and 6 Hakpatrak land records'],
+  ])('keeps an unconditional requirement when %s has a conditional entry of the same type', (schemeId, documentTypeId, en) => {
+    const scheme = SCHEMES_DATASET.find((s) => s.id === schemeId)!
+    expect(scheme.requiredDocuments.filter((req) => req.documentTypeId === documentTypeId)).toEqual([
+      expect.objectContaining({ documentTypeId, required: true, helpText: expect.objectContaining({ en }) }),
+    ])
+  })
+
+  it('does not remove a different scheme’s unconditional disability certificate', () => {
+    const scheme = SCHEMES_DATASET.find((s) => s.id === 'nsp-disability-top-class')!
+    const checklist = buildChecklist(scheme, MOCK_SUBJECT)
+    expect(checklist.missingItems.map((item) => item.documentTypeId)).toContain('disability_certificate')
   })
 })

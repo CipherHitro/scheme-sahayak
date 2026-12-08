@@ -7,6 +7,7 @@ import { DotRow } from './DotRow'
 import { explainEvaluation } from '../../domain/eligibility/explanation'
 import { t } from '../../i18n'
 import { cn } from '../../lib/utils'
+import { ApplicationAvailability } from './ApplicationAvailability'
 
 export interface SchemeRowProps {
   scheme: SchemeRecord
@@ -62,6 +63,8 @@ export const SchemeRow: FC<SchemeRowProps> = ({
             <StatusBadge status={evaluation.profileMatch ?? evaluation.state} language={language} />
           </div>
         </div>
+
+        {scheme.availability && <ApplicationAvailability availability={scheme.availability} language={language} compact />}
 
         {/* Middle line: DotRow with count */}
         {evaluation.checks.length > 0 && <div className="pt-0.5">

@@ -11,6 +11,9 @@ import { AppShell } from '../../components/layout/AppShell'
 import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { DotRow } from '../../components/domain/DotRow'
+import { DocumentGuideContent } from '../../components/domain/DocumentGuideContent'
+import { getDocumentGuideId } from '../../data/documentGuideLookup'
+import { DOCUMENT_CATALOG_MAP } from '../../data/documentCatalog'
 import { useJourney } from '../../app/journey-context'
 import { useTranslation, t } from '../../i18n'
 import { SAMPLE_FAMILIES, type SampleHelperFamily } from '../../data/helperFamilies'
@@ -202,21 +205,12 @@ export function FamilyDetailPage() {
               </div>
             ) : (
               <div className="space-y-2.5">
-                {missingDocItems.map((doc, idx) => {
-                  const docTitle = doc.documentTypeId
-                    .split('-')
-                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(' ')
-                  const whereToGetText = doc.whereToGet
-                    ? (doc.whereToGet[language] ?? doc.whereToGet.en)
-                    : tr.checklist.askIssuingOffice
-                  const issuingAuthority = doc.issuingAuthority
-                    ? (doc.issuingAuthority[language] ?? doc.issuingAuthority.en)
-                    : 'Designated Government Authority'
+                {missingDocItems.map((doc) => {
+                  const docTitle = DOCUMENT_CATALOG_MAP[doc.documentTypeId].name[language]
 
                   return (
                     <div
-                      key={doc.documentTypeId || idx}
+                      key={doc.documentTypeId}
                       className="p-3.5 rounded-[10px] bg-salt border border-line space-y-1.5"
                     >
                       <div className="flex items-center gap-2">
@@ -226,12 +220,10 @@ export function FamilyDetailPage() {
                           Missing
                         </span>
                       </div>
-                      <p className="text-xs text-ink-2 pl-6">
-                        <strong className="text-neel">{t('checklist.whereToGet', undefined, language)}</strong> {whereToGetText}
-                      </p>
-                      <p className="text-xs text-ink-2 pl-6">
-                        <strong className="text-neel">{t('helper.issuingOffice', undefined, language)}</strong> {issuingAuthority}
-                      </p>
+                      <details className="ps-6">
+                        <summary className="min-h-12 cursor-pointer content-center text-sm font-semibold">{tr.checklist.whereToGet}</summary>
+                        <DocumentGuideContent id={getDocumentGuideId(doc)} language={language} />
+                      </details>
                     </div>
                   )
                 })}

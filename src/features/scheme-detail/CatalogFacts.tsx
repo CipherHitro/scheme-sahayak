@@ -2,6 +2,7 @@ import { ArrowSquareOut } from '@phosphor-icons/react'
 import type { LocalisedText } from '../../domain/profile.types'
 import type { SchemeRecord } from '../../domain/scheme.types'
 import { useTranslation } from '../../i18n'
+import { SourceDocuments } from '../../components/domain/SourceDocuments'
 
 export function CatalogFacts({ scheme }: { scheme: SchemeRecord }) {
   const { t, language } = useTranslation()
@@ -11,7 +12,6 @@ export function CatalogFacts({ scheme }: { scheme: SchemeRecord }) {
   const sections: { title: string; entries: LocalisedText[]; empty: string }[] = [
     { title: t.catalog.benefits, entries: facts.benefits, empty: scheme.benefitDescription[language] },
     { title: t.catalog.publishedCriteria, entries: facts.eligibility, empty: t.catalog.missingCriteria },
-    { title: t.catalog.documentsFromSource, entries: facts.documents, empty: t.catalog.missingDocuments },
   ]
   return (
     <div className="rounded-panel border border-line bg-paper divide-y divide-line">
@@ -25,6 +25,7 @@ export function CatalogFacts({ scheme }: { scheme: SchemeRecord }) {
           ) : <p className="text-ink-2">{empty}</p>}
         </section>
       ))}
+      <SourceDocuments scheme={scheme} language={language} />
       <section className="p-5 space-y-3">
         <h2 className="text-lg font-semibold">{t.catalog.howToApply}</h2>
         <p className="text-ink-2">{facts.applicationChannel[language]}</p>

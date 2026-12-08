@@ -61,6 +61,27 @@ export interface SchemeCatalogDetails {
   resourceUrls: string[]
 }
 
+export type ApplicationAvailabilityStatus = 'open_until' | 'upcoming' | 'expired' | 'rolling' | 'unknown'
+
+export interface ApplicationWindow {
+  helpCentreVerificationDeadline?: string
+  opensAt?: string
+  closesAt?: string
+  date?: string
+  academicYear?: string
+  statusReportedByPortal?: string
+  source?: string
+  note?: string
+  label?: string
+}
+
+export interface SchemeAvailability {
+  status: ApplicationAvailabilityStatus
+  windows: ApplicationWindow[]
+  reason: 'dated_window' | 'rolling_not_confirmed' | 'no_deadline_published'
+  checkedAt: string
+}
+
 export interface SchemeRecord {
   id: string
   name: LocalisedText
@@ -83,4 +104,5 @@ export interface SchemeRecord {
     reviewer: string | null
     note?: string
   }
+  availability?: SchemeAvailability
 }

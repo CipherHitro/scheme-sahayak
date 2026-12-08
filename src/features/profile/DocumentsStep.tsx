@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckSquare, MagnifyingGlass, Square } from '@phosphor-icons/react'
 import { Button } from '../../components/ui/Button'
 import { PageListen } from '../../components/layout/PageListen'
+import { DocumentGuideContent } from '../../components/domain/DocumentGuideContent'
 import { SCHEMES_DATASET } from '../../data/schemes'
 import { summarizeCatalogDocuments } from '../../domain/readiness/checklist'
 import type { DocumentTypeId } from '../../domain/document.types'
@@ -101,36 +102,39 @@ export function DocumentsStep({
           const label = entry.name[language] ?? entry.name.en
 
           return (
-            <button
-              key={entry.id}
-              type="button"
-              role="checkbox"
-              aria-checked={isChecked}
-              onClick={() => onToggleDocument(entry.id)}
-              className={cn(
-                'w-full min-h-[56px] p-3.5 rounded-[12px] border text-left flex items-start gap-3 transition-colors cursor-pointer',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel',
-                isChecked
-                  ? 'bg-mor-soft/35 border-mor text-neel'
-                  : 'bg-paper border-line text-neel hover:bg-salt'
-              )}
-            >
-              <span className="pt-0.5 shrink-0" aria-hidden="true">
-                {isChecked ? (
-                  <CheckSquare weight="fill" className="size-5 text-mor" />
-                ) : (
-                  <Square className="size-5 text-ink-2" />
+            <div key={entry.id} className="min-w-0">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={isChecked}
+                onClick={() => onToggleDocument(entry.id)}
+                className={cn(
+                  'w-full min-h-[56px] p-3.5 rounded-[12px] border text-left flex items-start gap-3 transition-colors cursor-pointer',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neel',
+                  isChecked
+                    ? 'bg-mor-soft/35 border-mor text-neel'
+                    : 'bg-paper border-line text-neel hover:bg-salt'
                 )}
-              </span>
-              <span className="min-w-0 flex-1 space-y-0.5">
-                <span className="block text-sm font-semibold leading-snug text-neel">
-                  {label}
+              >
+                <span className="pt-0.5 shrink-0" aria-hidden="true">
+                  {isChecked ? (
+                    <CheckSquare weight="fill" className="size-5 text-mor" />
+                  ) : (
+                    <Square className="size-5 text-ink-2" />
+                  )}
                 </span>
-                <span className="block text-xs text-ink-2">
-                  {t('profile.documentsSchemeCount', { count: schemeCount })}
+                <span className="min-w-0 flex-1 space-y-0.5">
+                  <span className="block text-sm font-semibold leading-snug text-neel">{label}</span>
+                  <span className="block text-xs text-ink-2">{t('profile.documentsSchemeCount', { count: schemeCount })}</span>
                 </span>
-              </span>
-            </button>
+              </button>
+              {!isChecked && (
+                <details className="px-3">
+                  <summary className="min-h-12 cursor-pointer content-center text-sm font-semibold">{t.checklist.whereToGet}</summary>
+                  <DocumentGuideContent id={entry.id === 'worker_registration_card' ? 'mine_worker' : entry.id} language={language} />
+                </details>
+              )}
+            </div>
           )
         })}
       </div>

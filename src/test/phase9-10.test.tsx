@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent, act } from '@testing-library/react'
+import { render, screen, fireEvent, act, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { JourneyProvider } from '../app/JourneyContext'
 import { DocumentScanPage } from '../features/documents/DocumentScanPage'
@@ -229,6 +229,25 @@ describe('Phase 10: Readiness Checklist and Official Hand-off', () => {
     expect(screen.getByRole('heading', { name: /Missing documents \(\d+\)/i })).toBeInTheDocument()
   })
 
+  it('keeps conditional certificates visible without marking them missing for PM-USP CSSS', () => {
+    setTestJourneyState(POOJA_STUDENT_PROFILE, { income_certificate: true, marksheet: true }, 'en')
+
+    render(
+      <MemoryRouter initialEntries={['/checklist/pm-usp-csss']}>
+        <JourneyProvider>
+          <Routes>
+            <Route path="/checklist/:schemeId" element={<ChecklistPage />} />
+          </Routes>
+        </JourneyProvider>
+      </MemoryRouter>
+    )
+
+    expect(screen.getByRole('heading', { name: '2 of 2 tracked documents ready' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /Missing documents/ })).not.toBeInTheDocument()
+    expect(screen.getByText('Caste certificate if applicable')).toBeInTheDocument()
+    expect(screen.getByText('Disability certificate if applicable')).toBeInTheDocument()
+  })
+
   it('missing document expands "Where to get it" instructions', () => {
     setTestJourneyState(POOJA_STUDENT_PROFILE, {}, 'en')
 
@@ -251,7 +270,9 @@ describe('Phase 10: Readiness Checklist and Official Hand-off', () => {
     expect(whereToGetButtons[0]).toHaveAttribute('aria-expanded', 'true')
 
     // Instructions visible
-    expect(screen.getAllByText('Ask the issuing office or local citizen service centre.')[0]).toBeVisible()
+    const expanded = within(whereToGetButtons[0].parentElement!)
+    expect(expanded.getByText('What to have ready')).toBeVisible()
+    expect(expanded.getAllByRole('link', { name: /Official guide.*uidai/i })[0]).toBeVisible()
   })
 
   it('provides official portal link with honest label and guidance disclaimer', () => {

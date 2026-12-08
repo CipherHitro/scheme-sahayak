@@ -16,6 +16,8 @@ import { PageListen } from '../../components/layout/PageListen'
 import { Button } from '../../components/ui/Button'
 import { StateRecoveryCard } from '../../components/layout/StateRecoveryCard'
 import { DotRow } from '../../components/domain/DotRow'
+import { DocumentGuideContent } from '../../components/domain/DocumentGuideContent'
+import { SourceDocuments } from '../../components/domain/SourceDocuments'
 import { useJourney } from '../../app/journey-context'
 import { SCHEMES_BY_ID } from '../../data/schemes'
 import { buildSubject } from '../../domain/subject'
@@ -174,7 +176,9 @@ export function ChecklistPage() {
 
           <div className="space-y-2">
             <h2 className="text-xl sm:text-2xl font-bold text-paper tracking-tight">
-              {t('checklist.readinessCount', { ready: checklist.readyCount, total: checklist.totalCount }, language)}
+              {checklist.totalCount > 0
+                ? t('checklist.readinessCount', { ready: checklist.readyCount, total: checklist.totalCount }, language)
+                : t('checklist.noTrackedDocuments', undefined, language)}
             </h2>
 
             {/* DotRow component for document readiness dots */}
@@ -193,18 +197,18 @@ export function ChecklistPage() {
             <p className="text-xs sm:text-sm text-neel-soft/90 leading-relaxed pt-1">
               {t(allReady ? 'checklist.trackedReady' : 'catalog.checklistScope', undefined, language)}
             </p>
+            {scheme.requiredDocuments.some((req) => !req.required) && (
+              <p className="text-sm text-neel-soft">
+                {t('checklist.conditionalScope', undefined, language)}
+              </p>
+            )}
           </div>
         </div>
 
         {scheme.catalog && (
-          <section className="rounded-panel border border-line bg-paper p-5 space-y-2">
-            <h2 className="text-lg font-semibold">{t('catalog.documentsFromSource', undefined, language)}</h2>
-            {scheme.catalog.documents.length > 0 ? (
-              <ul className="list-disc ps-5 space-y-1 text-ink-2">
-                {scheme.catalog.documents.map((document) => <li key={document.en}>{document[language]}</li>)}
-              </ul>
-            ) : <p>{t('catalog.missingDocuments', undefined, language)}</p>}
-          </section>
+          <div className="rounded-panel border border-line bg-paper">
+            <SourceDocuments scheme={scheme} language={language} />
+          </div>
         )}
 
         {/* 2. READY DOCUMENTS GROUP */}
@@ -296,7 +300,7 @@ export function ChecklistPage() {
                       <button
                         type="button"
                         onClick={() => toggleExpand(item.documentTypeId)}
-                        className="text-xs font-semibold text-neel hover:text-neel-700 inline-flex items-center gap-1 cursor-pointer select-none no-print"
+                        className="min-h-12 text-sm font-semibold text-neel hover:text-neel-700 inline-flex items-center gap-1 cursor-pointer underline no-print"
                         aria-expanded={isExpanded}
                       >
                         <span>{t('checklist.whereToGet', undefined, language)}</span>
@@ -310,16 +314,12 @@ export function ChecklistPage() {
                           !isExpanded && 'hidden print:block'
                         )}
                       >
-                        <span className="font-semibold text-ink-2 block">
-                          {t('checklist.whereToGet', undefined, language)}
-                        </span>
-                        <ul className="list-disc list-inside space-y-1 pl-1 text-ink-2">
-                          {item.whereToGet.map((step, idx) => (
-                            <li key={idx} className="leading-relaxed">
-                              {step}
-                            </li>
-                          ))}
-                        </ul>
+                        <DocumentGuideContent id={item.guideId} language={language} />
+                        {!!item.schemeSteps?.length && (
+                          <ul className="list-disc ps-5 space-y-1 text-ink-2">
+                            {item.schemeSteps.map((step) => <li key={step}>{step}</li>)}
+                          </ul>
+                        )}
                       </div>
                     </div>
 
